@@ -1,0 +1,86 @@
+# specs/186: curated hand-offs the generator drops
+
+**Status:** registered 2026-11-28, before any build or benchmark run.
+**Requested by:** Adam, 2026-11-28: find the cause in the generator code before calling it a bug; connect a set to its
+members in the following reaction, to preceding and following events alike; then "build everything", run every axis,
+and reconsider the other rules, because this is "almost for sure right".
+
+## What the design is, and what is not a bug
+
+An entity between two reactions gets its own node per position, and two reactions share a node only where Reactome
+links them by `precedingEvent` and they hold the same entity (Phase 2 of `create_pathway_logic_network`). One Reactome
+reaction becomes one copy per choice of set members. Both are intended.
+
+specs/185 called "unconnected copies" one defect. Read against the code and Release 98, its three examples are three
+different things:
+
+| Example | Verdict |
+|---|---|
+| RAS:GTP: 93 of 148 copies unused | **By design.** 56 of the 62 reactions that make RAS:GTP have no curated following reaction that uses it (51 have none at all). The gap is Reactome's event links. |
+| Active mTORC1 made by AKT (R-HSA-377186) feeds nothing | **Generator.** A regulator reads one curated producer only. |
+| p-T,Y MAPKs released by R-HSA-5672980 feeds nothing | **Generator.** A capped reaction's set output is not handed to a curated follower. |
+
+## The two changes (logic-network-generator, branch `curated-handoffs-186`, both off by default)
+
+1. **`LNG_REGULATOR_ALL_PRECEDING`.** `append_regulators._existing` returns the first produced copy whose producer is a
+   curated preceding reaction. "mTORC1 phosphorylation of S6K" (R-HSA-165718) has `precedingEvent` to both R-HSA-165680
+   and R-HSA-377186; only the first is read. For an *input*, Phase 2 already joins every preceding producer. Under the
+   flag, a regulator or catalyst with two or more such copies reads one pool of them (`variant_pool`, OR). No copies are
+   merged, so no cycle can be welded (the specs/053 failure).
+2. **`LNG_CAPPED_SPLIT_PRODUCED`.** A reaction with more than `LNG_MAX_VARIANTS` (512) copies that passes every
+   fallback is one copy writing each output under its plain id; `_wire_capped_outputs` joins that node to the member
+   nodes a curated follower reads, but skips a member node another reaction also makes. Under the flag it is fed too.
+   Targets stay limited to curated followers.
+
+## Structural measure (registered first)
+
+`bench/analysis/186/handoff_186.py BUILD OUT`: for every `precedingEvent` pair inside one pathway and every entity the
+preceding reaction outputs and the following one uses under the same stable id (input, catalyst or regulator), is a
+node the first makes joined to a copy of the second, directly or through identity edges only (`variant_split`,
+`variant_pool`, `set_member`, `specialization`)? Reported per role and per cap state, before and after.
+
+- **S1:** the count of unconnected curated hand-offs falls, and no hand-off connected before is unconnected after.
+- Hand-offs still unconnected are listed by cause. A cause that is a third code path (for example a capped reaction
+  whose follower reads a pool) is fixed under this spec as an amendment written before its build.
+
+## Builds (Release 98, generator branch commit, `scripts/catalog.sh build --variant`)
+
+| Build | Pathway list | Flags |
+|---|---|---|
+| C92 | the 92 benchmark pathways | both off (control) |
+| A92 | the 92 benchmark pathways | both on |
+| A28 | the 28 top-level pathways | both on (baseline: `20261126-2322_d6d026b_top98`) |
+
+- **Control:** C92 must reproduce the served Release 98 record: no predicted class differs on the curator and
+  experimental axes. A difference stops the analysis until traced.
+- Single-flag builds of the 92 list are added if A92 moves any class, to attribute the movement.
+
+## Axes
+
+- 92 list: curator (tuning, held-out) and experimental (`catalog.sh bench --build`), korkut.
+- 28 list: Lun 2019 (`bench/analysis/180/lun_report.py`), HPN-DREAM stimuli (specs/184–185 scoring), korkut, decryptM.
+- Every axis is FIT or SELECT; nothing here is a held-out test.
+
+Reported per axis: fixed and broken with the exact McNemar p, pathways moved of how many, RAF set aside beside the
+headline, converged solves, and every moved case group traced to the edges that changed.
+
+## Reading the result
+
+This is a faithfulness change: the curator's link is in the database and the network did not carry it. Adoption is
+Adam's. Registered guards, read on A92 against C92:
+
+- **G1 (no-harm):** curator held-out net ≥ −20 and experimental net ≥ −5, RAF set aside. A failure is traced case by
+  case before anything else is said; a loss that was right only through the missing link is recorded under specs/108.
+- **G2:** converged solves do not fall by more than 1% on either axis.
+
+Written before the run:
+- p70S6K (HPN stimuli) is called UP under insulin and EGF; p90RSK and free p-ERK become reachable from EGF.
+- Curator held-out moves by tens of cases, not hundreds; I do not predict the sign.
+- The model − reachability gap on Lun stays inside its interval.
+
+## Stage 2 (after stage 1 is reported): the other rules
+
+Rules that compensate for a missing connection are re-measured on the new build, one at a time, off against on:
+the regulator fallback "else any produced copy", `DS_RECYCLED_TWIN`, `DS_RNA_TWIN`, `DS_CARRIER_LOOP_MODE=closed_twin`
+and `DS_CARRIER_COMPONENT_TWIN`, `LNG_SPECIALIZATION_BRIDGE`, and the variant cap itself (uncapped sizes are counted in
+research.md). The list and its gates are registered as an amendment before those runs.
