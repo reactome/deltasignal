@@ -1,0 +1,90 @@
+# specs/186 research: curated hand-offs the generator drops
+
+Run 2026-11-28, Release 98. Generator branch `curated-handoffs-186`: `9a18289` (changes 1–2), `809b645` (pool naming
+fix), `077141d` (amendment 1). Solver and bench at `27fde9b5`. Every axis here is FIT or SELECT.
+
+**State: stage 1 is incomplete.** The structural target is met and the 92-pathway axes are measured. The top-level
+axes (Lun, HPN-DREAM stimuli) are not: Signal Transduction no longer solves inside the 10-minute limit.
+
+## Builds
+
+| Build | List | Generator | Flags | Curated edges | Nodes |
+|---|---|---|---|---|---|
+| `20261128-1350_9a18289_c92_186` | 92 | `9a18289` | off | 252,285 rows | 209,968 rows |
+| `20261128-1350_9a18289_a92_186` | 92 | `9a18289` | changes 1–2 | +1 | same |
+| `20261128-1642_077141d_a92_186b` | 92 | `077141d` | changes 1–3 | +230 | −943 |
+| `20261128-1540_809b645_a28_186b` | 28 | `809b645` | changes 1–2 | | |
+| `20261128-1642_077141d_a28_186c` | 28 | `077141d` | changes 1–3 | | |
+
+`20261128-1437_9a18289_a28_186` is incomplete (a pool named by a variant key broke `export_containment` on Signal
+Transduction and Immune System; fixed in `809b645`) and is not used.
+
+## S1: curated hand-offs (`handoff_186.py`, top-level build, 12,280 hand-offs)
+
+| | Unconnected | Lost |
+|---|---|---|
+| current build `20261126-2322_d6d026b_top98` | 54 (26 input, 20 catalyst, 8 regulator) | |
+| changes 1–2 | 8 | 0 |
+| changes 1–3 | 2 | 0 |
+
+- The 54: GPCR dissociation into Gβγ and Gα:GTP effectors (about 25), ERK (3), mTORC1 (3), coagulation proteases and
+  single cases (about 15), small-molecule regulators Ca²⁺, NADH, AMP (8).
+- The 8 left after changes 1–2 are six reaction pairs with one cause (a capped producer followed by a capped reaction
+  that reads a pool), which amendment 1 fixes.
+- The 2 left are one pair, R-HSA-9604834 → R-HSA-9604829 (SIRT6 at the NOTCH genes), not yet traced.
+- The test is weak by construction: a hand-off counts as connected when any one copy is joined. 54 is a floor.
+- S1 passes.
+
+## Control
+
+`c92` reproduces the recorded Release 98 results (`20261113-1311_baf608b_r98fix`, `r98fix_frozen_h`) exactly: 24,100
+curator and 849 experimental cases, no class and no value differs.
+
+## The 92 benchmark pathways
+
+| Axis | Changes 1–2 against control | Changes 1–3 against control |
+|---|---|---|
+| curator, 24,100 cases | 0 moved | 0 moved |
+| experimental, 849 cases | 0 moved | 0 moved |
+| korkut, 11,626 rows | 0 rows differ | 114 calls change, all in R-HSA-5673001: 0 fixed, 102 broken, 12 newly scored and wrong |
+
+- Changes 1–2 add one edge to the 92 pathways (Class I MHC). The benchmark pathways are small and hold almost none of
+  the dropped hand-offs, so these axes cannot judge the change.
+- **Korkut under change 3, traced.** The capped "Dissociation of RAS:RAF complex" (R-HSA-5672980) releases the set
+  "RAF/MAPK scaffolds" (R-HSA-5672717). Its variants (integrin:fibronectin:SRC complexes, 18 of them) were starting
+  copies, assembled from their proteins by boundary edges and read through `R-HSA-5672717::pool`. Amendment 1 feeds
+  them from the release (25 `variant_split` edges), so they stop being roots and 450 boundary `assembly` edges go.
+  SRC and fibronectin lose starting copies: total SRC reads 0.05 where it read 1, in every drug set, and a SRC pin
+  disappears (144 rows pin fewer nodes). Correct RAF rows fall from 507 to 405 of 600.
+- This is the class specs/018 and specs/049 describe: a release joined back to the start of a cycle leaves the
+  carrier with no supply of its own. The carrier-loop and twin rules do not see a copy fed by `variant_split`.
+- The pairs `_wire_capped_outputs` treats as "following" come from the generator's connectivity table, which under
+  `LNG_DIAGRAM_CONNECTIVITY` is wider than Neo4j `precedingEvent`: R-HSA-5672980's `precedingEvent` followers are
+  R-HSA-5674366 and R-HSA-5674385 only. Which table entry joins the scaffold release to its reader is not yet traced.
+- G1 is read with RAF set aside: 0 on every axis. Raw korkut is −102.
+
+## The top-level pathways: not measured
+
+- Lun (`lun186`) and the HPN stimuli (`stim186`) on `a28_186b` both stopped at Signal Transduction: one solve passed
+  the 600 s limit. On the current build the same solves take seconds. A re-run with a 3,000 s limit (`stim186_t`) was
+  still inside Signal Transduction when this was written.
+- Cause: one cyclic component of 3,927 nodes, where the largest was 958 (nodes in cycles 4,986 → 7,958). It is closed
+  by two `variant_split` edges, R-HSA-169289 (p-T,Y MAPKs released by R-HSA-5672980) → p-MAPK3 and p-MAPK1. ERK is a
+  curated catalyst or regulator of RAF phosphorylation and of steps in the PDGF, FGFR and ERBB2 branches; while its
+  release reached nothing those steps read an unfed copy.
+- The loop is curated. It is the RAF/ERK loop of specs/054 at the scale of the whole network. Immune System and
+  Hemostasis keep their loop structure.
+- The registered predictions (p70S6K called UP, RSK reachable) are untested.
+
+## Uncapping (`uncap_186.py`)
+
+165 reactions are over `LNG_MAX_VARIANTS` = 512 in the top-level build (136 by fallback step 1, 13 by step 2, 16 by
+step 3). Fully decomposed, 35 exceed 20,000 copies each (not counted further); the other 130 total about 358,000
+copies, against about 190,000 copies in the whole build. Removing or raising the cap does not replace the connection.
+
+## What this leaves open
+
+1. Whether Signal Transduction converges at all with the ERK loop closed, and what it then predicts.
+2. A copy fed only by a release that returns it to the start of a cycle needs a supply of its own. Options: keep the
+   boundary decomposition for such a copy, or extend the carrier and twin rules to `variant_split`.
+3. Which rows of the connectivity table are curated `precedingEvent` and which are diagram-derived.
