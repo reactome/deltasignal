@@ -84,3 +84,20 @@ Rules that compensate for a missing connection are re-measured on the new build,
 the regulator fallback "else any produced copy", `DS_RECYCLED_TWIN`, `DS_RNA_TWIN`, `DS_CARRIER_LOOP_MODE=closed_twin`
 and `DS_CARRIER_COMPONENT_TWIN`, `LNG_SPECIALIZATION_BRIDGE`, and the variant cap itself (uncapped sizes are counted in
 research.md). The list and its gates are registered as an amendment before those runs.
+
+## Amendment 1 (2026-11-28, written before its builds): a capped follower that reads a pool
+
+The audit of the first arm build (`20261128-1540_809b645_a28_186b`, generator `809b645`) is S1: 54 unconnected curated
+hand-offs fall to 8, none connected before is lost. The 8 are six reaction pairs with one cause, the third code path
+this spec allowed for: the preceding reaction is capped and writes the entity under its plain id; the following
+reaction is capped too and reads `<stId>::pool`; the pool is fed by variant nodes whose only out-edge is
+`variant_pool`, which `_wire_capped_outputs` does not count as use by the follower, so the plain output feeds nothing
+(R-HSA-983140 → R-HSA-983156, E3:Ub:substrate).
+
+Change, under the same flag `LNG_CAPPED_SPLIT_PRODUCED` (generator `c186` commit after `809b645`): a variant node read
+through a pool counts as consumed by the reactions that read that pool. The plain output then feeds those variant
+nodes by `variant_split`, as it does for a follower that reads them directly.
+
+Builds A92b and A28c repeat A92 and A28 at that commit. A92's results (no case moves on curator, experimental or
+korkut) are kept as the record of the first two changes; A92b is read against the same control. The first arm's Lun
+and HPN runs on `a28_186b` are reported beside A28c's.
