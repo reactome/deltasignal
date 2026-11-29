@@ -151,3 +151,31 @@ out) and promoter-binding reactions (genes in, one transcription-factor:gene com
 ENSEMBL `ReferenceDNASequence`, its protein a UniProt reference; both carry the same primary gene name. The binding in
 `bind_output_slots` compares reference entities, so a gene set never binds to its protein set, capped or not: below
 the cap the reaction becomes the full cross product (every gene makes every protein), above it one pooled copy.
+
+## Amendment 2: a gene makes its own product (`LNG_GENE_PRODUCT_BINDING`)
+
+Builds `20261128-2005_8100a85_g92_186` (pairing only) and `20261128-2057_0000599_g92_186b` (pairing, and the readout
+proxy file lists a producing copy only for the species it writes). Control `c92`. 31 reactions in 15 of the 92
+pathways are paired. Results `g92_186`, `g92_186b` and their `_korkut` arms.
+
+| G92b against control | Moved | Fixed | Broken |
+|---|---|---|---|
+| curator held-out | 56 | 56 | 0 (sign test p 1.4e-17) |
+| curator tuning | 0 | | |
+| experimental | 0 | | |
+| korkut | 10 | 1 | 9 |
+
+- **P1 passes** (56 / 0). **P2 passes**: recall of real changes 0.8311 → 0.8316 (9,190 cases).
+- Fixed: Interferon α/β 48 (338 → 386 of 448 right), Interferon gamma 4, NOTCH1 4. The first build fixed 49; the
+  proxy file accounts for the other 7. Converged solves unchanged (1,724 of 1,725; 244 of 244).
+- I predicted about 125 and fewer than 10 broken. Interferon α/β came in as predicted; Interferon gamma did not.
+- **Interferon gamma keeps 70 false alarms, and the cause is curated.** The gene set is also an input of "GAF binds
+  the GAS promoter elements in the IFNG-regulated genes" (R-HSA-1031713), whose output, "GAF bound to GAS promoter
+  element" (R-HSA-1031710), holds a generic promoter entity (R-ALL-1031708) and not the gene. That complex regulates
+  every expression copy, so one gene's over-expression still raises every product (IRF4 on HLA class I: 3.6× before,
+  2.1× now). In Interferon α/β the matching complex (R-HSA-1015697) holds the gene set itself, so the pairing carries
+  through. A curation-review item, not a generator rule.
+- **Korkut, traced.** All ten moved calls are total AKT under the AKT inhibitor in IL-4/IL-13 signalling
+  (R-HSA-6785807). The drug's pins include the AKT1 gene of a 12-gene expression set. Before, that lowered all twelve
+  products by one twelfth (0.917, no change); now it zeroes AKT1 alone (down; measured no change in 9 of 10). The
+  pairing is right for a gene knockout; the loss is the drug being applied as one.
