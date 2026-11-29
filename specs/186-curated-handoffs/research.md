@@ -336,3 +336,59 @@ starting copies) and the drawn connections read, the loop is 2.7 times larger. T
 3,927-node loop were replaced by drawn links that connect more. The loop is curated and drawn connectivity; what is
 missing is a solver that handles it. Lun and the HPN stimuli were not run on T28: Signal Transduction did not solve
 in 2 h 50 min at 3,927 nodes, and no solve was attempted at 10,524.
+
+## Amendment 4 (2026-11-29): is every loop in the networks in Reactome? (`loop_provenance_186.py`)
+
+Outputs: `~/deltasignal-catalogs/analysis/186/loops_{g92b,s92,t28}.tsv` (per pathway) and `.none.tsv` (every
+unlinked join inside a loop). No build, no solve.
+
+**Edges: yes.** Every reaction edge inside a loop is in Neo4j with that entity (or a set holding it) in that role
+and with the regulator's sign: 34,063 of 34,071 on S92, 194,247 of 194,255 on T28. The 8 exceptions are the
+specs/102 summation supplement in Mitotic G1 (regulations we added on purpose).
+
+**Joins: mostly, not all.** Cyclic nodes that remain when joins are removed:
+
+| | control g92b | S92 | T28 (top-level) |
+|---|---|---|---|
+| as generated | 15,379 | 21,114 | 102,800 |
+| without unlinked joins | 14,148 | 19,799 | 100,317 |
+| also without generator structure | 11,551 | 17,197 | 93,005 |
+| `precedingEvent` and drawn flow links only | 10,069 | 15,702 | 88,952 |
+| `precedingEvent` only | 2,037 | 2,123 | 14,463 |
+| largest loop, as generated | 1,263 | 1,263 | 10,524 |
+| largest, without unlinked joins | 1,263 | 1,263 | 8,001 |
+| largest, also without generator structure | 1,263 | 1,263 | 4,423 |
+| largest, `precedingEvent` only | 885 | 884 | 1,787 |
+
+Reading it:
+
+1. **Most loop material is drawn, not ordered.** About 10% of cyclic nodes sit on loops `precedingEvent` alone
+   closes; adding the drawn flow links gives 74% (S92) and 87% (T28). In the database's own terms, 121 of the 92
+   pathways' reactions are on a `precedingEvent` cycle and 1,161 on a cycle of `precedingEvent` or drawn pairs.
+   The drawn rule pairs every producer of a glyph with every consumer of it. Where a glyph has one producer and
+   one consumer, 86% of the pairs are also a `precedingEvent` (Signal Transduction, 1,117 pairs); where it has
+   several of each, 36% (472 pairs from 48 glyphs).
+2. **Unlinked joins are the generator's.** They add 1,315 cyclic nodes on S92 (5 pathways) and 2,483 on T28
+   (9 pathways), and take Signal Transduction's largest loop from 8,001 to 10,524 and Cell Cycle's from 425 to
+   2,017. Two mechanisms, both read in the code:
+   - *Merges are transitive* (`_get_or_create_entity_uuid`, union-find in Phase 2). A→B and C→B and C→D linked
+     makes A's product D's input. TP53: the tetramer released by USP7 (R-HSA-3215310) or p14ARF (R-HSA-6804996)
+     is linked to "MDM2 binds TP53" and so shares a node with the tetramer the ATR, AMPK, ATM and TP53RK
+     phosphorylations read (94 joins; the loop is unchanged there). Signal Transduction: PIP3 made by PI3Kγ
+     (R-HSA-392300) is PTEN's input (R-HSA-199456) with no link.
+   - *A capped reaction's pool reads every produced copy in the pathway* (`_wire_variant_pool_refs`: "the nodes
+     some reaction produces"), with no test that the producer is linked to the reader. Signal Transduction: Gβγ
+     released by the α2-adrenergic Gz complex (R-HSA-751024) regulates "Membrane estrogen receptors bind SRC"
+     (R-HSA-9021596); no `precedingEvent`, not drawn. This is the same "any produced copy" rule amendment 3 removed
+     from `_existing`, in a second function.
+3. **Structure adopted on purpose closes loops too.** Mitotic G1's 862-node loop is 139 without the specs/102
+   supplement pools (in Cell Cycle the same pools are 408 of the 427 unlinked joins). HDR's 454-node loop is 6
+   without the ubiquitin pass's depletion edges (the specs/066 rings). In Signal Transduction the structural
+   edges (assembly, specialization, depletion) take the largest loop from 8,001 to 2,005; which type does it is
+   not traced yet.
+4. **Withdrawn:** "the Signal Transduction loop is curated and drawn connectivity" (T28 section above). Of its
+   10,524 nodes, 2,005 are a loop of curated edges and curated or drawn links; 853 of `precedingEvent` alone.
+
+Not yet done: the transitive merge and the pool rule are not changed; no arm is registered; the `struct` share
+of the Signal Transduction loop is not split by edge type; whether a many-producer glyph is a statement of flow
+is a question for Adam.
