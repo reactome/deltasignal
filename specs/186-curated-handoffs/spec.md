@@ -127,3 +127,10 @@ false alarms; a handful of other pathways move by a few cases; I expect fewer th
 
 The alternatives question (a knocked-out member of a set of alternatives reads as a proportional fall where curators
 expect no change: RUNX1 H3F3A, ROBO RPL10 and RPL22) is not changed here.
+
+**Amendment 2, second build (written before it).** G92 (`20261128-2005_8100a85_g92_186`) passes P1 as built: 49
+held-out cases fixed, 0 broken (Interferon α/β 42, NOTCH1 4, Interferon gamma 3). Interferon gamma's false alarms
+stay, traced to the readout, not the network: a set readout that has no node of its own is read through
+`entity_reaction_proxy_mapping.csv`, which lists every copy of the producing reaction, including the copies of other
+genes that no longer write that set. Under the same flag the mapping now lists a producing copy only for the species
+it writes (generator `8100a85` + 1). G92b repeats G92 at that commit, same control, same gate.
