@@ -319,3 +319,20 @@ A gene name resolves to every entity whose reference carries it, the gene and it
 Most are in IL-4/IL-13 (36 perturbations), Pre-NOTCH (16), RUNX1 (14), TP53 (12), pluripotency (12), IFN gamma (10).
 For a knockout, pinning the gene is right once the gene makes only its own protein (amendment 2). For a drug it is
 not: an inhibitor acts on the protein (the AKT inhibitor zeroing the AKT1 gene, 9 korkut cases). Not changed here.
+
+### T28: the top-level build with every change and sub-pathway diagrams (`20261129-0928_ebec51c_t28_186`)
+
+| build | nodes | cyclic nodes | largest loop | regulator edges: made / starting copy |
+|---|---|---|---|---|
+| `top98` (Release 98 baseline, no diagram links) | 861,009 | 22,534 | 2,386 | 52,077 / 20,267 |
+| `a28_186c` (hand-off changes 1-3, no diagram links) | 859,500 | 26,709 | 3,927 | 52,077 / 20,267 |
+| T28 | 797,316 | 102,800 | 10,524 | 46,761 / 24,353 |
+
+Largest loop per pathway, top98 → a28_186c → T28: Signal Transduction 958 → 3,927 → 10,524; Immune System 337 →
+824 → 1,574; Cell Cycle 745 → 137 → 2,017; Gene expression 2,386 → 2,386 → 4,423; Metabolism 1,161 throughout.
+
+So the Signal Transduction loop is not made by the fallback. With the fallback gone (4,086 more regulator edges on
+starting copies) and the drawn connections read, the loop is 2.7 times larger. The 605 fallback edges inside the
+3,927-node loop were replaced by drawn links that connect more. The loop is curated and drawn connectivity; what is
+missing is a solver that handles it. Lun and the HPN stimuli were not run on T28: Signal Transduction did not solve
+in 2 h 50 min at 3,927 nodes, and no solve was attempted at 10,524.
