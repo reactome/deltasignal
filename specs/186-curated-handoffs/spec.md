@@ -134,3 +134,55 @@ stay, traced to the readout, not the network: a set readout that has no node of 
 `entity_reaction_proxy_mapping.csv`, which lists every copy of the producing reaction, including the copies of other
 genes that no longer write that set. Under the same flag the mapping now lists a producing copy only for the species
 it writes (generator `8100a85` + 1). G92b repeats G92 at that commit, same control, same gate.
+
+## Amendment 3 (2026-11-29, written before its builds): regulators connect only where curated or drawn
+
+Found while tracing the Signal Transduction loop (research.md, "The loop and the diagrams"). Two generator
+behaviours break the design rule (an entity has its own node per position unless a curated link joins two positions):
+
+1. **The fallback.** A catalyst or regulator with no curated preceding producer is attached to ANY copy some reaction
+   makes (`append_regulators._existing`, "else any produced copy"). 605 of the 616 regulator edges inside the
+   3,927-node loop are that fallback.
+2. **Diagram regulator links are not read.** `_drawn_pairs` pairs a producer's output glyph with a consumer's input
+   and catalyst glyphs only. The diagrams also draw activator and inhibitor glyphs (591 entries in the 108 local
+   Release 98 diagrams). An audit on 2026-07-16 found reading them inert; that was because of the fallback, which
+   already joined every regulator to a produced copy by identity.
+
+**Changes** (generator branch `curated-handoffs-186`, both off by default):
+- `LNG_DIAGRAM_REGULATORS`: a producer's output glyph that a consumer draws as activator or inhibitor is a drawn
+  link. It only chooses the copy the regulator reads; it is not added to the connection table, so it merges no
+  input.
+- `LNG_REGULATOR_LINKED_ONLY`: a catalyst or regulator reads a produced copy only through a `precedingEvent` or a
+  drawn link (input, catalyst, activator or inhibitor glyph). Otherwise it reads a starting copy of its own, one per
+  entity per pathway. A regulator entity nothing in the pathway makes is unchanged.
+
+**Diagrams for top-level builds.** The Release 98 diagram files for every human pathway are fetched from Reactome's
+public download site (Adam approved, 2026-11-29; the current release is 98 and a sampled file is byte-identical to
+the local mirror), and top-level builds run with `LNG_DIAGRAM_SUBPATHWAYS` (specs/070) so a top-level pathway reads
+its sub-pathways' diagrams.
+
+**Builds** (Release 98; every arm carries `LNG_GENE_PRODUCT_BINDING`, adopted in principle by Adam 2026-11-29):
+- control: `20261128-2057_0000599_g92_186b` (pairing only).
+- **D92**: + `LNG_DIAGRAM_REGULATORS` + `LNG_REGULATOR_ALL_PRECEDING` (several linked producers are one pool;
+  alone it moved no case on the 92).
+- **F92**: D92 + `LNG_REGULATOR_LINKED_ONLY`.
+- **T28**: the 28 top-level pathways with F92's flags, `LNG_CAPPED_SPLIT_PRODUCED` and `LNG_DIAGRAM_SUBPATHWAYS`,
+  read against `20261128-1642_077141d_a28_186c` and `20261126-2322_d6d026b_top98`.
+
+**Measures**
+- Structural, per build: cyclic nodes and the largest cyclic component; the regulator and catalyst edges by support
+  (curated link, drawn link, own starting copy); the hand-off audit; on T28 whether Signal Transduction solves.
+- Also counted on the 92: drawn pairs that are a `precedingEvent` and the reverse (a `precedingEvent` no diagram
+  draws).
+- Cases, D92 and F92 against the control: curator tuning and held-out, experimental, korkut; fixed and broken with
+  an exact sign test, with RAF and with RAF set aside; pathways moved of how many; converged solves; the largest
+  groups of broken cases traced. T28: Lun (protocol of record) and the HPN stimuli if Signal Transduction solves.
+
+**Reading.** This is a faithfulness change, so no accuracy gate decides it; adoption is Adam's. Reported as it
+falls. Written before the builds: D92 alone moves fewer than 50 cases on any axis. F92 moves many, and I expect a
+net loss on curator held-out of some hundreds, because most regulator connections in the loop had no curated link
+and the diagrams draw far fewer than the fallback made; a knocked-out regulator that is its own starting copy is
+still pinned by the bench, so losses should be cases where the perturbed gene sits upstream of the regulator.
+
+**Benchmark side (counted, nothing changed):** how many benchmark perturbations pin, and how many readouts read, a
+DNA-level entity (a gene or its transcript) rather than the protein, per axis.
