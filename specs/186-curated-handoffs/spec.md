@@ -155,6 +155,8 @@ behaviours break the design rule (an entity has its own node per position unless
 - `LNG_REGULATOR_LINKED_ONLY`: a catalyst or regulator reads a produced copy only through a `precedingEvent` or a
   drawn link (input, catalyst, activator or inhibitor glyph). Otherwise it reads a starting copy of its own, one per
   entity per pathway. A regulator entity nothing in the pathway makes is unchanged.
+  Clarified before the builds (generator `ebec51c`): an unlinked catalyst or regulator that is also an input of
+  the same reaction copy (a complex modifying itself) is that input, not a new copy.
 
 **Diagrams for top-level builds.** The Release 98 diagram files for every human pathway are fetched from Reactome's
 public download site (Adam approved, 2026-11-29; the current release is 98 and a sampled file is byte-identical to
