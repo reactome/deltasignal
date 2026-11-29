@@ -199,3 +199,33 @@ DNA-level entity (a gene or its transcript) rather than the protein, per axis.
   more. They get no diagram connection today. So a fourth arm, **S92**: F92 plus `LNG_DIAGRAM_SUBPATHWAYS`, reading
   the full Release 98 mirror (`~/reactome-diagrams/98-all`, 1,390 pathways; the 216 files of the old mirror are
   byte-identical in it). Same control, same measures. No prediction beyond: it moves cases mostly in those nine.
+
+## Amendment 4 (2026-11-29): is every loop in a generated network in Reactome?
+
+Adam (2026-11-29), after the top-level build: "I think you need to trace the loops and make sure the generator is
+acting correctly still. I feel like there must be a reason we are creating loops. You will need to make sure each
+loop in the LNs is in Neo4j." Amendment 3 called the Signal Transduction loop "curated and drawn connectivity" from
+counts alone. This amendment checks it link by link. It is an audit: no build, no solve, no case is scored.
+
+`bench/analysis/186/loop_provenance_186.py BUILD_DIR OUT_PREFIX` (its header is the full definition):
+
+- **Edges.** Every `input`, `catalyst`, `regulator` and `output` edge inside a cycle is looked up in Neo4j: that
+  reaction must hold that entity (or a set containing it) in that role, with the regulator's sign.
+- **Joins.** Where a cycle enters an entity node as reaction A's output and leaves as reaction B's participant, the
+  pair must be linked: `pe` (B `precedingEvent` A), `flow` or `reg` (the diagram draws A's output glyph as B's input
+  or catalyst, or as its activator or inhibitor), or `self`. Otherwise the join is `none`: the generator's own. Set
+  pass-throughs (`variant_pool`, `variant_split`, `set_member`) are followed to the reactions at their far end
+  (`pass_linked` / `pass_none`). Any other structural edge is `struct`.
+- **Loops recomputed** with joins removed: `all` (as generated), `linked` (without `none` and `pass_none`),
+  `curated` (also without `struct`), `pe_flow`, `pe_reg`, `pe`.
+
+Builds: the control `20261128-2057_0000599_g92_186b`, S92 `20261129-0843_ebec51c_s92_186`, and the top-level
+T28 `20261129-0928_ebec51c_t28_186`.
+
+Written after a first look at one pathway (TP53 on S92), which is what showed that joins without a link exist.
+Expectation recorded then: every edge is curated; a minority of joins are unlinked, through merges that are
+transitive (one node serving several producer and consumer pairs).
+
+What would count as the generator acting incorrectly: cyclic nodes that are in a loop under `all` and not under
+`linked`, other than through structure a spec adopted on purpose (the specs/102 summation supplement, the
+ubiquitin depletion pass, specialization bridges, recycle edges).
