@@ -88,3 +88,43 @@ copies, against about 190,000 copies in the whole build. Removing or raising the
 2. A copy fed only by a release that returns it to the start of a cycle needs a supply of its own. Options: keep the
    boundary decomposition for such a copy, or extend the carrier and twin rules to `variant_split`.
 3. Which rows of the connectivity table are curated `precedingEvent` and which are diagram-derived.
+
+## Stage 1b (Adam, 2026-11-28): do the curator and experimental cases say the cap handling is right?
+
+Scripts: `uncap_186.py` (which reactions are over the cap, by fallback step), `cap_cases_186.py` (each case's route
+against the cap), `cap_table_186.py` (every pooled input). Control build `20261128-1350_9a18289_c92_186`, results
+`c92_186`. Post hoc, on SELECT and FIT cases.
+
+- 48 reactions are over the cap in 20 of the 92 pathways: 41 by step 1, 1 by step 2, 6 by step 3. They read 128
+  pooled inputs: 79 fed only by made variants, 45 only by starting copies, 4 by both.
+- An earlier pass that counted every pool (the specs/102 regulators and pooled depleters too) is not used.
+
+| | Route depends on a capped reaction | A capped reaction on a route | Route avoids them |
+|---|---|---|---|
+| curator, tuning | 0.794 (446) | 0.644 (388) | 0.856 (2,118) |
+| curator, held-out | 0.802 (808) | 0.722 (36) | 0.877 (5,815) |
+| experimental | 0.902 (61) | 0.792 (96) | 0.848 (554) |
+
+Per pathway the deficit is concentrated: Interferon gamma 0.75 (300 cases) against 1.00, RUNX1 0.41 (34) against 0.89,
+ROBO 0.57 (14) against 0.99, Mitotic G1 0.77 and 0.56 (440) against 0.93. WNT, Interferon α/β, PIP3 and Class I MHC
+show none.
+
+### Traced: Interferon gamma, 75 held-out errors from one capped reaction
+
+"Expression of IFNG-stimulated genes" (R-HSA-1031716, a BlackBoxEvent) has one input, the set "IFNG-regulated genes
+with GAS promoter elements" (15 members, 74 genes flattened), and 15 outputs (eight protein sets and seven proteins).
+Reactome records no pairing of a gene with its protein. The generator binds an output set to an input set by
+reference identity, and a gene and its protein have different reference entities, so nothing binds, the copies
+multiply past the cap, and step 3 writes ONE copy that reads a pool of all 74 genes and writes all 15 outputs.
+
+- Over-expressing IRF4, HLA-A, PML, B2M or CIITA pins that gene's starting copy in the pool, the pool rises, and every
+  product is called UP: 70 false alarms (14 readouts × 5 genes; curators expect no change).
+- Knocking one out moves the pool by 1 part in 74, so its own product is called no change: 5 misses.
+- The 225 right cases are IFNG, STAT1 and JAK1 perturbations, which act through the regulator and are unaffected.
+
+So the single-copy fallback couples every input member to every output. Uncapped, the same reaction would be a full
+cross product of genes and products, which is no better. What is missing is the gene-to-product pairing.
+
+Not yet traced: RUNX1 (pools of 420 nucleosome variants; H3F3A, CBFB, CCND1, RUNX1 called changed where no change is
+expected), ROBO (a 384-variant ribosomal pool; RPL10, RPL22, RPL5), Mitotic G1 (catalyst and regulator pools; AKT1,
+CDKN1B, CCNE1).
