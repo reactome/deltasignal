@@ -215,3 +215,107 @@ with a consumer's `inputs` and `catalysts` only. The 108 local diagrams also car
 `inhibitors` entries, which give 205 and 155 further producer → consumer pairs (2,942 are read today). Curators rarely
 write a `precedingEvent` for a regulation (11 of 616 here), so a regulator's only connection evidence is the diagram,
 and it is ignored.
+
+## Amendment 3 (2026-11-29): diagram regulator links, no fallback, sub-pathway diagrams
+
+Generator `ebec51c` (branch `curated-handoffs-186`). Control `20261128-2057_0000599_g92_186b` (pairing only),
+results `d816bb5b/g92_186b[_korkut]`. Paired with `bench/analysis/186/compare_186.py`.
+
+**Invalid builds.** `20261129-0801_ebec51c_d92_186` and `..._f92_186` read the Release 97 diagrams (no
+`LNG_DIAGRAM_DIR`). Their arms were stopped before any result. Nothing below uses them.
+
+**Diagram mirror.** `~/reactome-diagrams/98-all`: 2,780 files for the 1,390 human pathways with a diagram, fetched
+from Reactome's public download site (current release 98); all parse; the 216 files of the old mirror are identical.
+
+### Do the diagrams and `precedingEvent` agree? (`diagram_agreement_186.py`, 92 pathways)
+
+| | count |
+|---|---|
+| drawn flow links (output glyph = input or catalyst glyph) | 2,534, of which 1,845 are a `precedingEvent` |
+| drawn regulator links (activator or inhibitor glyph) not already a flow link | 318, of which 199 are a `precedingEvent` |
+| `precedingEvent` pairs inside a pathway | 4,569 |
+| ... drawn | 2,044 |
+| ... sharing an entity in the database, not drawn | 1,859, of which 28 have both reactions on the covering diagram |
+| ... sharing no entity (an ordering, not a hand-off) | 666 |
+
+Where both reactions are on the diagram, 2,044 of 2,072 curated hand-offs are drawn: they agree, as Adam expected.
+The other 1,831 are in pathways whose covering diagram draws no reaction at all, only sub-pathway boxes: 9 of the 92
+(R-HSA-73884, 194315, 2559583, 195721, 3700989, 5358351, 5693532, 388841, 73894: base excision repair, RHO GTPases,
+senescence, WNT, TP53 transcription, Hedgehog, DSB Repair, co-stimulation, DNA Repair). Those nine have had no
+diagram connection in any build so far. 12 pathways agree fully in both directions.
+
+### Structure (`structure_186.py`, logic_network + boundary edges)
+
+| build | nodes | cyclic nodes | largest loop | regulator edges: made / starting copy | catalyst edges: made / starting |
+|---|---|---|---|---|---|
+| control | 208,793 | 15,379 | 1,263 | 13,270 / 3,976 | 14,020 / 8,413 |
+| D92 `20261129-0843_ebec51c_d92_186r` | 208,792 | 15,835 | 1,263 | 13,270 / 3,976 | 14,020 / 8,413 |
+| F92 `20261129-0843_ebec51c_f92_186r` | 227,286 | 15,008 | 1,263 | 11,762 / 5,484 | 13,873 / 8,560 |
+| S92 `20261129-0843_ebec51c_s92_186` | 201,375 | 21,114 | 1,263 | 12,947 / 4,299 | 13,916 / 8,517 |
+
+On the 92, 1,508 regulator edges and 147 catalyst edges (11% and 1%) rested on the "any produced copy" fallback;
+with sub-pathway diagrams 323 and 104 do.
+
+### Cases (fixed / broken against the control; RAF does not move in any arm)
+
+| arm | curator held-out | curator tuning | experimental | korkut |
+|---|---|---|---|---|
+| D92 | 0 / 0 | 7 / 93 | 7 / 2 | 17 / 0 |
+| F92 | 12 / 104 | 23 / 164 | 9 / 13 | 36 / 11 |
+| S92 | 26 / 137 | 170 / 735 | 29 / 76 | 66 / 99 |
+
+Accuracy: curator all 21,249 → D92 21,163, F92 21,016, S92 20,573 of 23,511; experimental 643 → 648, 639, 596 of
+845; korkut 8,490 → 8,507, 8,515 of 10,469 and 8,469 → 8,436 of 10,448 (S92; 21 cases leave scoring).
+Converged solves do not change. Results under each build's `results/3ce2872c/` (`5fa3b220` for the `_expx` runs).
+
+The prediction written before the builds was wrong on D92 (93 curator cases move, not fewer than 50) and roughly
+right on F92 in size, wrong in cause.
+
+**Bench guards that fired.** F92 experimental and S92 curator stop with "DS_SELF_INHIBITOR_COPIES=on but no solve
+added a copy pair", S92 experimental with "DS_RNA_TWIN=on but no solve added an RNA supply edge". Both solver rules
+(specs/095, specs/100) join a transcribed mRNA copy to the copy translation reads. The diagram links now make that
+join in the network, so the rules find nothing. Re-run with the rule switched off (`s92_186x`, `s92_186_expx`,
+`f92_186r_expx`), which is the same solve.
+
+**D92, traced by perturbation.** Only Mitotic G1 moves. MYC and MAX now reach the cyclin readouts (54 curator cases
+where the curators wrote no change, read as a change; the experimental MYC knockout cases move the right way, 3
+fixed). ABL1, JAK2, PTK6 and SRC knockouts lose their fall (32). korkut 17 fixed, 0 broken. Not traced to an edge.
+
+**F92, traced to the edges** (regulator slots that lose a made source): complexes a binding reaction makes and that
+inhibit another reaction, with no `precedingEvent`: SOST:LRP5/6 and KRM:DKK:LRP5/6 on "WNT binds to FZD and LRP5/6",
+FRAT1,2:GSK3beta on three beta-catenin phosphorylations, pT298-NLK dimer on TCF/LEF promoter binding, NLK
+mRNA:miR-92b RISC on NLK translation, RUNX2:STAT1 on RUNX2 translocation. These are drawn, but on sub-pathway
+diagrams the build does not read (R-HSA-8878166's own diagram has no glyph for RUNX2:STAT1). So without the
+sub-pathway diagrams the no-fallback rule cuts real connections; F92 alone is not a fair test of it.
+
+**S92: the connections are more faithful and the solver does not cope.** Loops grow in exactly the nine pathways
+(DNA Repair cyclic nodes 887 → 2,496, RHO GTPases 31 → 1,204, senescence 0 → 524, TP53 transcription 74 → 187 with
+its largest loop 74 → 144). In TP53 transcription (curator 147 fixed / 556 broken, experimental 21 / 59, korkut
+50 / 99):
+- the MDM2 that TP53 transcribes is now the MDM2 that degrades TP53 (MDM2 pins 2 → 1), so the TP53-MDM2 negative
+  feedback is closed for the first time;
+- the median readout is then about 2.04x for AKT1 knockout AND AKT1 over-expression, AKT2 both ways, DAXX
+  over-expression, MDM4 knockout; ATM, CHEK2 and BRCA1 knockouts read UP (1.3 to 1.7x) where they read 0.18 to 0.55x;
+  MDM2 itself reads exactly 1 both ways. One value for opposite perturbations is a solver artefact on the new loop,
+  not a prediction. Which rule produces it is not traced yet.
+- WNT's APC and AMER1 knockouts invert in F92 and in S92 (expected UP, read DOWN). Not traced; the release pool
+  (specs/086) and the destruction complex as catalyst of the PP2A step (R-HSA-195297 → R-HSA-3601585) are the
+  candidates.
+
+**Reading.** Not adopted; nothing is a default. The generator changes do what they were registered to do. The
+accuracy fall is where the solver's structural rules (twins, pools, own-product depletion, carrier loops), tuned on
+networks without these connections, meet loops that are now closed. That is stage 2 of this spec: re-examine each
+rule on the new networks, starting with the TP53-MDM2 loop.
+
+### Benchmark pins on DNA-level entities (`dna_pins_186.py`, control build)
+
+A gene name resolves to every entity whose reference carries it, the gene and its transcript included.
+
+| axis | pinned perturbations | pins | on a protein | on a gene | on a transcript | perturbations with a gene/transcript pin | only such pins |
+|---|---|---|---|---|---|---|---|
+| curator | 1,705 | 3,855 | 3,673 | 156 | 26 | 166 | 118 |
+| experimental | 244 | 880 | 852 | 20 | 8 | 20 | 8 |
+
+Most are in IL-4/IL-13 (36 perturbations), Pre-NOTCH (16), RUNX1 (14), TP53 (12), pluripotency (12), IFN gamma (10).
+For a knockout, pinning the gene is right once the gene makes only its own protein (amendment 2). For a drug it is
+not: an inhibitor acts on the protein (the AKT inhibitor zeroing the AKT1 gene, 9 korkut cases). Not changed here.
