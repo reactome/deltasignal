@@ -188,3 +188,14 @@ still pinned by the bench, so losses should be cases where the perturbed gene si
 
 **Benchmark side (counted, nothing changed):** how many benchmark perturbations pin, and how many readouts read, a
 DNA-level entity (a gene or its transcript) rather than the protein, per axis.
+
+**Amendment 3, build correction and a fourth arm (2026-11-29, before any arm was scored).**
+- The first D92 and F92 builds (`20261129-0801_ebec51c_d92_186`, `..._f92_186`) are INVALID: I left out
+  `LNG_DIAGRAM_DIR`, so they read the Release 97 diagrams (89 of 216 files differ from 98). Their arms were stopped
+  before any result; nothing from them is used. D92 and F92 are rebuilt with `~/reactome-diagrams/98`, as the
+  control was.
+- Counted meanwhile (`diagram_agreement_186.py`): 9 of the 92 benchmark pathways have a covering diagram that draws
+  no reaction (it draws sub-pathway boxes): TP53 transcription, DNA Repair, DSB Repair, WNT, RHO GTPases and four
+  more. They get no diagram connection today. So a fourth arm, **S92**: F92 plus `LNG_DIAGRAM_SUBPATHWAYS`, reading
+  the full Release 98 mirror (`~/reactome-diagrams/98-all`, 1,390 pathways; the 216 files of the old mirror are
+  byte-identical in it). Same control, same measures. No prediction beyond: it moves cases mostly in those nine.
