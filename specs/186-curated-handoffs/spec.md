@@ -101,3 +101,29 @@ nodes by `variant_split`, as it does for a follower that reads them directly.
 Builds A92b and A28c repeat A92 and A28 at that commit. A92's results (no case moves on curator, experimental or
 korkut) are kept as the record of the first two changes; A92b is read against the same control. The first arm's Lun
 and HPN runs on `a28_186b` are reported beside A28c's.
+
+## Amendment 2 (2026-11-28, written before its build): a gene makes its own product
+
+Stage 1b (research.md) traced 125 curator held-out errors to one cause: a reaction whose one input is a set of genes
+is enumerated as every gene making every product, because output sets are bound to input sets by reference entity and
+a gene and its protein have different ones. Adam, 2026-11-28: "ok" to the proposed fix.
+
+**Change** (generator `LNG_GENE_PRODUCT_BINDING`, off by default): where a reaction has exactly one input that is a
+set of two or more genes, each gene gets its own copies, which read that gene and write only the outputs it encodes
+(its sequence entity, a set holding it, or a complex with it as a component or set member), paired by gene name. An
+output no gene of the set encodes is written by every copy, as before. The gene set is never pooled past the cap.
+
+**Build:** G92, the 92 benchmark pathways on Release 98 with this flag only (the three hand-off flags off), against
+the same control `c92`.
+
+**Gate** (a false-alarm fix, so the 2026-11-16 form):
+- **P1:** on the curator held-out cases whose call moves, fixed > broken by an exact sign test at p < 0.05.
+- **P2 (sensitivity guard):** held-out recall of measured changes falls by no more than 0.005.
+- Reported, not gated: tuning, experimental, korkut, converged solves, pathways moved of how many, every broken case
+  traced.
+
+Written before the build: Interferon gamma gains about 75 and Interferon α/β about 50, almost all over-expression
+false alarms; a handful of other pathways move by a few cases; I expect fewer than 10 broken.
+
+The alternatives question (a knocked-out member of a set of alternatives reads as a proportional fall where curators
+expect no change: RUNX1 H3F3A, ROBO RPL10 and RPL22) is not changed here.
