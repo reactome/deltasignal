@@ -128,3 +128,26 @@ cross product of genes and products, which is no better. What is missing is the 
 Not yet traced: RUNX1 (pools of 420 nucleosome variants; H3F3A, CBFB, CCND1, RUNX1 called changed where no change is
 expected), ROBO (a 384-variant ribosomal pool; RPL10, RPL22, RPL5), Mitotic G1 (catalyst and regulator pools; AKT1,
 CDKN1B, CCNE1).
+
+### Traced: the other pathways with a deficit
+
+- **Interferon α/β, 50 held-out errors, the same defect.** "Expression of IFN-induced genes" (R-HSA-1015702): 45
+  genes in, 27 outputs. HLA-A and IRF4 over-expression are called UP on every product (48 of their 50 cases), and each
+  one's knockout misses its own product (2).
+- **RUNX1 (H3F3A) and ROBO (RPL10, RPL22): not the cap.** The pooled complex holds a set of alternatives (histone H3
+  has three members; RPL10 has RPL10L, RPL22 has RPL22L1). A pool reads the mean of its variants, so knocking out one
+  alternative reads 0.44–0.48 (H3F3A) or moves the readout 1.5× (RPL10), where curators expect no change. Decomposed
+  copies would read the same mean; this is how an alternative is combined, the question specs/038 measured.
+- **RUNX1 (CBFB, RUNX1, CCND1) and ROBO (RPL5): not the cap.** The pooled inputs there are fed by made variants and
+  the perturbed protein is in every variant.
+- **Mitotic G1 and WNT: not traced.** G1's errors are led by AKT1, CDKN1B and CCNE1 (the p27 assembly-factor role of
+  specs/102); WNT's by WNT5A (31 of 48).
+
+### The gene-to-product defect, sized
+
+It costs 125 curator held-out cases (75 Interferon gamma, 50 Interferon α/β), about 0.7 points of held-out accuracy.
+79 human reactions in Release 98 take a set of genes as input: "Expression of …" BlackBoxEvents (genes in, proteins
+out) and promoter-binding reactions (genes in, one transcription-factor:gene complex out). A gene references an
+ENSEMBL `ReferenceDNASequence`, its protein a UniProt reference; both carry the same primary gene name. The binding in
+`bind_output_slots` compares reference entities, so a gene set never binds to its protein set, capped or not: below
+the cap the reaction becomes the full cross product (every gene makes every protein), above it one pooled copy.
