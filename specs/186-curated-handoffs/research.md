@@ -179,3 +179,39 @@ pathways are paired. Results `g92_186`, `g92_186b` and their `_korkut` arms.
   (R-HSA-6785807). The drug's pins include the AKT1 gene of a 12-gene expression set. Before, that lowered all twelve
   products by one twelfth (0.917, no change); now it zeroes AKT1 alone (down; measured no change in 9 of 10). The
   pairing is right for a gene knockout; the loss is the drug being applied as one.
+
+## The Signal Transduction loop and the diagram connections (Adam, 2026-11-28)
+
+Adam: the loop is likely a generator bug; the generator should follow the diagram's edges and `precedingEvent`, which
+should almost always agree on the 92 pathways; check that this is what happens. Read from the build logs, the build
+files and the local diagram files; no new build.
+
+**1. The top-level builds use no diagram connections at all.** 27 of the 28 top-level pathways log "No diagram (own
+or ancestor) covers …": `~/reactome-diagrams/98` holds 108 diagrams (the benchmark pathways), and a top-level diagram
+draws its sub-pathways as boxes anyway (`LNG_DIAGRAM_SUBPATHWAYS`, specs/070, is off). Signal Transduction's
+connection table is 2,429 `precedingEvent` rows and nothing else. Every result on a top-level build (specs/114, Lun,
+the HPN stimuli of specs/184–185, this spec's hand-off audit, and "RAS:GTP is by design") was measured without them.
+
+**2. On the 92 pathways the two sources agree on 73% of drawn pairs.** 82 pathways have drawn pairs: 2,534 in all,
+1,845 already a `precedingEvent`, 689 added by the diagram. In 15 pathways every drawn pair is already a
+`precedingEvent`. The reverse (a `precedingEvent` the diagram does not draw) is not counted yet.
+
+**3. The loop is closed mostly by a fallback, not by a curated link.** Inside the 3,927-node component
+(`a28_186b`), each edge into a reaction, by whether a reaction that makes the source node precedes the reader:
+
+| Role | A producer precedes the reader | Produced, by no preceding reaction | Starting copy |
+|---|---|---|---|
+| input | 2,064 | 15 | 146 |
+| catalyst | 678 | 74 | 0 |
+| regulator | 11 | 605 | 0 |
+
+`append_regulators._existing` gives a catalyst or regulator "the copy a curated preceding reaction produces, else
+ANY produced copy". 605 of the 616 regulator edges in the loop are that fallback (R-HSA-9653109 and R-HSA-9657583 on
+R-HSA-5672978, 240 copies each; p-ERK R-HSA-109844 on R-HSA-173488). It joins a regulator to a copy no curated or
+drawn link connects it to, which is the opposite of "its own node unless connected".
+
+**4. The diagram draws regulator links the generator does not read.** `_drawn_pairs` pairs a producer's output glyph
+with a consumer's `inputs` and `catalysts` only. The 108 local diagrams also carry 286 `activators` and 219
+`inhibitors` entries, which give 205 and 155 further producer → consumer pairs (2,942 are read today). Curators rarely
+write a `precedingEvent` for a regulation (11 of 616 here), so a regulator's only connection evidence is the diagram,
+and it is ignored.
