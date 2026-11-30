@@ -443,3 +443,20 @@ By perturbation (curator, against S92):
 own pathway's readouts (RAS, SMAD2/3) is not biology, so either the new shared nodes or the dropped producer copies
 interact badly with a solver rule that keys on copies (twins, carrier loops, own-product depletion), or the
 implementation has a defect. Not traced yet. Lun, HPN and the top-level solves were not run.
+
+**Cause of the inversions (traced the same evening, from the build tables; no solve needed).** Under exact
+hand-offs the generator's pool detection stops recognising interconversion cycles, so the solver iterates loops it
+used to balance (specs/039):
+
+| pathway | `pools.csv` rows S92 → X92 | `carrier_loops.csv` rows |
+|---|---|---|
+| RAF/MAP kinase cascade | 56 → 0 | 12 → 60 |
+| Signaling by PTK6 | 53 → 0 | 7 → 57 |
+| Interferon gamma signaling | 3 → 0 | 1 → 1 |
+| TP53 transcription | 25 → 19 | 4 → 15 |
+
+The RAS GDP/GTP cycle is the clearest: with several producers and several followers, RAS:GTP and RAS:GDP are now
+several nodes each, and `find_pools` looks for a cycle through single nodes. The cycle is then read as carrier
+loops, which hold the free form at baseline, and a RAS knockout reads UP. So the inversions are not the wiring
+being wrong; they are the pool and carrier-loop tables not following an entity across its copies. TGF-beta's
+SMAD2/3 inversion is not explained by this table (no pool rows either way) and is not traced.
