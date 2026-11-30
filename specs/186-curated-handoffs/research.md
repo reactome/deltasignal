@@ -658,3 +658,57 @@ generator `c3dd49d` (the reader is the reaction copy the edge points at, as `_wi
 shaped like real data. **P92, P92b and PT28 are all INVALID as measures of the rule, and the Signal Transduction
 figures above (10,524 → 3,499, longest 94 → 50) are WITHDRAWN** until re-measured: they came from disconnecting
 every catalyst and regulator pool.
+
+## Amendment 11 (2026-11-30): the common cause is identity joins across sub-pathways
+
+All on T28 (no fix applied), no rebuild. Scripts kept as run under `bench/analysis/186/whatif/` (ad hoc, untested).
+
+**One edge type left out at a time** (`DROP_EDGE_TYPES`; nodes whose shortest loop is over 50):
+
+| left out | Signal Transduction | Cell Cycle |
+|---|---|---|
+| nothing | 2,482 | 1,071 |
+| depletion | 0 | 0 |
+| variant_pool | 0 | 1,073 |
+| variant_split | 0 | 1,071 |
+| assembly | 1,710 | 0 |
+| recycle | 2,482 | 0 |
+| specialization | 964 | 1,071 |
+
+A long loop needs several generator-made edges at once, so removing any one class breaks it. Immune System's 390
+nodes over 20 need depletion only; DNA Repair's 341 answer to none of these (unlinked merges and curated cycles).
+
+**Depletion targets.** The ubiquitin pass draws a ligase's depletion edge to "all network UUIDs of the substrate
+protein stId": every node of that entity in the pathway. Edges whose target actually feeds the depleter (a directed
+path target → depleter): Immune System 25 of 1,706, Signal Transduction 94 of 497, Cell Cycle 17 of 53. Keeping only
+those: Immune System over 20: 390 → 0; Signal Transduction 5,394 → 4,385; Cell Cycle unchanged.
+
+**The Cell Cycle 100-node loop, traced:** telomere extension → H3.3 deposition → *assembly*: the deposited H3-4
+becomes a component of the H2AFX nucleosome that meiotic recombination reads → meiotic recombination → *assembly*:
+released TOP3A → BLM:TOP3A:RMI → DNA2:BLM… → the ATR-carrying DSB complex, catalyst of "ATR phosphorylates TP53" →
+TP53 → p21 expression → *assembly*: p21 into cyclin E/A:CDK2:p21 → SCF(Skp2) → (unlinked merge) → p-RBL2:SCF ⊣
+p-RBL2 → *recycle* → RBL2:E2F4 → CCNA2 expression → *assembly*: cyclin A into the CCNA:CDK2 that regulates
+telomerase recruitment → telomere extension. 37 joins are `precedingEvent`.
+
+**Reading.** Every mechanism on the long loops is one thing: the generator joins two positions because they hold
+the same entity, with no curated link (a starting complex assembled from any existing copy of a component,
+specs/030; a ligase depleting every copy of its substrate; a pool reading every produced copy, specs/046; a
+merged node serving unlinked pairs). Each was adopted on the 92 benchmark pathways, where a pathway is small enough
+that same-entity and linked nearly coincide. Adam's rule of 2026-11-03 is that pathways join only through curated
+connections, never shared molecules; a top-level build breaks it between its own sub-pathways.
+
+**Scope what-if:** a generator-made edge (assembly, depletion, pools, splits, specialization, recycle, set_member)
+is dropped when its two ends share no lowest-level pathway (the pathway that directly holds a reaction; an entity
+node takes the pathways of the reactions it touches).
+
+| pathway | as built: over 20 / over 50 / largest | cross-pathway generator edges dropped | no generator edge at all |
+|---|---|---|---|
+| Signal Transduction | 5,394 / 2,482 / 10,524 | 271 / 0 / 3,277 | 171 / 0 / 2,849 |
+| Cell Cycle | 1,162 / 1,071 / 2,017 | 13 / 0 / 425 | 9 / 0 / 425 |
+| Immune System | 390 / 0 / 1,574 | 390 / 0 / 1,542 | 0 / 0 / 499 |
+| DNA Repair | 341 / 0 / 620 | 279 / 0 / 608 | 287 / 0 / 608 |
+
+Scoping removes the long loops of Signal Transduction and Cell Cycle almost as completely as removing every
+generator-made edge would; Immune System's are within one pathway and need the depletion-target correction. The
+what-if over-drops in two places (capped splits and specialization bridges follow a curated `precedingEvent` and
+should cross pathways), so a real rule would keep more.
