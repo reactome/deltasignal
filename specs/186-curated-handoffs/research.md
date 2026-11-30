@@ -518,3 +518,26 @@ solving because Neo4j had been stopped (the bench resolves gene names there); th
 
 Still to do: one solve of the MDM2 knockout in TP53 on Y92 with the solver's diagnostics, following the value
 from the pinned gene (R-HSA-3700996) through R-HSA-3700992 and R-HSA-6795667 to the MDM2 node (R-HSA-198644).
+
+## The MDM2 knockout on Y92, traced with one solve (2026-11-30)
+
+A solver container on Y92 (settings as the curator arm), TP53 pathway, the MDM2 gene root (R-HSA-3700996) pinned
+to 0 and to 80×.
+
+- The pin propagates. Knockout: R-HSA-3700992, MDM2 (R-HSA-69486, R-HSA-198644) and p-MDM2 (R-HSA-198638) all read
+  0. Over-expression: all read the 100× ceiling. The gene-to-protein route is intact, and the pool is not frozen.
+  (Amendment 6's premise was wrong for this reason, not only its remedy.)
+- TP53 does not answer because of the hand-off change itself. The TP53 tetramer (R-HSA-3209194) is now two nodes:
+  - one written by tetramerisation alone (R-HSA-6804762), read by the 19 reactions that only it precedes: the ATM,
+    ATR, AMPK and TP53RK phosphorylations and the transcription steps the readouts sit behind;
+  - one written by tetramerisation, USP7 (R-HSA-3215310) and p14ARF (R-HSA-6804996), read by "MDM2 binds TP53"
+    (R-HSA-5633460) and R-HSA-6791409, and a state of the TP53–MDM2 pool.
+  In the control both were one node: MDM2 binding and the phosphorylations drew on the same TP53, the pool balance
+  moved that node when MDM2 was removed (MDM2 knockout 4.74×), and the readouts followed. Under exact hand-offs
+  MDM2 acts only on the copy that it alone reads. Under the knockout the readout-side copy stays at baseline.
+
+**What this means.** The transitive merge was not only a side effect. Two reactions that consume one product
+compete for it, and a shared node is how the network (through the pool balance and depletion edges) lets one
+consumer change what the other sees. Exact hand-offs give each group of consumers its own copy, so a degrader or
+sequesterer no longer reduces what the other consumers read. `LNG_EXACT_HANDOFFS` as built removes a real effect
+(MDM2 on TP53: 50 of 51 curator readouts in the control, 1 of 51 here). Not recommended for adoption as it stands.
