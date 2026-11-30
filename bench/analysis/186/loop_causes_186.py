@@ -6,8 +6,10 @@ walked, and each place it passes through an entity node is classified as in `loo
 
   pe / flow / reg / self      the two reactions are linked in Neo4j or on a diagram (curated)
   none                        one reaction's product is another's participant with no link (a transitive merge)
+  pool_unlinked               the same through a set pass-through (variant_pool, variant_split, set_member); a
+                              pass-through between two LINKED reactions is curated and is not a cause
   <type>                      the loop uses a generator-made edge there: depletion, assembly, dissociation,
-                              specialization, variant_pool, variant_split, set_member, recycle ...
+                              specialization, recycle ...
   supplement                  a regulator edge Neo4j does not hold (the specs/102 summation regulations)
 
 A loop is CURATED if every join is pe, flow, reg or self and every reaction edge is in Neo4j. Per pathway the
@@ -75,21 +77,35 @@ def measure(pdir, pid):
             if roles is None:
                 roles, pe, flow, reg = lp.database(pid)
             causes = set()
-            for i, u in enumerate(loop):
-                prv, nxt = loop[i - 1], loop[(i + 1) % len(loop)]
-                a, b = etype[(prv, u)], etype[(u, nxt)]
-                if kind.get(u) == "reaction":
-                    continue
-                for (x, y), t in (((prv, u), a), ((u, nxt), b)):
-                    if t not in lp.CONSUME and t != "output":
-                        causes.add(t)
-                if b in lp.CONSUME and lp.edge_class(b, sign[(u, nxt)], stid.get(nxt, ""), stid.get(u, ""),
-                                                     roles) in ("not_in_db", "sign_differs"):
-                    causes.add("supplement")
-                if a == "output" and b in lp.CONSUME:
-                    ra, rb = stid.get(prv, ""), stid.get(nxt, "")
-                    if not (ra == rb or (ra, rb) in pe or (ra, rb) in flow or (ra, rb) in reg):
-                        causes.add("none")
+            # rotate the loop to start at a reaction, then take each run of entity nodes between two reactions
+            start = next((i for i, u in enumerate(loop) if kind.get(u) == "reaction"), None)
+            if start is None:
+                causes.add("no_reaction")
+            else:
+                seq = loop[start:] + loop[:start] + [loop[start]]
+                i = 0
+                while i < len(seq) - 1:
+                    j = i + 1
+                    while kind.get(seq[j]) != "reaction":
+                        j += 1
+                    ra, rb = stid.get(seq[i], ""), stid.get(seq[j], "")
+                    types = [etype[(seq[k], seq[k + 1])] for k in range(i, j)]
+                    inner = types[1:-1]                        # entity -> entity edges of the run
+                    role = types[-1]
+                    for t in inner:
+                        if t not in lp.PASS:
+                            causes.add(t)                      # depletion, assembly, specialization, recycle ...
+                    if types[0] != "output" or role not in lp.CONSUME:
+                        causes.add("odd_run")
+                    else:
+                        if lp.edge_class(role, sign[(seq[j - 1], seq[j])], rb, stid.get(seq[j - 1], ""), roles) in (
+                                "not_in_db", "sign_differs") and not inner:
+                            causes.add("supplement")
+                        if all(t in lp.PASS for t in inner):
+                            linked = ra == rb or (ra, rb) in pe or (ra, rb) in flow or (ra, rb) in reg
+                            if not linked:
+                                causes.add("pool_unlinked" if inner else "none")
+                    i = j
             key = tuple(sorted(causes)) or ("CURATED",)
             by_cause[key] += 1
             if not causes:

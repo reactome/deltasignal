@@ -805,3 +805,44 @@ curation item.
 | that, a parent or a grandparent | 15 / 0 | 276 / 0 | |
 | any pathway below the top-level one | 162 / 71 (longest 85) | 276 / 0 | 390 / 0 |
 | (as built) | 1,162 / 1,071 | 5,394 / 2,482 | 390 / 0 |
+
+## Amendment 12 on the top-level build (QT28, `20261130-1356_614b41b_qt28_186`, against T28), and a corrected classification
+
+Loop lengths (nodes whose shortest loop is over 20 / over 50; longest):
+
+| pathway | T28 | QT28 |
+|---|---|---|
+| Cell Cycle | 1,162 / 1,071; 100 | 15 / 0; 29 |
+| Immune System | 390 / 0; 39 | 0 / 0; 16 |
+| DNA Repair | 341 / 0; 36 | 335 / 0; 36 |
+| Signal Transduction | 5,394 / 2,482; 94 (largest component 10,524) | 2,681 / 1,103; 67 (3,788) |
+| all 28 | 7,573 / 3,553; 100 | 3,301 / 1,103; 67 |
+
+Expectation "no node over 50" FAILED (1,103 remain, all Signal Transduction); "over 20 under 1,200" FAILED (3,301).
+
+**Correction to amendment 10.** `loop_causes_186.py` counted every pool or split edge as a generator-made cause.
+Traced on QT28's longest loop (67 nodes: ERBB2/ERBB3 → GRB2:SOS1 → RAS → RAF → ERK → ERK phosphorylates FRS2 on
+FGFR2 → FGFR2 → PI3K → AKT → USP8 → RNF41 ⊣ ERBB3): the GRB2:SOS1 complex is a curated member of the set "RAS GEFs"
+(R-HSA-5672601) and its producer R-HSA-1250486 is a `precedingEvent` of "RAS GEFs promote RAS nucleotide exchange"
+(R-HSA-5672965), as are 29 other receptor reactions. The pool is only how a set-valued catalyst is written. The
+script now follows a run of pass-through nodes between two reactions and calls it curated when those two
+reactions are linked (`pool_unlinked` otherwise). **"Reactome's own long loops top out at 18 reactions" is
+WITHDRAWN**: it excluded every loop through a linked pool.
+
+Corrected, nodes on a loop over 20 by what the loop needs (a loop can need several):
+
+| | T28 (7,573) | QT28 (3,301) |
+|---|---|---|
+| nothing: every join curated or drawn | 1,531 | 1,744 |
+| a depletion edge | 5,671 | 1,208 |
+| a boundary assembly edge | 3,748 | 0 |
+| a specialization bridge | 3,732 | 525 |
+| an unlinked join (merge) | 1,430 | 371 |
+| a recycle edge | 1,147 | 0 |
+| a pool between unlinked reactions | 847 | 64 |
+
+33 distinct fully curated long loops in both builds. So 20% of long-loop nodes were on curated loops before the
+rules and 53% after; the rules removed every long loop that needed an assembly or recycle edge. What is left
+besides curated loops: depletion edges whose target does feed the depleter (the generator's own model of a curated
+ubiquitination or dephosphorylation), specialization bridges (drawn from a `precedingEvent`, specs/067), and
+unlinked merges (DNA Repair).
