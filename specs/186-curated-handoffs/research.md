@@ -712,3 +712,15 @@ Scoping removes the long loops of Signal Transduction and Cell Cycle almost as c
 generator-made edge would; Immune System's are within one pathway and need the depletion-target correction. The
 what-if over-drops in two places (capped splits and specialization bridges follow a curated `precedingEvent` and
 should cross pathways), so a real rule would keep more.
+
+## Amendment 8, corrected rule (P92c, `20261130-1230_c3dd49d_p92c_186`, against S92)
+
+Checked on three pathways before the full build: every pool of Mitotic G1 (10) and WNT (14) has the same members
+as S92; RAF changes two pools (the p-MAPK pool no longer reads the ERK that DUSPs release; 3 keys).
+
+- Networks differ from S92 in 2 of 92 pathways (RAF: two more nodes; Chromatin modifying enzymes: one edge fewer).
+  Pool and carrier-loop tables identical except one row in Cell junction organization (also in P92b; not explained).
+- Curator 0 fixed / 0 broken (0 calls changed); experimental 0 / 0; korkut 18 / 0, all RAF.
+
+So on the benchmark the rule is nearly a no-op and harmless; every case the first two builds moved was the bug.
+The top-level measurement (PT28c) is pending.
