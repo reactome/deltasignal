@@ -305,7 +305,7 @@ Checked against Neo4j (Release 98) before anything was built:
 - In all three the regulator is the product of one named reaction and has no curated use at all (no input,
   catalyst or regulator role), and the summation text does state the effect. The join from the source reaction to
   each target is therefore the rule's own; it is not a `precedingEvent` and is not drawn.
-- **Defect, fixed (generator `13b...` see research):** E3's target test, "catalysed by CDK4/6", reached R-HSA-912458
+- **Defect, fixed (generator `8a4cb5a`):** E3's target test, "catalysed by CDK4/6", reached R-HSA-912458
   (Formation of meiotic heteroduplex) in the top-level Cell Cycle build; its catalyst merely contains CDK4. E3 now
   requires a cyclin D in the catalyst. No benchmark pathway holds that reaction.
 - **Noted, not changed:** E2's regulator (p-T-CDKN1A/B) is also made by a disease reaction (AKT1 E17K,
