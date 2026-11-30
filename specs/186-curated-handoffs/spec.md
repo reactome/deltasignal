@@ -267,3 +267,31 @@ Arm: Y92 with `--server DS_POOL_SUPPLY_REACH=material`, scored against Y92 as sc
 experimental and korkut. Expectation: in TP53 the MDM2 knockout reads UP and MDM2 over-expression DOWN again;
 AKT and MDM4 perturbations leave 1.00; little moves outside TP53. If MDM2 still reads 1.00 the suspicion is wrong.
 No gate; adoption is Adam's.
+
+## Amendment 7 (2026-11-30): loop length
+
+Adam (2026-11-30): "I feel like the fact that there are loops that large indicates something very wrong. I would
+expect there to be loops in general maxing out at say 20 nodes long. I recommend fixing the fix till it is complete
+enough that we can turn it on." `bench/analysis/186/loop_lengths_186.py` measures the shortest loop through every
+cyclic node (the component size reported until now is not a length) and, with `DROP_EDGE_TYPES`, the same with an
+edge type left out. Analysis only; results in research.md. The working target from here on: no node whose shortest
+loop is over 20 nodes unless every join on that loop is curated or drawn.
+
+## Amendment 8 (2026-11-30, written before its builds): a pool reads only linked copies
+
+Amendment 4's second mechanism and amendment 7's main cause of long loops in Signal Transduction. Generator
+`LNG_POOL_LINKED_ONLY` (off by default): in `_wire_variant_pool_refs` a variant key contributes to a pool only the
+copies made by a reaction that precedes, or is drawn into, a reaction reading the pool (the same table the
+regulator rule uses); a key with no such copy contributes one starting copy of its own.
+
+Builds (Release 98, `LNG_DIAGRAM_DIR=~/reactome-diagrams/98-all`), the flag alone on the earlier environments so
+its effect is separable from exact hand-offs:
+- **P92**: the S92 environment plus `LNG_POOL_LINKED_ONLY=1`. Control: S92.
+- **PT28**: the T28 environment plus the flag. Control: T28.
+
+Measures: `loop_lengths_186.py` and `loop_provenance_186.py` on both; pool and carrier-loop table row counts
+against the control before any scoring (amendment 5's lesson); P92 on curator, experimental and korkut against S92.
+
+Expectations: in Signal Transduction the nodes whose shortest loop is over 20 fall from 5,394 (T28) to under
+2,500, and its largest component to under 6,000; unlinked joins through pools on the 92 pathways fall from 487 to
+under 100 (the specs/102 supplement pools are built elsewhere and stay); fewer than 100 curator calls change.
