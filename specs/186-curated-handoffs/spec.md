@@ -317,3 +317,34 @@ Arm: **N92**, the S92 environment with `LNG_SUMMATION_REGULATIONS=0`, against S9
 korkut, with loop lengths. Expectation, from specs/102: about 170 tuning curator cases and about 6 experimental
 cases lost, all in Mitotic G1 and S phase, and Mitotic G1's largest component falling from 862 to about 139.
 Whether the supplement stays is Adam's decision; this measures what it is worth on the current wiring.
+
+## Amendment 12 (2026-11-30, written before its builds): identity joins stay inside one lowest-level pathway
+
+From research amendment 11: every generator-made edge on a long loop is a join by identity with no curated link,
+and the long loops of a top-level build run through such joins between its sub-pathways. Adam's rule of 2026-11-03
+(pathways join only through curated connections, never shared molecules) applied inside a build.
+
+Generator, both off by default (commit on `curated-handoffs-186`, see research for the sha):
+- `LNG_IDENTITY_SCOPE=leaf`: when a root complex is assembled from components, a copy that some reaction
+  PRODUCES is joined only if it and the complex share a lowest-level pathway (the pathway that directly holds a
+  reaction; a node takes the pathways of the reaction copies it touches). Starting copies are not restricted.
+- `LNG_UB_DEPLETION_UPSTREAM=1`: the ubiquitin pass depletes a copy of the substrate only if that copy feeds the
+  ubiquitination (a directed path to the reaction copy, depletion edges not counting), not every copy in the pathway.
+
+Not changed by this amendment: pools (amendment 8), the transitive merge (amendment 5), specialization bridges,
+recycle edges, capped splits.
+
+Builds (Release 98, `LNG_DIAGRAM_DIR=~/reactome-diagrams/98-all`; amendment 8's corrected pool rule on, exact
+hand-offs off):
+- **Q92**: the S92 environment plus `LNG_POOL_LINKED_ONLY=1`, `LNG_IDENTITY_SCOPE=leaf`, `LNG_UB_DEPLETION_UPSTREAM=1`.
+  Controls: S92, and P92c (the pool rule alone) to separate the two new rules from it.
+- **QT28**: the T28 environment plus the same three. Control: T28.
+
+Measures, in this order: pool and carrier-loop table row counts against S92 (before any scoring);
+`loop_lengths_186.py` and `loop_causes_186.py`; Q92 on curator, experimental and korkut, every moved pathway traced.
+
+Expectations: on QT28 no node has a shortest loop over 50, and nodes over 20 fall from 7,573 to under 1,200 (the
+348 curated ones, DNA Repair's unlinked merges, and what specialization bridges and capped splits still carry).
+On Q92 curator held-out falls: specs/030's assembly joins were worth +197 there, mostly IFN α/β, and some of that
+is cross-pathway; I expect a loss of 20 to 150 held-out cases and will trace it rather than gate on it. This is a
+faithfulness change; adoption is Adam's.
