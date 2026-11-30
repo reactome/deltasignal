@@ -11,6 +11,11 @@ for pid in sys.argv[2:]:
     parents = defaultdict(set)
     for r in get_graph().run("MATCH (p:Pathway {stId:$p})-[:hasEvent*0..]->(sp:Pathway)-[:hasEvent]->(r:ReactionLikeEvent) RETURN r.stId AS r, collect(DISTINCT sp.stId) AS sp", p=pid).data():
         parents[r['r']] = set(r['sp'])
+    # SCOPE_UP=k widens the scope k levels: a leaf pathway also counts as its parent pathways (never the build's own pathway)
+    up = {r['c']: set(r['ps']) - {pid} for r in get_graph().run("MATCH (p:Pathway {stId:$p})-[:hasEvent*0..]->(a:Pathway)-[:hasEvent]->(c:Pathway) RETURN c.stId AS c, collect(DISTINCT a.stId) AS ps", p=pid).data()}
+    for _ in range(int(os.environ.get('SCOPE_UP', '0'))):
+        for r in parents:
+            parents[r] = parents[r] | set().union(*[up.get(x, set()) for x in parents[r]])
     stid, kind = {}, {}
     for r in csv.DictReader(open(pdir/'nodes.csv')): stid[r['uuid']], kind[r['uuid']] = r['diagram_entity_id'], r['node_kind']
     E = []

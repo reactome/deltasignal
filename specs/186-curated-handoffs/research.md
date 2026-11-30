@@ -764,3 +764,44 @@ Generator-made edges, counted not judged: assembly 168,900, dissociation 60,903,
 So nothing curated is lost (R1, R2 clean; 7 hand-offs or drawn links unjoined), and of what the network asserts
 about reactions the only content not in Neo4j is the supplement. The unfaithful part is the 195 unlinked joins and
 the generator-made edges, which is what amendments 11 and 12 address. This is the yardstick for Q92 and QT28.
+
+## Amendment 12 results (Q92, `20261130-1356_614b41b_q92_186`, against S92) and what the refused joins are
+
+Tables and fidelity: pool and carrier-loop tables as S92; `fidelity_186.py` identical to the S92 baseline on every
+curated line (edges, reactions, participants, hand-offs, drawn links), unlinked joins 195 → 187, depletion 622 → 513.
+Build log: 1,995 produced copies in another lowest-level pathway not joined; 2,445 substrate copies not depleted.
+
+| axis | fixed | broken | net | accuracy |
+|---|---|---|---|---|
+| curator, 23,511 | 106 | 204 | −98 | 20,573 → 20,475 |
+| curator held-out | 19 | 8 | +11 | 16,723 → 16,734 |
+| experimental, 845 | 24 | 17 | +7 (p 0.35) | 596 → 603 |
+| korkut, 10,448 | 80 | 0 | +80 | 8,436 → 8,516 |
+
+The curator loss is Mitotic G1 (54 / 179; elsewhere 52 / 25), and there it is the scope rule alone (76 copies
+refused; the depletion rule changed nothing). Broken: PPP2R1A, RBL1, RBL2, ABL1, JAK2, SRC, PTK6, CDKN2A
+perturbations now read no change. On the measured axes Mitotic G1 gains (experimental 22 / 12, korkut 29 / 0).
+Against the original control g92b: curator 21,249 → 20,475, experimental 643 → 603, korkut 8,469 → 8,516.
+
+**Are the refused joins in the database or on the diagrams? (Adam, 2026-11-30.)** Checked for Mitotic G1
+(`whatif/cross_pathway_joins_186.py`, S92 network): 42 distinct joins of a produced protein into a starting complex
+across lowest-level pathways. `precedingEvent`: 0 of 42. Drawn link: 0 of 42. 38 have both reactions on the same
+diagram (Mitotic G1's own) and the diagram does not connect them: the product is one glyph, the complex that
+contains it another, with no line between. 4 are on different diagrams. The website renders these files.
+
+In Neo4j, of the 20 proteins that gene-expression reactions make in Mitotic G1, 10 are the input of no reaction
+anywhere in Reactome: CCNA1, CCNA2, CCNE1 (the cytosolic copy; its `precedingEvent` follower, "Formation of Cyclin
+E:Cdk2 complexes", takes a different entity), CDK1, E2F1, POLA1, DHFR, RRM2, TK1, TYMS. The complexes that hold
+cyclin A, cyclin E, CDK1 and E2F1 exist only as starting complexes; nothing forms them from the expressed protein.
+So these joins are the generator filling a gap in the event graph, not reading a link. Each is a concrete
+curation item.
+
+**Scope level what-if (T28, no rebuild; nodes over 20 / over 50):**
+
+| scope: a generator edge is kept when its ends share… | Cell Cycle | Signal Transduction | Immune System |
+|---|---|---|---|
+| a lowest-level pathway | 13 / 0 | 271 / 0 | 390 / 0 |
+| that or a parent | 15 / 0 | 276 / 0 | |
+| that, a parent or a grandparent | 15 / 0 | 276 / 0 | |
+| any pathway below the top-level one | 162 / 71 (longest 85) | 276 / 0 | 390 / 0 |
+| (as built) | 1,162 / 1,071 | 5,394 / 2,482 | 390 / 0 |
