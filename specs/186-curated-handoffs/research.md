@@ -392,3 +392,54 @@ Reading it:
 Not yet done: the transitive merge and the pool rule are not changed; no arm is registered; the `struct` share
 of the Signal Transduction loop is not split by edge type; whether a many-producer glyph is a statement of flow
 is a question for Adam.
+
+## Amendment 5 (2026-11-29): exact hand-offs (`LNG_EXACT_HANDOFFS`, generator `90d68ce`)
+
+Builds `20261129-2150_90d68ce_x92_186` (control S92) and `20261129-2150_90d68ce_xt28_186` (control T28). The first
+builds (`20261129-2106_7f82ffd_*`) are INVALID: the change made two pools of one catalyst deplete one target, the
+depleter pool was named `<stId>::pool::pool`, and the export crashed on WNT and Signal Transduction. Fixed in
+`90d68ce` (a pool of pools is named after the entity) with a test.
+
+**Structure** (`loop_provenance_186.py`, `structure_186.py`):
+
+| | S92 | X92 | T28 | XT28 |
+|---|---|---|---|---|
+| nodes | 201,375 | 201,874 | 797,316 | 799,230 |
+| unlinked joins, role input | 148 | 0 | 7,203 | 0 |
+| unlinked joins, role catalyst | 101 | 96 | 135 | 50 |
+| unlinked joins through pools and splits | 487 | 475 | 3,618 | 3,242 |
+| cyclic nodes | 21,114 | 21,254 | 102,800 | 103,619 |
+| largest loop | 1,263 | 1,263 | 10,524 | 9,178 |
+
+Signal Transduction 10,524 → 9,178; Cell Cycle 2,017 → 480; Mitotic G1 (92 build) 862 → 480.
+Expectations: "input `none` joins fall to zero" held. "Cyclic nodes fall" was WRONG: they rise slightly, because a
+producer with several followers writes extra copies. "Signal Transduction stays above 8,000" held.
+
+**Cases, X92 against S92** (fixed / broken; curator and experimental with `DS_SELF_INHIBITOR_COPIES=off`, and
+`DS_RNA_TWIN=off` on experimental, as S92 was scored, because the bench guards fire again):
+
+| axis | fixed | broken | net | accuracy |
+|---|---|---|---|---|
+| curator, all 23,511 | 373 | 253 | +120 | 20,573 → 20,693 |
+| curator held-out | 18 | 73 | −55 | 16,723 → 16,668 |
+| curator tuning | 355 | 180 | +175 | 3,850 → 4,025 |
+| experimental, 845 | 35 | 26 | +9 (p 0.31) | 596 → 605 |
+| korkut, 10,448 | 122 | 56 | +66 | 8,436 → 8,502 |
+
+"Fewer than 50 curator cases change class" was WRONG: 783 calls change.
+
+Against the original control g92b the build is still behind: curator 21,249 → 20,693 (102 / 658), experimental
+643 → 605 (12 / 50), korkut 8,469 → 8,502 (74 / 41).
+
+By perturbation (curator, against S92):
+- TP53 310 / 152. Fixed: CDKN2A, DAXX, ATM, BRCA1. Broken: MDM4, AKT1 and AKT2 knockouts, which now read no change
+  where curators expect UP (45 each).
+- Mitotic G1 39 / 3 (ABL1, JAK2, SRC, PTK6 knockouts). RUNX2 12 / 0 (PPM1D).
+- Held-out losses are whole perturbations that INVERT: PTPN11 in IFN-gamma (34; knockout expected UP reads DOWN and
+  the reverse), DOK1 in PTK6 (19), SMAD2 and SMAD3 knockouts in TGF-beta reading UP (10); in RAF the KRAS, NRAS and
+  HRAS knockouts read UP (18).
+
+**Reading.** The change does what was asked of the wiring. It is not ready to adopt: a knockout reading UP at its
+own pathway's readouts (RAS, SMAD2/3) is not biology, so either the new shared nodes or the dropped producer copies
+interact badly with a solver rule that keys on copies (twins, carrier loops, own-product depletion), or the
+implementation has a defect. Not traced yet. Lun, HPN and the top-level solves were not run.
