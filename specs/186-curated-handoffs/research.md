@@ -724,3 +724,20 @@ as S92; RAF changes two pools (the p-MAPK pool no longer reads the ERK that DUSP
 
 So on the benchmark the rule is nearly a no-op and harmless; every case the first two builds moved was the bug.
 The top-level measurement (PT28c) is pending.
+
+**Amendment 8 on the top-level build (PT28c, `20261130-1230_c3dd49d_pt28c_186`, against T28): almost no effect.**
+Signal Transduction: largest component 10,524 → 10,393, longest shortest loop 94 → 94, nodes over 50: 2,482 →
+2,369, over 20: 5,394 → 5,488. Cell Cycle and Immune System unchanged. The earlier improvement was entirely the
+reader bug. Why the correct rule does little: a member node passes if ANY reaction that makes it is linked to the
+pool's reader, and with the transitive merge one node is made by linked and unlinked reactions together. The rule
+is correct and harmless; it is not the lever for long loops.
+
+## Amendment 12, first check (Cell Cycle alone, `20261130-1354_614b41b_qcc_186`, against T28's Cell Cycle)
+
+A first attempt did not run: `LNG_IDENTITY_SCOPE` was not registered and the generator's unknown-option guard
+refused it (nothing built; folder removed; registered in generator `614b41b`).
+
+With `LNG_IDENTITY_SCOPE=leaf` and `LNG_UB_DEPLETION_UPSTREAM=1` (and the pool rule): largest component 2,017 →
+474; longest shortest loop 100 → 29; nodes over 50: 1,071 → 0; over 20: 1,162 → 15 (the no-rebuild what-if gave
+13). Build log: 1,635 produced copies in another lowest-level pathway not joined into root complexes; 45 copies
+not depleted because they do not feed the ubiquitination. Full builds Q92 and QT28 follow.
