@@ -583,3 +583,55 @@ What-if on XT28, leaving an edge type out of the graph (no rebuild; nodes whose 
 Pools are the main cause in Signal Transduction and depletion the second. Dropping every pool edge is a what-if,
 not a rule (linked pools are legitimate); the rule is amendment 4's mechanism 2, a pool reading only copies made
 by reactions linked to its reader.
+
+## Amendment 8 (2026-11-30): pools read only linked copies (`LNG_POOL_LINKED_ONLY`)
+
+Builds `20261130-1006_de87bd4_p92_186` (control S92) and `20261130-1006_de87bd4_pt28_186` (control T28).
+
+**The first builds leave the specs/102 regulations inert, so their Mitotic G1 and Cell Cycle results are INVALID.**
+The summation regulators are `<stId>::pool` references wired by the same function; no `precedingEvent` or drawn
+link joins a rule's source reaction to its targets, so the flag read them as unlinked. (I had told Adam the rule
+did not touch them; that was wrong.) Fixed in generator `048f3bd`: a rule's named source reaction is the link for
+its pool. Rebuild: P92b.
+
+Valid from the first builds:
+- Pool and carrier-loop tables on P92 are identical to S92 (712 and 3,391 rows; no pathway differs).
+- Unlinked joins through pools on the 92 pathways: 487 → 51.
+- **Signal Transduction (PT28 against T28):** largest component 10,524 → 3,499; longest shortest loop 94 → 50;
+  nodes whose shortest loop is over 50: 2,482 → 0; over 20: 5,394 → 2,769. Expectations: "largest under 6,000"
+  held, "over 20 under 2,500" narrowly missed.
+- All 28 pathways: nodes on a loop over 50 fall 3,553 → 1,073, all remaining in one Cell Cycle component (median
+  shortest loop 100), which exact hand-offs remove (amendment 7). The two changes are complementary.
+- P92 cases against S92 (Mitotic G1 invalid as above): curator 138 / 195, experimental 5 / 19, korkut 70 / 4. WNT
+  moves for a real reason not yet traced (curator 46 / 36, experimental 0 / 6). "Fewer than 100 curator calls
+  change" was wrong (396).
+
+## Amendment 10 (2026-11-30): what makes every long loop (`loop_causes_186.py`, T28)
+
+Adam (2026-11-30): keep diving; the generator must be right before the solver; the target is 95% against curators.
+For every node whose shortest loop is over 20 nodes the loop was walked and every join classified.
+
+T28, 102,800 cyclic nodes, 7,573 on a loop over 20:
+
+| the loop uses (a loop can use several) | nodes |
+|---|---|
+| a pool edge (`variant_pool`) | 5,689 |
+| a depletion edge | 5,671 |
+| a capped split (`variant_split`) | 5,624 |
+| a boundary assembly edge | 3,748 |
+| a specialization bridge | 3,732 |
+| an unlinked join (transitive merge) | 1,430 |
+| a recycle edge | 1,147 |
+| a specs/102 regulation | 19 |
+| nothing: every join curated or drawn | 348 |
+
+95.4% of long-loop nodes are on a loop that needs a generator-made edge. The 348 that do not are 22 distinct loops,
+the longest 36 nodes (18 reactions), and each is a recognisable cycle: the visual retinoid cycle (15 reactions),
+purine synthesis around PRPP amidotransferase (12–14), NOTCH3 processing and signalling (13–14), chaperone-mediated
+autophagy and LC3 lipidation (12–14), nucleotide excision repair (12–18), clathrin-coated pit assembly (11–12),
+the Cdc25C / cyclin B activation loop (11), lagging-strand synthesis (11), and TP53–MDM2–USP7 with AKT (11).
+
+So Reactome's own long loops top out at 18 reactions, in line with Adam's expectation; everything longer is ours.
+Generator features to check for correctness, in the order they appear on long loops: pools and capped splits
+(`LNG_CAPPED_SPLIT_PRODUCED` is this spec's own amendment 1), ubiquitin-pass depletion, boundary assembly,
+specialization bridges, transitive merges, recycle edges.
