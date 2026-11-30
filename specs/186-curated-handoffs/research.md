@@ -488,3 +488,23 @@ moved (TP53, Mitotic G1, WNT, RUNX1, DSB), where diagram links close loops.
 
 Not done: XT28 was not rebuilt with the detection change; Lun, HPN and top-level solves not run; the capped-pool
 rule (amendment 4, mechanism 2) not changed.
+
+**TP53 by perturbation (curator, 51 readouts each; correct in control / S92 / Y92, median fold in brackets).**
+
+| perturbation | control | S92 | Y92 |
+|---|---|---|---|
+| MDM2 knockout (expected UP) | 50 (4.74) | 0 (1.00) | 1 (1.00) |
+| MDM2 over-expression | 50 (0.42) | 0 (1.00) | 0 (1.00) |
+| MDM4 over-expression | 50 (0.42) | 0 (1.64) | 0 (1.00) |
+| AKT1, AKT2 over-expression | 46 (0.67) | 1 (2.02) | 0 (1.00) |
+| AKT1, AKT2 knockout (expected UP) | 1 (1.04) | 49 (2.04) | 1 (1.00) |
+| ATM, BRCA1, CHEK2 knockout | 40–43 | 1 | 37–40 |
+| CDKN2A, DAXX either way (expected none) | 51 | 1–8 | 49–50 |
+
+Exact hand-offs remove S92's 2.04× artefact (ATM, BRCA1, CHEK2, CDKN2A and DAXX return to the control's answers;
+the AKT knockout "gains" of S92 were that artefact). What remains wrong against the control is one thing: every
+MDM2, MDM4 and AKT perturbation reads exactly 1.00. In the control MDM2 protein (R-HSA-198644) is two nodes, a
+starting copy the knockout pins and a copy made by R-HSA-6795667 (TP53-stimulated MDM2 expression). Since
+amendment 2 and 3 it is one node, made by that reaction, a base state of a pool, and the knockout pins only the
+MDM2 gene (R-HSA-3700996). Why a pinned gene then leaves the pool at exactly baseline is a solver question (the
+cycle balance's supply rule is the first suspect) and is not traced yet.
