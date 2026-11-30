@@ -508,3 +508,13 @@ starting copy the knockout pins and a copy made by R-HSA-6795667 (TP53-stimulate
 amendment 2 and 3 it is one node, made by that reaction, a base state of a pool, and the knockout pins only the
 MDM2 gene (R-HSA-3700996). Why a pinned gene then leaves the pool at exactly baseline is a solver question (the
 cycle balance's supply rule is the first suspect) and is not traced yet.
+
+## Amendment 6 (2026-11-30): `DS_POOL_SUPPLY_REACH=material` on Y92 — NEGATIVE
+
+No call changes on any axis (curator, experimental, korkut: 0 fixed, 0 broken, 0 calls changed), and the MDM2,
+MDM4 and AKT perturbations in TP53 still read exactly 1.00. The suspicion registered in the spec is wrong: the
+pool's supply test is not what holds the MDM2 pool at baseline. The first attempt at these arms failed before
+solving because Neo4j had been stopped (the bench resolves gene names there); those result folders were removed.
+
+Still to do: one solve of the MDM2 knockout in TP53 on Y92 with the solver's diagnostics, following the value
+from the pinned gene (R-HSA-3700996) through R-HSA-3700992 and R-HSA-6795667 to the MDM2 node (R-HSA-198644).
