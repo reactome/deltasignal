@@ -635,3 +635,26 @@ So Reactome's own long loops top out at 18 reactions, in line with Adam's expect
 Generator features to check for correctness, in the order they appear on long loops: pools and capped splits
 (`LNG_CAPPED_SPLIT_PRODUCED` is this spec's own amendment 1), ubiquitin-pass depletion, boundary assembly,
 specialization bridges, transitive merges, recycle edges.
+
+## Amendment 9 (2026-11-30): the specs/102 regulations switched off (N92, `20261130-1059_8a4cb5a_n92_186`, against S92)
+
+| axis | fixed | broken | net |
+|---|---|---|---|
+| curator (all in Mitotic G1, all tuning; held-out 0) | 96 | 193 | −97 |
+| experimental (Mitotic G1) | 9 | 16 | −7 (p 0.23) |
+| korkut (Mitotic G1) | 63 | 4 | +59 |
+
+Mitotic G1's largest component falls 862 → 493 nodes (the expected 139 was wrong: 139 was the figure without any
+unlinked join); its longest shortest loop is 35 nodes either way. So on the current wiring the regulations are
+worth about 97 curator tuning cases and 7 experimental cases and cost 59 korkut cases; 96 curator cases are
+right only without them. The two fit axes disagree. Decision is Adam's; the regulations are unchanged except for
+the E3 scope correction.
+
+**Amendment 8, second defect.** P92b (`20261130-1124_048f3bd_p92b_186`) is identical to P92 in Mitotic G1's pools:
+the link fix had no effect because catalyst and regulator edges carry no `edge_reaction_id`, so the rule found no
+reader for any catalyst or regulator pool and read all of them as unlinked (in Mitotic G1, eight pools, 176
+produced members → 0). My unit test put a reaction id on the regulator edge, which real data never has. Fixed in
+generator `c3dd49d` (the reader is the reaction copy the edge points at, as `_wire_capped_outputs` does) with a test
+shaped like real data. **P92, P92b and PT28 are all INVALID as measures of the rule, and the Signal Transduction
+figures above (10,524 → 3,499, longest 94 → 50) are WITHDRAWN** until re-measured: they came from disconnecting
+every catalyst and regulator pool.
