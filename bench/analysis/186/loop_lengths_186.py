@@ -11,13 +11,16 @@ short loops sharing nodes are one large component, so its size is not a loop len
 - per component: nodes, distinct Reactome reactions and entities, and the longest shortest-loop in it (no node of
   the component needs a longer loop than that to return to itself).
 
-Usage: loop_lengths_186.py BUILD_DIR OUT_TSV [PATHWAY ...]
+Usage: [DROP_EDGE_TYPES=depletion,assembly] loop_lengths_186.py BUILD_DIR OUT_TSV [PATHWAY ...]
+(DROP_EDGE_TYPES is a what-if: the loops that remain without those edge types; nothing is rebuilt.)
 """
 import csv
+import os
 import sys
 from collections import Counter, defaultdict, deque
 from pathlib import Path
 
+DROP = {t for t in os.environ.get("DROP_EDGE_TYPES", "").split(",") if t}   # what-if: leave these edge types out
 BINS = ((2, 4), (5, 8), (9, 20), (21, 50), (51, 10 ** 9))
 
 
@@ -99,6 +102,8 @@ def measure(pdir):
         if (pdir / name).exists():
             with open(pdir / name) as f:
                 for e in csv.DictReader(f):
+                    if e["edge_type"] in DROP:
+                        continue
                     adj[e["source_id"]].add(e["target_id"])
                     nodes.update((e["source_id"], e["target_id"]))
     res, comps = Counter(), []

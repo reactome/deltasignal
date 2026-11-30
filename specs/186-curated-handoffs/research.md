@@ -541,3 +541,45 @@ compete for it, and a shared node is how the network (through the pool balance a
 consumer change what the other sees. Exact hand-offs give each group of consumers its own copy, so a degrader or
 sequesterer no longer reduces what the other consumers read. `LNG_EXACT_HANDOFFS` as built removes a real effect
 (MDM2 on TP53: 50 of 51 curator readouts in the control, 1 of 51 here). Not recommended for adoption as it stands.
+
+## Amendment 7 (2026-11-30): loop LENGTH, not component size (`loop_lengths_186.py`)
+
+Adam (2026-11-30): loops that large indicate something very wrong; loops should max out at about 20 nodes; make the
+fix complete enough to turn on. The "largest loop" reported so far is a strongly connected component, not a loop
+length. Measured now: for every cyclic node, the shortest loop through it, in nodes (entities and reactions count).
+
+| build | cyclic nodes | shortest loop ≤ 20 | 21–50 | 51+ | longest |
+|---|---|---|---|---|---|
+| control g92b (92 pathways) | 15,379 | 15,027 (97.7%) | 352 | 0 | 49 |
+| T28 (top-level) | 102,800 | 95,227 (92.6%) | 4,020 | 3,553 | 100 |
+| XT28 (top-level, exact hand-offs) | 103,619 | 96,582 | 3,941 | 3,096 | 94 |
+
+Component size is mostly variant copies of short loops: the 1,263-node component (R-HSA-5617472) is 3 Reactome
+reactions and 3 entities on a 6-node loop; Gene expression's 4,423-node component is 8 reactions, longest loop 18.
+The long loops are in two components: Signal Transduction (281 reactions, longest 94, median 18) and Cell Cycle
+(68 reactions, median 76).
+
+- **Cell Cycle:** exact hand-offs remove them (nodes with a loop over 50: 1,071 → 0; longest 100 → 29).
+- **Signal Transduction:** they do not (2,482 → 3,096). One 88-node loop traced join by join (PI3K → AKT → USP8 →
+  RNF41 → ERBB3 → ERBB2 → SHC1 → RAS → RAF → ERK → FGFR2 → CBL:GRB2 → EGFR → CDC42 → PAK1 → Gβγ → ESR:SRC → PI3K):
+  31 of its 44 joins are curated (28 `precedingEvent`, 3 drawn). The cascades are chained by generator-made links:
+  three ubiquitin-pass depletion edges (ERBB3:RNF41 ⊣ ERBB3, an FGFR2:CBL:GRB2 pool ⊣ GRB2, an EGFR:CBL:CDC42
+  pool ⊣ CDC42), two pools reading every produced copy (GRB2:SOS1 into the RAS GEF pool; Gβγ into the ESR:SRC
+  regulator pool), one boundary assembly edge (ESR:SRC complex into the PI3K-containing catalyst), one capped split
+  and one specialization bridge.
+
+What-if on XT28, leaving an edge type out of the graph (no rebuild; nodes whose shortest loop is over 20):
+
+| left out | Signal Transduction: nodes over 20, longest, largest component | Cell Cycle |
+|---|---|---|
+| nothing | 5,968, 94, 9,178 | 18, 29, 480 |
+| depletion | 1,267, 40, 3,500 | 18, 29, 480 |
+| assembly | 3,617, 94, 6,827 | 18, 29, 480 |
+| specialization | 2,216, 109, 3,837 | 22, 29, 480 |
+| variant_pool | 175, 40, 2,005 | 8, 31, 425 |
+| depletion and variant_pool | 135, 40, 2,005 | 8, 31, 425 |
+| all four | 124, 28, 2,005 | 2, 22, 425 |
+
+Pools are the main cause in Signal Transduction and depletion the second. Dropping every pool edge is a what-if,
+not a rule (linked pools are legitimate); the rule is amendment 4's mechanism 2, a pool reading only copies made
+by reactions linked to its reader.
