@@ -846,3 +846,44 @@ rules and 53% after; the rules removed every long loop that needed an assembly o
 besides curated loops: depletion edges whose target does feed the depleter (the generator's own model of a curated
 ubiquitination or dephosphorylation), specialization bridges (drawn from a `precedingEvent`, specs/067), and
 unlinked merges (DNA Repair).
+
+## Amendment 15 (2026-11-30): do identity joins connect otherwise-disjoint parts? (what-if, no rebuild)
+
+Adam (2026-11-30): "if terminal outputs were to link to root inputs at will there would be loops everywhere as
+every root input in general becomes a terminal output at some point … but connecting different parts of the graph
+that were disconnected without it sounds good. so you could look for other circumstances where we end up connecting
+different parts of the graph that would otherwise be disjoint. maybe we would find another heuristic."
+
+**Parts of the whole network do not discriminate** (`whatif/disjoint_joins_186.py`, T28): without the identity
+joins the network is one weakly connected part (Cell Cycle 84,785 of 84,800 nodes; Signal Transduction 102,385 of
+106,812), because every reaction reads the pathway's one starting copy of each entity. No join is "between parts".
+In Signal Transduction removing every identity join into a starting complex changes the loops very little (nodes
+over 20: 5,394 → 5,363): there the long loops come from depletion, not from these joins.
+
+**Islands of curated reactions do** (`whatif/island_joins_186.py`): an island is a group of the pathway's reactions
+connected by `precedingEvent` or drawn links. A join is between islands when the reaction that makes the copy and
+the reactions that read the starting complex share no island.
+
+| | Cell Cycle (T28) | Signal Transduction (T28) | Mitotic G1 (S92) |
+|---|---|---|---|
+| reactions / islands (single-reaction islands) | 474 / 38 (19) | 2,589 / 282 (156) | 101 / 6 (5) |
+| identity joins | 592 | 1,267 | 37 |
+| between islands: expression / other | 2 / 213 | 28 / 436 | 1 / 0 |
+| inside one island: expression / other | 20 / 357 | 4 / 799 | 17 / 19 |
+| islands on a cycle of between-island joins | 0 | 0 | 0 |
+| nodes over 20 / over 50, as built | 1,162 / 1,071 | 5,394 / 2,482 | 135 / 0 |
+| … between-island joins only | 15 / 0 | 5,392 / 2,484 | 0 / 0 |
+| … expression joins only | 91 / 0 | 5,363 / 2,455 | 123 / 0 |
+| … no identity join | 15 / 0 | 5,363 / 2,455 | 0 / 0 |
+
+- Between-island joins never close a loop: with only those kept the loops are exactly those of no join at all, and
+  no cycle of islands exists. Adam's criterion holds as stated.
+- Expression joins are mostly INSIDE an island (41 of 72) and do close loops: Mitotic G1's 123 nodes over 20
+  (longest 39) are the E2F → cyclin → CDK → RB → E2F feedback, a real loop that the expression rule sanctions.
+- What neither criterion allows is the inside-island, non-expression joins (357, 799, 19): a product of an
+  ordinary reaction made a component of a starting complex within an already-connected group. Those are the
+  "terminal output linked back to a root input" of Adam's remark, and in Cell Cycle they are what makes the
+  100-node loop.
+
+Candidate rule from this: allow an identity join when the copy is made by gene expression (amendment 14) OR the
+join connects two islands and adds no cycle of islands; refuse the rest. Not built yet (E92/ET28 are building).
