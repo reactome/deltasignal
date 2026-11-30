@@ -229,3 +229,27 @@ transitive (one node serving several producer and consumer pairs).
 What would count as the generator acting incorrectly: cyclic nodes that are in a loop under `all` and not under
 `linked`, other than through structure a spec adopted on purpose (the specs/102 summation supplement, the
 ubiquitin depletion pass, specialization bridges, recycle edges).
+
+## Amendment 5 (2026-11-29, written before its builds): an input reads exactly its linked producers
+
+Amendment 4 found that a Phase 2 merge is transitive. Adam's rule (2026-11-29): if reactions 1 and 2 precede
+reaction 3 through entity 1, entity 1 is one node there. The side effect is that when reaction 2 also precedes
+reaction 4, reaction 1's product reaches reaction 4 with no link. Adam: "yes please fix this."
+
+Generator `LNG_EXACT_HANDOFFS` (off by default, commit `7f82ffd` on `curated-handoffs-186`): a linked input reads
+its one producer's own copy, or, with several producers, one shared node per distinct set of producers, which each
+of those producers writes as well. A producer's own copy that nothing then reads is dropped. Catalysts, regulators
+and pools are not changed by this flag (the capped-pool rule of amendment 4 is a separate change, not made here).
+
+Builds (Release 98, `--env LNG_DIAGRAM_DIR=~/reactome-diagrams/98-all` on both):
+- **X92**: the S92 environment plus `LNG_EXACT_HANDOFFS=1`, 92 pathways. Control: S92.
+- **XT28**: the T28 environment plus the flag, 28 top-level pathways. Control: T28.
+
+Measures, in order:
+1. `loop_provenance_186.py` on both: `none` joins of role `input`, cyclic nodes, largest loop.
+2. `structure_186.py`: nodes and edges (the change adds nodes).
+3. X92 on curator, experimental and korkut against S92 with `compare_186.py`, every moved pathway traced to a case.
+
+Expectations, recorded now: `none` joins with role `input` fall to zero in both builds; S92's cyclic nodes fall by
+fewer than 1,000; the Signal Transduction loop stays above 8,000 nodes (its pool joins remain); fewer than 50
+curator cases change class. No gate: this is a faithfulness change, and adoption is Adam's.
