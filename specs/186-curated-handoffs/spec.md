@@ -253,3 +253,17 @@ Measures, in order:
 Expectations, recorded now: `none` joins with role `input` fall to zero in both builds; S92's cyclic nodes fall by
 fewer than 1,000; the Signal Transduction loop stays above 8,000 nodes (its pool joins remain); fewer than 50
 curator cases change class. No gate: this is a faithfulness change, and adoption is Adam's.
+
+## Amendment 6 (2026-11-30, written before its arms): the MDM2 pool's supply under the new wiring
+
+On Y92 every MDM2, MDM4 and AKT perturbation in TP53 reads exactly 1.00 (research, amendment 5). The MDM2 pool's
+only outside producer is its expression reaction, which TP53 regulates, and TP53 is downstream of the pool. The
+default pool supply test (specs/039 review finding 6) does not count a producer the pool itself reaches, so the
+pool has no supply and rests at baseline. specs/071 wrote `DS_POOL_SUPPLY_REACH=material` for this case (the
+reach test follows material edges only, so a regulated expression stays a supply) and left it off until a
+faithful build was canonical.
+
+Arm: Y92 with `--server DS_POOL_SUPPLY_REACH=material`, scored against Y92 as scored in amendment 5, on curator,
+experimental and korkut. Expectation: in TP53 the MDM2 knockout reads UP and MDM2 over-expression DOWN again;
+AKT and MDM4 perturbations leave 1.00; little moves outside TP53. If MDM2 still reads 1.00 the suspicion is wrong.
+No gate; adoption is Adam's.
