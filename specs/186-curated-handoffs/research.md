@@ -460,3 +460,31 @@ several nodes each, and `find_pools` looks for a cycle through single nodes. The
 loops, which hold the free form at baseline, and a RAS knockout reads UP. So the inversions are not the wiring
 being wrong; they are the pool and carrier-loop tables not following an entity across its copies. TGF-beta's
 SMAD2/3 inversion is not explained by this table (no pool rows either way) and is not traced.
+
+**Cycle detection follows the copies (generator `3f83828`, build `20261130-0009_3f83828_y92_186`, "Y92").**
+`find_pools` skipped a step whose reaction writes more than one node of its product ("ambiguous copies"). Under the
+flag, when those nodes are copies of one entity, the step ends at each. Pool rows: RAF 0 → 60 (S92 56), PTK6 53,
+IFN-gamma 3, TP53 25, as S92.
+
+Cases, Y92 against S92 (same solver settings as above):
+
+| axis | fixed | broken | net | accuracy |
+|---|---|---|---|---|
+| curator, all 23,511 | 368 | 163 | +205 | 20,573 → 20,778 |
+| curator held-out | 18 | 10 | +8 (p 0.19) | 16,723 → 16,731 |
+| curator tuning | 350 | 153 | +197 | 3,850 → 4,047 |
+| experimental, 845 | 34 | 23 | +11 (p 0.19) | 596 → 607 |
+| korkut, 10,448 | 122 | 33 | +89 | 8,436 → 8,525 |
+
+- The inversions are gone: RAF, IFN-gamma (PTPN11), TGF-beta (SMAD2/3) no longer move; PTK6 moves 1 case.
+- TP53 is unchanged from X92: curator 305 / 150, experimental 30 / 23, korkut 122 / 0. Its movement is the wiring
+  change itself, not the pool tables. Not traced.
+- Mitotic G1: curator 39 / 3, korkut 0 / 33. Not traced.
+- New non-convergence: Signaling by EGFR, 36 korkut and 18 curator solves (its largest loop grew 376 → 397).
+
+Against the original control g92b: curator 21,249 → 20,778 (105 / 576; held-out 44 / 147), experimental 643 → 607
+(12 / 48), korkut 8,469 → 8,525 (74 / 18). The remaining gap to the control is the pathways amendment 3 already
+moved (TP53, Mitotic G1, WNT, RUNX1, DSB), where diagram links close loops.
+
+Not done: XT28 was not rebuilt with the detection change; Lun, HPN and top-level solves not run; the capped-pool
+rule (amendment 4, mechanism 2) not changed.
