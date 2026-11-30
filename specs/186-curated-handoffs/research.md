@@ -741,3 +741,26 @@ With `LNG_IDENTITY_SCOPE=leaf` and `LNG_UB_DEPLETION_UPSTREAM=1` (and the pool r
 474; longest shortest loop 100 → 29; nodes over 50: 1,071 → 0; over 20: 1,162 → 15 (the no-rebuild what-if gave
 13). Build log: 1,635 produced copies in another lowest-level pathway not joined into root complexes; 45 copies
 not depleted because they do not feed the ubiquitination. Full builds Q92 and QT28 follow.
+
+## Amendment 13 (2026-11-30): two-way faithfulness check (`fidelity_186.py`), baseline on S92
+
+Adam (2026-11-30): once the loops look solved, "do as many checks as possible to make sure it is faithful to the
+annotations in the graph database / diagrams." The script checks the whole network of every pathway in both
+directions and writes every failing item. Baseline, before the scope rule (S92, 92 pathways):
+
+| check | pass | fail |
+|---|---|---|
+| F1 every reaction edge is in Neo4j in that role and sign | 224,860 | 262 (the specs/102 regulations: Mitotic G1 258, S Phase 4) |
+| F2 every variant's chosen members belong to its sets | 54,170 | 0 |
+| F3 every join between two reactions is linked | 5,654 (`precedingEvent` 4,327, drawn flow 1,108, drawn regulator 218, same reaction 1) | 195 in 27 pathways |
+| R1 every reaction of the pathway is present | 4,976 | 0 |
+| R2 every curated participant is represented | 19,548 | 0 |
+| R3 every `precedingEvent` hand-off is joined | 3,901 (666 more share no entity) | 2 (R-HSA-9604834 → R-HSA-9604829; R-HSA-983140 → R-HSA-983156) |
+| R4 every drawn link is joined | 4,847 | 5 in 4 pathways |
+
+Generator-made edges, counted not judged: assembly 168,900, dissociation 60,903, variant_pool 7,547, set_member
+1,270, variant_split 1,226, depletion 622, specialization 203, recycle 4, released_twin 1.
+
+So nothing curated is lost (R1, R2 clean; 7 hand-offs or drawn links unjoined), and of what the network asserts
+about reactions the only content not in Neo4j is the supplement. The unfaithful part is the 195 unlinked joins and
+the generator-made edges, which is what amendments 11 and 12 address. This is the yardstick for Q92 and QT28.
