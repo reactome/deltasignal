@@ -295,3 +295,25 @@ against the control before any scoring (amendment 5's lesson); P92 on curator, e
 Expectations: in Signal Transduction the nodes whose shortest loop is over 20 fall from 5,394 (T28) to under
 2,500, and its largest component to under 6,000; unlinked joins through pools on the 92 pathways fall from 487 to
 under 100 (the specs/102 supplement pools are built elsewhere and stay); fewer than 100 curator calls change.
+
+## Amendment 9 (2026-11-30, written before its build): the specs/102 summation regulations, checked
+
+Adam (2026-11-30), on the three regulations specs/102 added from reaction summations: "we maybe should not be
+doing this. Or if we are doing it we need to make sure we are doing it correctly."
+
+Checked against Neo4j (Release 98) before anything was built:
+- In all three the regulator is the product of one named reaction and has no curated use at all (no input,
+  catalyst or regulator role), and the summation text does state the effect. The join from the source reaction to
+  each target is therefore the rule's own; it is not a `precedingEvent` and is not drawn.
+- **Defect, fixed (generator `13b...` see research):** E3's target test, "catalysed by CDK4/6", reached R-HSA-912458
+  (Formation of meiotic heteroduplex) in the top-level Cell Cycle build; its catalyst merely contains CDK4. E3 now
+  requires a cyclin D in the catalyst. No benchmark pathway holds that reaction.
+- **Noted, not changed:** E2's regulator (p-T-CDKN1A/B) is also made by a disease reaction (AKT1 E17K,
+  R-HSA-2399969); non-disease builds do not hold it.
+- Open modelling question, not settled here: E1 adds an inhibitor where RB1 binding already consumes the E2F
+  complex, and E2 writes a sequestration as an inhibition of the binding reaction.
+
+Arm: **N92**, the S92 environment with `LNG_SUMMATION_REGULATIONS=0`, against S92 on curator, experimental and
+korkut, with loop lengths. Expectation, from specs/102: about 170 tuning curator cases and about 6 experimental
+cases lost, all in Mitotic G1 and S phase, and Mitotic G1's largest component falling from 862 to about 139.
+Whether the supplement stays is Adam's decision; this measures what it is worth on the current wiring.
