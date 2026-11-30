@@ -511,7 +511,7 @@ cycle balance's supply rule is the first suspect) and is not traced yet.
 
 ## Amendment 6 (2026-11-30): `DS_POOL_SUPPLY_REACH=material` on Y92 — NEGATIVE
 
-No call changes on any axis (curator, experimental, korkut: 0 fixed, 0 broken, 0 calls changed), and the MDM2,
+Almost nothing moves (experimental and korkut: 0 calls changed; curator: 1 call changed, 1 fixed, 0 broken), and the MDM2,
 MDM4 and AKT perturbations in TP53 still read exactly 1.00. The suspicion registered in the spec is wrong: the
 pool's supply test is not what holds the MDM2 pool at baseline. The first attempt at these arms failed before
 solving because Neo4j had been stopped (the bench resolves gene names there); those result folders were removed.
