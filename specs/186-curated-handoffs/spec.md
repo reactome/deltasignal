@@ -348,3 +348,34 @@ Expectations: on QT28 no node has a shortest loop over 50, and nodes over 20 fal
 On Q92 curator held-out falls: specs/030's assembly joins were worth +197 there, mostly IFN α/β, and some of that
 is cross-pathway; I expect a loss of 20 to 150 held-out cases and will trace it rather than gate on it. This is a
 faithfulness change; adoption is Adam's.
+
+## Amendment 14 (2026-11-30, written before its builds): the expression rule agreed with the curator
+
+Adam looked at the traced example on the diagram (CCNA2, R-HSA-68905, made by R-HSA-8964588; "p130 (RBL2) binds
+Cyclin E/A:CDK2", R-HSA-1363306): CCNA2 is not an input of the second reaction at all; it sits three levels inside
+the input complex R-HSA-187496, in a set of four alternatives. He then discussed it with Reactome curator Karen:
+"we agree that in the case where a gene is being expressed in one part of the pipeline that it can be linked to
+other places where it is either a root input or a component of a root input. if this is not loose enough to solve
+all our problems then we should revisit."
+
+Generator `LNG_IDENTITY_SCOPE=expression` (commit on `curated-handoffs-186`, see research):
+- A gene-expression reaction is defined in the database: its output is a protein, no input is that protein, and an
+  input holds the gene or the mRNA of the same gene name (`EXPRESSION_PRODUCTS_QUERY`; it returns exactly the 20
+  expression reactions of Mitotic G1).
+- A copy made by such a reaction may be joined, anywhere in the pathway, as a component of a starting complex, and
+  a starting copy of the same protein reads it.
+- No other produced copy is joined into a starting complex by membership (stricter than `leaf`, which allowed any
+  produced copy inside one lowest-level pathway). A copy the starting node can already reach is still refused.
+
+Builds (Release 98, `LNG_DIAGRAM_DIR=~/reactome-diagrams/98-all`; pool rule and `LNG_UB_DEPLETION_UPSTREAM` on,
+exact hand-offs off): **E92** (S92 environment plus the three) against S92 and Q92; **ET28** (T28 environment plus
+the three) against T28 and QT28.
+
+Measures, in order: pool and carrier-loop tables; `fidelity_186.py`; `loop_lengths_186.py` and `loop_causes_186.py`;
+E92 on curator, experimental and korkut; moved pathways traced.
+
+Expectations: Mitotic G1's curator loss under `leaf` (54 / 179) is NOT recovered, because the cases that broke
+(PPP2R1A, RBL1, RBL2 and the tyrosine kinases) run through dephosphorylated p130/p107 re-entering their complexes,
+which is not gene expression; if so that is the "not loose enough" case to bring back to Adam and Karen. On ET28,
+loops over 50 stay out of Cell Cycle and Immune System; Signal Transduction is about as QT28. Curator held-out
+within ±60 of Q92.
