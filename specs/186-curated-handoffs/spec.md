@@ -397,3 +397,35 @@ order. Expectations: loop lengths on IT28 equal to ET28's within 50 nodes over 2
 loop); on I92 fewer than 60 curator calls change against E92, since Mitotic G1 has one between-island join and
 most benchmark pathways are nearly one island; the value of this rule, if any, is in top-level builds, where it
 restores 200 to 460 joins per pathway that connect otherwise unconnected reactions.
+
+## Amendment 17 (2026-11-30, written before its builds): an identity join may not close a loop
+
+Adam (2026-11-30): "it is really if the edge creates a loop or not. it should only ever go towards a root input and
+only when it does not create a loop. unless you can think of a better rule." And: "mine is on top of honouring
+preceding event stuff and edges annotated in diagrams."
+
+This is what the boundary pass already intends (it refuses a copy the starting complex can reach, specs/018), but
+it tests the network as it stands when the complex is assembled; specialization bridges, recycle edges and capped
+splits are added later and close loops through joins that had passed. Amendments 12, 14 and 16 were stand-ins
+(same lowest-level pathway; gene expression; between islands). Adam's rule replaces them as the base.
+
+Generator `LNG_IDENTITY_JOINS` (`src/loop_free_joins.py`, written on branch `loop-free-186` so the running builds
+are not disturbed; default `as_built`):
+- `loop_free`: on the FINISHED network, every identity join (a boundary `assembly` or `set_member` edge whose
+  source a reaction produces) that lies on a cycle is re-pointed to a starting copy of that entity; repeated until
+  none is on a cycle. Nothing else is ever cut: `precedingEvent` merges, drawn links and reaction edges stay, and a
+  curated loop stays a loop.
+- `loop_free_expression`: the same, but a join whose source is the product of a gene-expression reaction is kept
+  even on a cycle (the amendment 14 exception, for PTCH1-type feedback).
+
+`LNG_IDENTITY_SCOPE` is off in both, so every join the generator used to make is made and only loop-closing ones go.
+
+Builds (Release 98, 98-all diagrams; pool rule and `LNG_UB_DEPLETION_UPSTREAM` on as in E92): **L92** and **LT28**
+(`loop_free`), **LE92** and **LET28** (`loop_free_expression`), against S92/T28 and E92/ET28. Measures in the usual
+order: tables; `fidelity_186.py`; loop lengths and causes; curator, experimental, korkut; plus one new check, that
+NO identity join lies on a cycle in the written network.
+
+Expectations: under `loop_free` no loop needs an assembly edge from a produced copy (0 by construction; the check
+must confirm it); Cell Cycle on LT28 has at most 20 nodes over 20; curator on L92 lands between Q92 (20,475) and
+S92 (20,573), with Mitotic G1 the pathway to watch (its expression joins close loops, so `loop_free` may lose the
+cases `leaf` lost and `loop_free_expression` keep them); Hedgehog under `loop_free` returns to S92's answers.
