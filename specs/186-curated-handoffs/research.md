@@ -1200,3 +1200,40 @@ The solver's switch detection reports 4 alternate states at the exact baseline a
 So this is not a wiring problem and not a rail: once the feedback is closed, "all nodes at 1" is not where the
 model rests, and folds must be taken against the resting state the solver actually reaches. That is solver- and
 bench-side work (a resting solve as the reference), to be registered on its own.
+
+## Amendment 19 result (2026-12-01): the 1% reference fails as registered; a 1% dose decides 8% of curator calls
+
+Arms on LE92 at `1ee769b5`, results under `builds/20261130-2232_d2b3ffc_le92_186/results/1ee769b5/`
+(`le92_matref_x`, `le92_matref_expx`, `le92_matref_korkut`, `le92_ref_x`), each against the same server settings
+under the default reference (`db64d3a4/le92_mat_*`, `88b30b12/le92_186x`). Paired counts over all case rows.
+
+| axis | supply rule | default reference | `nudge` | fixed / broken |
+|---|---|---|---|---|
+| curator (24,100 rows) | default (control) | 20,894 | 19,981 | 450 / 1,363 |
+| curator | `material` | 20,982 | 20,019 | 440 / 1,403 |
+| experimental (849) | `material` | 606 | 482 | 38 / 162 |
+| korkut (10,448 scored) | `material` | 8,394 | 8,605 | 247 / 36 |
+
+Against the registered expectations:
+- **TP53 gains: met.** Curator +162 with `material` (257 / 95) and +212 under the default supply rule (267 / 55);
+  experimental 33 / 13; korkut 119 / 0. The control gain was not expected: TP53's baseline is unstable under the
+  default supply rule too.
+- **Control changes under 1% of curator calls: failed.** 1,897 of 24,100 calls change (7.9%). The registered weakness
+  (a nudge tips a switch) was named for RAF and is far wider: PIP3 354 broken, DSB Repair 306, pluripotent stem
+  cells 304, WNT 77, Mitotic G2 63, TGF-beta 34, PTK6 29. In PIP3 an ERBB2 pin at 0.99x reads the AKT readouts at
+  0.169x, exactly the knockout's value, and 1.01x reads them at 83.5x, the over-expression's value: the answer has no
+  dose response at all, so dividing by the nudged state cancels it.
+- **korkut gains 211**, 116 / 36 of it in PIP3: the same cancellation, removing over-calls there. It is not evidence
+  for the reference.
+- Reference-solve convergence was not printed by this version of the bench (the tally was collected, not reported);
+  the criterion is unread.
+
+Reading. Two different things show as "a 1% dose moves the readout":
+1. One resting state away from the nominal baseline (TP53-MDM2): both nudges land in the SAME state, and the dose
+   response around it is ordered. The reference is the defect; folds against the nudged state are right.
+2. A switch around the baseline (PIP3, the specs/136 loop): the two nudges land in OPPOSITE states. The baseline is
+   the right reference; the calls are rails (specs/108), right or wrong by direction alone.
+
+The nudge reference cannot tell them apart, so it is not usable as registered. What the control arm does measure:
+on this build 7.9% of curator calls are already decided at a 1% dose, in line with specs/108's 8.0% of correct
+held-out cases being rail-dependent at 0.5x / 2x.
