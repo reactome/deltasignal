@@ -1275,3 +1275,18 @@ Standing after this amendment, LE92 on the three axes (curator / experimental / 
 8,454; `material` + `resting` 20,736 / 616 / 8,513; the control build g92b (identity joins as built, default
 reference) 21,249 / 643 / 8,469. The reference accounts for part of the gap the loop-free wiring opened in TP53, not
 all of it, and it is a bench-side measurement: the served product still reports folds against the nominal baseline.
+
+**The two TP53 break classes, traced (one solve each, LE92 + `material`, MDM4 gene R-HSA-349430 pinned at 0, 0.99,
+1.01 and 80; every solve converges).** MDM4 knockout zeroes the MDM2:MDM4 heterodimer (R-HSA-6804932) and every
+reaction that needs it, but the ligase the pathway uses is the curated set "MDM2 dimer, MDM2:MDM4" (R-HSA-6804745),
+and its complex with TP53 (R-HSA-6804885, pooled over the two members) reads 26.9x at the knockout against 27.5x at
+a 1% dose; free TP53 (R-HSA-69488) reads 0.459 against 0.463. The homodimer member carries the ligase alone, so the
+knockout has no effect by the pathway's own annotation: the set says either dimer will do. This is the specs/101 T4
+class (no structural rule reaches it); the curators' expectation that losing MDM4 raises TP53 needs the heterodimer
+to be the more active ligase, which the set does not say. Over-expression does act (80x: free DYRK2 and JMY at
+0.10x, PolyUb-TP53 0.28 -> 0.62). CDKN2A knockout reading DOWN is the mechanism as annotated (p14-ARF holds MDM2 in
+the ternary complex R-HSA-6804999, so losing it frees the ligase); curators and experiments expect no change at
+those readouts, an expectation about unstressed cells and not about the wiring. Neither is a generator defect.
+
+Also seen in that trace and not yet explained: at the resting state the MDM2:TP53 complex pool sits at about 27x
+and free TP53 at 0.46x, so the stable state of the closed loop is one with most TP53 bound.
