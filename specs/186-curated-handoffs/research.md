@@ -1000,3 +1000,20 @@ So the joins that close the E2F feedback carry routes both truths agree on, and 
 them is knockouts of p107 or p130 that the cell did not respond to (one of two redundant pocket proteins). That
 argues for `loop_free_expression` over `loop_free` in Mitotic G1, and puts the RBL1/RBL2 question with the open
 item "should knocking out one of several alternatives read as no change".
+
+**LW92 (`loop_free_wide`) completed.** Its curator arm first stopped at the `DS_RNA_TWIN` guard (the network now
+makes that join itself); re-run as `lw92_186xx` with `DS_SELF_INHIBITOR_COPIES=off` and `DS_RNA_TWIN=off`.
+
+| axis | S92 | L92 | LE92 | LW92 | LW92 vs L92 fixed / broken |
+|---|---|---|---|---|---|
+| curator, 23,511 | 20,573 | 20,490 | 20,585 | 20,441 | 10 / 59 |
+| curator held-out | 16,723 | 16,730 | 16,730 | 16,702 | 7 / 35 |
+| experimental, 845 | 596 | 607 | 592 | 609 | 2 / 0 |
+| korkut | 8,436 | 8,483 | 8,454 | 8,456 of 10,436 scored in both | 3 / 18 |
+
+Against L92 the wide rule loses on curator in WNT 2 / 20, RUNX1 1 / 12, Intrinsic apoptosis 0 / 8, Hedgehog 0 / 8,
+DNA Damage Reversal 0 / 6, Cell Cycle Checkpoints 1 / 4, and gains DNA Damage Bypass 6 / 0; korkut loses RAF's 18
+and gains 3 in L1CAM (a pathway whose pool table it emptied). Twelve korkut cases stop being scorable: a starting
+node that gains an in-edge is no longer a root, so its pin moves. The held-out loss (−28, p 1.5e-5) is the
+over-coupling specs/085 and specs/056 found for identity joins, here without loops. `loop_free_wide` is not
+better than `loop_free`; not recommended.
