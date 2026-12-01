@@ -937,3 +937,49 @@ Tables as every recent build (one extra pool row in Cell junction organization).
 
 As expected: fewer than 60 curator calls change against E92 (32). On the benchmark pathways the islands rule is
 nearly inert. Superseded as the base by amendment 17 (Adam's loop rule), which allows every between-island join.
+
+## Amendment 17 results (2026-12-01): an identity join may not close a loop
+
+Generator branch `loop-free-186` (`d2b3ffc`), built through `LOGIC_NETWORK_GENERATOR=~/gitroot/lng-186-loopfree`.
+
+**Two findings on the way.**
+- IT28 (amendment 16, expression plus between-islands) brought Cell Cycle's long loop back: nodes over 20 / over 50
+  137 / 0 (ET28) → 1,208 / 1,071, longest 100; 6,411 between-island joins. The what-if had said between-island joins
+  never close a loop; in the build they do, through edges the island guard did not track (expression joins, and
+  edges added after assembly). A rule tested while the network is still being built leaks.
+- The first trial of `loop_free` cut nothing in Mitotic G1: the recycle and released-twin edges are appended by the
+  pool export AFTER the network is written, so the test ran on an incomplete network (by hand, 14 joins lay on
+  loops in the written files). Fixed: the step derives those late edges first, counts them, cuts, and repeats
+  until nothing is cut (test added). The three faulty trial builds were removed.
+
+**Builds:** L92 `20261130-2232_d2b3ffc_l92_186` (`loop_free`), LE92 `…_le92_186` (`loop_free_expression`), LW92
+`…_lw92_186` (`loop_free_wide`: every unfed reaction input also reads produced copies of the same entity, small
+molecules excepted, then the loop test). Controls S92 (no identity rule) and E92.
+
+| | L92 | LE92 | LW92 |
+|---|---|---|---|
+| identity joins in the written networks | 1,021 | | 1,242 |
+| … lying on a loop (independent check) | 0 | | 0 |
+| joins cut for closing a loop | 30 (Mitotic G1 14) | (Mitotic G1 4) | 474 of 665 added |
+| pool / carrier-loop tables against S92 | same (one row, Cell junction organization) | | CHANGED in 3 pathways: L1CAM pools 7 → 0, Cell junction organization 3 → 0, Insulin receptor 4 → 12 |
+
+Cases against S92 (fixed / broken; accuracy):
+
+| axis | S92 | L92 `loop_free` | LE92 `loop_free_expression` | LW92 `loop_free_wide` |
+|---|---|---|---|---|
+| curator, 23,511 | 20,573 | 20,490 (42 / 125) | 20,585 (18 / 6) | not run yet |
+| curator held-out, 18,481 | 16,723 | 16,730 (7 / 0) | 16,730 (7 / 0) | |
+| experimental, 845 | 596 | 607 (18 / 7, p 0.04) | 592 (0 / 4) | 609 (20 / 7, p 0.02) |
+| korkut, 10,448 | 8,436 | 8,483 (47 / 0) | 8,454 (18 / 0) | stopped part-way |
+
+- Everything outside Mitotic G1 is the same in L92 and LE92: curator WNT 11 / 4, DNA Damage Bypass 4 / 0, Hedgehog
+  2 / 0, RUNX2 1 / 0; korkut RAF 18 / 0 (the pool rule).
+- **Mitotic G1 is the whole difference**, and the axes disagree about it. Cutting its 14 loop-closing joins (the
+  E2F → cyclin → CDK → RB feedback): curator 24 / 121, experimental 18 / 4, korkut 29 / 0. Keeping them (LE92):
+  curator 0 / 2, experimental 0 / 1, korkut 0 / 0.
+- Expectations: "no identity join on a loop" held; "curator between Q92 and S92" held for L92 (20,490); "Mitotic G1
+  may lose under `loop_free` and keep under the exception" held. "Hedgehog returns to S92's answers" held (2 / 0).
+
+LW92's korkut and curator, and the top-level builds LT28 / LET28 / LWT28, were stopped at Adam's request (CPU for
+a call, 2026-12-01 11:00) and are to be re-run. The eleven invalid and throwaway builds named in earlier sections
+were deleted on 2026-11-30 with Adam's approval (disk space); their names stay in this record.
