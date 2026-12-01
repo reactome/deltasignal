@@ -1100,3 +1100,27 @@ reaction releasing a component unchanged, which then re-enters an earlier step �
 carrier-loop and recycle rules try to make, and it supports the gene-expression exception of amendment 17. Next:
 map each kept and broken loop onto our copies, and check case by case whether our network connects what they
 kept and separates what they cut.
+
+**Issue #303, the curators' cuts mapped onto our builds** (`bench/analysis/303/mpb_cuts_303.py`). 119 of their
+in-loop deletions are a "reaction → entity" output in one of 24 pathways we build:
+
+| where that output stands in our network | control g92b | LE92 |
+|---|---|---|
+| present, on no loop (our per-position copies already separate it) | 83 | 82 |
+| absent (the output is written differently, or not there) | 18 | 18 |
+| on a loop, the written node a pool state (solver balances it) | 7 | 5 |
+| on a loop, a carrier-loop free form (solver's carrier rules) | 3 | 4 |
+| on a loop, in no table | 8 | 10 |
+
+So 70% of what they cut by hand our copies already separate (specs/034 found 86% on Release 97), and about half of
+the rest is handed to a solver rule. The ten on a loop with nothing handling them (LE92):
+- DSB Repair, 4: "BLM mediates dissolution of double Holliday junction", "Resolution of D-loops cleaved by
+  MUS81:EME1…", "Resolution of Holliday junctions cleaved by GEN1…", "D-loop dissociation and strand annealing",
+  each → p-S1981,Ac-K3016-ATM (active ATM released at the end of repair re-entering its start).
+- TP53, 3: "CHEK1 / CHEK2 / PLK3 phosphorylates TP53" → p-S15,S20-TP53 tetramer.
+- Mitotic G2, 2: "FOXM1 stimulates PLK1 transcription" → PLK1 and "FOXM1 stimulates CDC25A transcription" → CDC25A.
+- RAF, 1: "Dissociation of RAS:RAF complex" → p-2S MAP2K dimers.
+
+The Mitotic G2 pair qualifies the first reading: there the curators CUT a feedback through gene expression
+(PLK1 activates FOXM1, FOXM1 induces PLK1), while they kept HOXB1's and GLI1's. So "expression feedback is kept"
+is not a rule they applied uniformly. The TP53 three are in our worst pathway and are the next cases to trace.
