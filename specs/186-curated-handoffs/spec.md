@@ -429,3 +429,18 @@ Expectations: under `loop_free` no loop needs an assembly edge from a produced c
 must confirm it); Cell Cycle on LT28 has at most 20 nodes over 20; curator on L92 lands between Q92 (20,475) and
 S92 (20,573), with Mitotic G1 the pathway to watch (its expression joins close loops, so `loop_free` may lose the
 cases `leaf` lost and `loop_free_expression` keep them); Hedgehog under `loop_free` returns to S92's answers.
+
+## Amendment 18 (2026-12-01, written before its arms): the pool supply rule on the loop-free wiring
+
+Amendment 6 tested `DS_POOL_SUPPLY_REACH=material` only on Y92 (exact hand-offs), where the MDM2 gene knockout
+already propagated; it was never tested on the wiring that keeps the merge. Traced now on LE92 (one solve, TP53):
+under the default rule the knockout zeroes "TP53 stimulates MDM2 transcription" but MDM2 (R-HSA-69486) stays at
+1.00, because its only outside producer is that TP53-regulated reaction and the default supply test drops a
+producer the pool can reach. Under `material`: knockout → MDM2 0, TP53 tetramer 3.14×, CDKN1A mRNA 9.85× (the
+expected direction). Over-expression (80×) → MDM2 100× but TP53 tetramer 1.87× UP, the wrong direction; not traced.
+
+Arm: LE92 with `--server DS_POOL_SUPPLY_REACH=material`, against LE92 as scored in amendment 17, on curator,
+experimental and korkut. Expectations: TP53 gains on curator for MDM2, MDM4 and AKT knockouts (expected UP) and
+loses or stays wrong for their over-expression; net positive in TP53 by more than 100 curator cases; fewer than 30
+curator calls change outside TP53 (specs/071 found the rule a no-op on the canonical build). No gate; adoption is
+the maintainer's.
