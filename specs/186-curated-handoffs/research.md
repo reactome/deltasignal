@@ -983,3 +983,20 @@ Cases against S92 (fixed / broken; accuracy):
 LW92's korkut and curator, and the top-level builds LT28 / LET28 / LWT28, were stopped at Adam's request (CPU for
 a call, 2026-12-01 11:00) and are to be re-run. The eleven invalid and throwaway builds named in earlier sections
 were deleted on 2026-11-30 with Adam's approval (disk space); their names stay in this record.
+
+**Mitotic G1 under `loop_free`, by perturbation (L92 against S92).**
+- Curator calls that change: RBL1 knockout 16 and over-expression 14, RBL2 knockout 9, PPP2R1A knockout 14 and
+  over-expression 15, and ABL1 / JAK2 / PTK6 / SRC knockout and over-expression 6 each all go from the expected
+  change to "none" (broken); CDKN1B over-expression 14 goes UP → DOWN (fixed); MYC and MAX over-expression 2 each
+  go UP → none (fixed).
+- Experimental calls that change: RBL1 knockout 9 and RBL2 knockout 7 go UP → none and are FIXED, because the
+  experiments measured no change there.
+- 24 cases have the same perturbation and readout on both axes. In 16 (RBL1, RBL2 knockout) the curator expects UP
+  and the experiment measured no change: the "gain" from cutting the joins is this label disagreement. Where the
+  two agree, cutting loses more than it gains: CDK4 knockout (DOWN), PPP2R1A knockout (UP) and SRC over-expression
+  (UP) go to "none" (3 broken), RB1 knockout goes UP → none (1 fixed), AKT1 stays wrong both ways.
+
+So the joins that close the E2F feedback carry routes both truths agree on, and the experimental gain from cutting
+them is knockouts of p107 or p130 that the cell did not respond to (one of two redundant pocket proteins). That
+argues for `loop_free_expression` over `loop_free` in Mitotic G1, and puts the RBL1/RBL2 question with the open
+item "should knocking out one of several alternatives read as no change".
