@@ -917,3 +917,8 @@ Original control g92b: curator 21,249, held-out 16,834, experimental 643, korkut
   (a real loop, closed by the join the rule sanctions). The "refuse a copy the starting node can reach" guard let it
   through because it runs before specialization bridges are added (GLI:SUFU → GLI3:SUFU closes the path later):
   a pre-existing ordering weakness. Hedgehog's curator loss (22) coincides with this loop and is not traced.
+
+**Amendment 14 on the top-level build (ET28, `20261130-1600_0aec311_et28_186`; nodes over 20 / over 50; longest):**
+Cell Cycle 137 / 0; 40 (T28 1,162 / 1,071; 100 — QT28 15 / 0; 29). Immune System 0 / 0. DNA Repair 335 / 0. Signal
+Transduction 2,716 / 1,138; 67 (as QT28: its long loops are depletion and specialization, not these joins). All 28:
+3,458 / 1,138. Expectations held (no loop over 50 in Cell Cycle or Immune System; Signal Transduction as QT28).

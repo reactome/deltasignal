@@ -379,3 +379,21 @@ Expectations: Mitotic G1's curator loss under `leaf` (54 / 179) is NOT recovered
 which is not gene expression; if so that is the "not loose enough" case to bring back to Adam and Karen. On ET28,
 loops over 50 stay out of Cell Cycle and Immune System; Signal Transduction is about as QT28. Curator held-out
 within ±60 of Q92.
+
+## Amendment 16 (2026-11-30, written before its builds): joins between islands of curated reactions
+
+Adam (2026-11-30): a join that connects parts of the graph that would otherwise be disjoint is good; a terminal
+output linked back to a root input at will makes loops everywhere. Research amendment 15: with an island defined
+as a group of reactions connected by `precedingEvent` or drawn links, between-island joins never closed a loop in
+Cell Cycle, Signal Transduction or Mitotic G1, and no cycle of islands existed.
+
+Generator `LNG_IDENTITY_SCOPE=expression_islands`: as `expression`, and a produced copy not made by gene expression
+is also joined into a starting complex when the reactions that make it and the reactions that read the complex
+share no island and the join adds no cycle of islands (checked as joins are made, in the boundary pass's
+deterministic order). Everything else stays refused.
+
+Builds (as amendment 14 otherwise): **I92** against E92 and S92; **IT28** against ET28 and T28. Same measures and
+order. Expectations: loop lengths on IT28 equal to ET28's within 50 nodes over 20 (between-island joins close no
+loop); on I92 fewer than 60 curator calls change against E92, since Mitotic G1 has one between-island join and
+most benchmark pathways are nearly one island; the value of this rule, if any, is in top-level builds, where it
+restores 200 to 460 joins per pathway that connect otherwise unconnected reactions.
