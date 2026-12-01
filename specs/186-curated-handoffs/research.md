@@ -1237,3 +1237,41 @@ Reading. Two different things show as "a 1% dose moves the readout":
 The nudge reference cannot tell them apart, so it is not usable as registered. What the control arm does measure:
 on this build 7.9% of curator calls are already decided at a 1% dose, in line with specs/108's 8.0% of correct
 held-out cases being rail-dependent at 0.5x / 2x.
+
+## Amendment 20 result (2026-12-01): the two-sided reference moves only TP53, and gains there on every axis
+
+Arms on LE92 at `6a7d5ea6` (`le92_matrest_x`, `le92_matrest_expx`, `le92_matrest_korkut`, `le92_rest_x`), under
+`builds/20261130-2232_d2b3ffc_le92_186/results/6a7d5ea6/`. Post hoc to amendment 19 (the rule was written after
+reading its cases). Curator counts are valid cases of 23,511.
+
+| axis | supply rule | default reference | `resting` | fixed / broken |
+|---|---|---|---|---|
+| curator | default (control) | 20,585 | 20,698 | 168 / 55 |
+| curator | `material` | 20,673 | 20,736 | 158 / 95 |
+| experimental (849) | `material` | 606 | 616 | 22 / 12 |
+| korkut (10,448 scored) | `material` | 8,394 | 8,513 | 119 / 0 |
+
+Every changed call but two is in TP53 (one Mitotic G1 case on curator, one on experimental). PIP3, DSB Repair,
+pluripotent stem cells, WNT and Mitotic G2 do not move: they are switches around the baseline (their 1% doses read
+exactly the knockout / over-expression values, 0x and 100x), and the rule leaves them on the nominal baseline.
+
+Against the registered expectations:
+- TP53 curator more than +120 with `material`: **not met** (+62: 157 / 95). Experimental more than +15: **not met**
+  (+9: 21 / 12). korkut more than +100: met (+119, 0 broken).
+- PIP3 within 10 cases on every axis: met (0 on all three).
+- Control calls changed under 700: met (238, all but one in TP53; control gains +113).
+- Reference convergence within 2 points of the perturbed solves: **narrowly not met on curator** (3,368 of 3,450,
+  97.6%, against 1,724 of 1,725, 99.9%); met on experimental (482 of 488 against 244 of 244). Both curator arms
+  print the same reference counts.
+
+What the breaks are (same in both curator arms and on experimental):
+- MDM4 knockout, 49 curator cases expected UP: 2.05-2.18x under the default reference, 1.00-1.02x under `resting`.
+  The earlier correct calls were the shift to the resting state and not an effect of MDM4; in the model as wired
+  an MDM4 knockout does nothing to TP53.
+- CDKN2A (p14ARF) knockout, 46 curator cases with `material` (6 without): reads DOWN (0.38-0.70x) where curators and
+  experiments expect no change at these readouts.
+
+Standing after this amendment, LE92 on the three axes (curator / experimental / korkut): as built 20,585 / 592 /
+8,454; `material` + `resting` 20,736 / 616 / 8,513; the control build g92b (identity joins as built, default
+reference) 21,249 / 643 / 8,469. The reference accounts for part of the gap the loop-free wiring opened in TP53, not
+all of it, and it is a bench-side measurement: the served product still reports folds against the nominal baseline.
