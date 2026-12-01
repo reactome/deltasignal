@@ -1150,3 +1150,53 @@ for TP53, our worst pathway (551 curator cases below the control). To test, not 
 targeting the form the readouts follow, as theirs does; (b) what the TP53 cases do with the MDM2-transcription
 feedback open, as theirs is. The feedback itself is real and drawn, so (b) is a measurement of what the solver
 does with it, not a proposal to remove curated biology.
+
+## Amendment 18 results (2026-12-01): `DS_POOL_SUPPLY_REACH=material` on LE92, and what the "2.04×" is
+
+Arms `le92_mat_x`, `le92_mat_expx`, `le92_mat_korkut` against LE92 as scored in amendment 17. Only TP53 moves.
+
+| axis | fixed | broken | net | accuracy |
+|---|---|---|---|---|
+| curator, 23,511 | 89 | 1 | +88 | 20,585 → 20,673 |
+| curator held-out | 0 | 0 | 0 | 16,730 |
+| experimental, 845 | 17 | 3 | +14 (p 0.003) | 592 → 606 |
+| korkut, 10,448 | 0 | 60 | −60 | 8,454 → 8,394 |
+
+Expectations: "TP53 gains more than 100 curator cases" FAILED (+88); "fewer than 30 calls change outside TP53"
+held (0). Against the original control: curator 21,249 → 20,673 (TP53 147 / 468), experimental 643 → 606.
+
+TP53 curator, correct of 51 (median fold) — LE92 | with `material` | control | expected:
+MDM2 KO 0 (1.00) | 49 (3.14) | 50 (4.74) | UP — MDM2 OE 0 (1.00) | 0 (1.87) | 50 (0.42) | DOWN —
+MDM4 KO 49 (2.05) | 49 (2.18) | 0 (0.56) | UP — MDM4 OE 0 (1.64) | 0 (1.44) | 50 (0.42) | DOWN —
+AKT1 KO 49 (2.04) | 49 (2.20) | 1 (1.04) | UP — AKT1 OE 1 (2.02) | 1 (1.96) | 46 (0.67) | DOWN —
+ATM KO 1 (1.31) | 1 (1.29) | 43 (0.18) | DOWN — CHEK2 KO 1 (1.67) | 1 (1.85) | 42 (0.29) | DOWN —
+CDKN2A KO 8 (0.81) | 47 (0.93) | 51 (1.00) | none — CDKN2A OE 2 (3.14) | 2 (3.14) | 51 | none —
+DAXX KO 1 (0.00) | 1 (0.00) | 51 | none — DAXX OE 1 (2.04) | 1 (2.16) | 51 | none.
+
+**The 2.04× is the model's own resting state.** One solve per dose, TP53 on LE92 with `material`, the MDM2 gene
+pinned:
+
+| MDM2 gene | MDM2 | TP53 tetramer (the copy the readouts follow) | CDKN1A mRNA |
+|---|---|---|---|
+| 1.00× (exactly baseline) | 1.00 | 1.00 | 1.00 |
+| 0.99× | 2.15 | 2.16 | 4.68 |
+| 1.01× | 2.21 | 2.16 | 4.65 |
+| 0.9× | 1.82 | 2.22 | 4.92 |
+| 1.1× | 2.39 | 2.13 | 4.53 |
+| 0.5× | 0.64 | 2.51 | 6.31 |
+| 2× | 4.27 | 1.97 | 3.87 |
+| 10× | 24.6 | 1.93 | 3.73 |
+| 80× | 100 | 1.87 | 3.48 |
+
+Every solve converges. The nominal baseline (every node at 1) is a fixed point of the closed TP53–MDM2 loop, but
+an unstable one: a 1% nudge either way lands on a second, stable fixed point with TP53 at about 2.16× and MDM2 at
+about 2.2×. Around THAT state the dose response has the right sign and is monotone: less MDM2, more TP53 (2.51 at
+0.5×, 3.14 at knockout); more MDM2, less TP53 (1.97, 1.93, 1.87). The bench compares each perturbed solve with 1,
+so every perturbation that touches the loop reads "about 2× UP" whichever way it pushes: MDM2 over-expression
+1.87, AKT1 knockout 2.20 and over-expression 1.96, DAXX 2.16, ATM knockout 1.29. Measured against the stable state
+instead: MDM2 knockout 3.14 / 2.16 = 1.45 (UP, right), MDM2 80× 1.87 / 2.16 = 0.86 (down, at the 0.85 cutoff).
+The solver's switch detection reports 4 alternate states at the exact baseline and 3 elsewhere.
+
+So this is not a wiring problem and not a rail: once the feedback is closed, "all nodes at 1" is not where the
+model rests, and folds must be taken against the resting state the solver actually reaches. That is solver- and
+bench-side work (a resting solve as the reference), to be registered on its own.
