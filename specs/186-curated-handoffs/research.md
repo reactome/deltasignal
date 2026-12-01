@@ -887,3 +887,33 @@ the reactions that read the starting complex share no island.
 
 Candidate rule from this: allow an identity join when the copy is made by gene expression (amendment 14) OR the
 join connects two islands and adds no cycle of islands; refuse the rest. Not built yet (E92/ET28 are building).
+
+## Amendment 14 results: the expression rule (E92, `20261130-1600_0aec311_e92_186`)
+
+Tables and fidelity: pool and carrier-loop tables identical to S92 (no pathway differs); `fidelity_186.py` identical
+to the S92 baseline on every curated line. Build log: 2,466 produced copies not made by gene expression not joined;
+22 starting copies read their expressed copy. The build took three hours instead of 45 minutes (cause not
+established; no errors).
+
+| axis | S92 (no rule) | Q92 (`leaf`) | E92 (`expression`) | E92 vs S92 fixed / broken | E92 vs Q92 |
+|---|---|---|---|---|---|
+| curator, 23,511 | 20,573 | 20,475 | 20,562 | 49 / 60 | 194 / 107 |
+| curator held-out, 18,481 | 16,723 | 16,734 | 16,701 | 25 / 47 | 10 / 43 |
+| experimental, 845 | 596 | 603 | 592 | 2 / 6 | 12 / 23 |
+| korkut, 10,448 | 8,436 | 8,516 | 8,496 | 62 / 2 | 44 / 64 |
+
+Original control g92b: curator 21,249, held-out 16,834, experimental 643, korkut 8,469.
+
+- **My expectation was wrong:** Mitotic G1's curator loss under `leaf` IS recovered (against Q92: 177 / 54; against
+  S92: 0 / 2). The PPP2R1A, RBL1, RBL2 and tyrosine-kinase cases depended on expression joins that cross
+  lowest-level pathways, which `leaf` cut and `expression` allows.
+- Curator against S92 by pathway: WNT 24 / 11, DNA Damage Bypass 10 / 0, Hedgehog 5 / 22, RUNX1 1 / 12, EGFR 0 / 5,
+  NODAL 0 / 4, beta-cell development 4 / 0, Chromatin modifying enzymes 4 / 0. Held-out −22 (p 0.013).
+- korkut: RUNX3 transcription (R-HSA-8878159) 44 / 2 is new; RAF 18 / 0 is the pool rule. Against Q92 it gives back
+  TP53 (0 / 33) and Mitotic G1 (0 / 29): those korkut gains of `leaf` came from cutting cross-pathway expression joins.
+- Loop lengths on the 92 pathways: nodes over 20: 948 → 914; over 50: 0 → 35; longest 40 → 62. TGF-beta 45 → 0;
+  Mitotic G1 135 → 123; **Hedgehog 34 → 69 with a new 62-node loop**: Hh binds BOC:PTCH1 → SMO → GLI freed from SUFU
+  → GLI drives PTCH1 expression → the expressed PTCH1 is the PTCH1 of BOC:PTCH1. That is the PTCH1 negative feedback
+  (a real loop, closed by the join the rule sanctions). The "refuse a copy the starting node can reach" guard let it
+  through because it runs before specialization bridges are added (GLI:SUFU → GLI3:SUFU closes the path later):
+  a pre-existing ordering weakness. Hedgehog's curator loss (22) coincides with this loop and is not traced.
