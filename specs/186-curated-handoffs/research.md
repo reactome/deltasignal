@@ -1059,3 +1059,44 @@ curator); not `loop_free_wide`. The choice between `loop_free` and `loop_free_ex
 feedback: the exception keeps 97 curator cases and three agreed cases, `loop_free` gains 14 experimental and 29
 korkut cases that are mostly the RBL1/RBL2 knockout label disagreement. Nothing is adopted; all flags are off by
 default; the code is on generator branch `loop-free-186`.
+
+## Issue #303, first look (2026-12-01): which loops the MP-BioPath curators broke and which they left
+
+`bench/analysis/303/mpb_loops_303.py` over the publication repository's 85 pathways that have an unedited export,
+an edited network and a hand-edit file. Loops are components of the unedited export (one node per entity per
+compartment, so some are same-id artefacts our per-position copies do not have). Builds on specs/034 §10–11.
+
+68 loops, 1,007 cyclic nodes in the exports, 413 after editing: **42 BROKEN** (none of their nodes still cyclic;
+every one has a hand deletion inside), **4 PARTLY**, **22 KEPT** (4 of them with a deletion inside). Loop length
+does not decide it: of loops whose longest shortest loop is 2–4 nodes, 17 were broken and 9 kept; 5–8: 11 / 7;
+9–20: 11 / 4; over 20: 3 / 2. Caution: a KEPT loop in a pathway with no hand edits at all was probably never
+reviewed (Transcriptional regulation of pluripotent stem cells; DNA Repair keeps a 141-node loop that its child
+DSB Repair breaks with 17 deletions).
+
+What the kept loops are, in pathways that were edited (reactions named from Neo4j):
+- HOXB1: "HOXB1 gene is transcribed" → "HOXB1 mRNA is translated" → HOXB1 → its own gene. Autoregulation through
+  gene expression.
+- Hedgehog, 19 nodes: the GLI:SUFU cycle including "Hh-dependent expression of GLI1 gene".
+- EGFR, 11 nodes: PIP3 → GAB1 binds PIP3 → GAB1 phosphorylated → PI3K binds → PI3K makes PIP3 (positive feedback
+  through a second messenger). PIP3 pathway, 7 nodes: the PI3K / PIP3 loop. EGFR, 3 nodes: sustained SRC
+  activation by SHP2.
+- RAF, 12 nodes: the RAS:RAF scaffold cycle (kept, with its set decomposition rewired). MAP kinase activation, 7
+  nodes: SCF(βTrCP) and p105.
+
+What they broke, and where they cut:
+- Mitotic G1 / S Phase, 10 nodes: the p27 degradation cycle; cut at "Degradation of ubiquitinated p27/p21" →
+  the cyclin:CDK2 it releases. WEE1 / cyclin E:CDK2, 4 nodes.
+- WNT, 16 nodes: the β-catenin destruction-complex cycle; cut at "Beta-catenin is released from the destruction
+  complex" → CTNNB1 and at PP2A's regenerated complex. WNT, 10 nodes: G-protein subunits re-forming the
+  heterotrimer.
+- Hedgehog, 4 nodes: the PKA catalytic subunit re-forming the PKA tetramer.
+- TP53 (partly): TP53 → tetramer and the CHEK1/CHEK2 phosphorylation outputs.
+- DSB repair, HDR, NHEJ, NER: releases of repair factors back to their free form (ATM, the BRCA1-A components…).
+
+First reading, to be tested rather than believed: the curators KEPT loops that are regulation — feedback through
+gene expression, or a product that recruits or activates its own enzyme — and BROKE loops that are recycling — a
+reaction releasing a component unchanged, which then re-enters an earlier step — and they cut at the release
+(specs/034: 122 of their in-loop deletions are a reaction's output edge). That is the distinction the solver's
+carrier-loop and recycle rules try to make, and it supports the gene-expression exception of amendment 17. Next:
+map each kept and broken loop onto our copies, and check case by case whether our network connects what they
+kept and separates what they cut.
