@@ -151,7 +151,7 @@ for kv in "${BENCH[@]}"; do
   for gt in "${AXES[@]}"; do
     case "$gt" in korkut|korkut_predict|decryptm)
       KNOBS="$DRUG_KNOBS"
-      [ "$gt" = decryptm ] || KNOBS="$KNOBS DS_TOTAL_READOUT"    # specs/134: korkut's total antibodies
+      [ "$gt" = decryptm ] || KNOBS="$KNOBS DS_TOTAL_READOUT DS_REFERENCE"    # specs/134: korkut's total antibodies; specs/186 a19
       case " $KNOBS " in *" $n "*) ;;
         *) git worktree remove --force "$WT"; die "$n has no effect on the $gt bench (it reads $KNOBS)" ;;
       esac ;;

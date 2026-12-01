@@ -105,6 +105,15 @@ PERTURB_FOLD_UP = min(PERTURB_UI_UP, 0.8 * CEILING)
 # copy. "mean" reproduces earlier numbers. An unknown value used to fall
 # through to "max" silently.
 KO_AGG = os.environ.get("DS_KO_AGG", "mean_entity")
+# specs/186 amendment 19: what a readout's fold is taken against.
+#   baseline (default) - the nominal resting level, every node at 1 (as every earlier measurement);
+#   nudge              - the state the same pins reach at a 1% dose in the same direction. On a network
+#                        whose nominal baseline is an unstable fixed point (the closed TP53-MDM2 loop rests at
+#                        about 2.16x) every perturbation otherwise reads "about 2x UP" whichever way it pushes.
+REFERENCE = os.environ.get("DS_REFERENCE", "baseline")
+if REFERENCE not in ("baseline", "nudge"):
+    raise SystemExit(f"DS_REFERENCE must be baseline or nudge; got {REFERENCE!r}")
+REFERENCE_NUDGE = 0.01
 KO_AGG_MODES = ("mean", "mean_entity", "min", "extreme", "max")
 if KO_AGG not in KO_AGG_MODES:
     raise SystemExit(f"DS_KO_AGG must be one of {KO_AGG_MODES}; got {KO_AGG!r}")
@@ -1362,6 +1371,19 @@ def run_pathway(pathway_id: str, pathway_name: str, gene_to_stids_cache=None,
             if abs(float(served) - BASELINE) > 1e-12 * BASELINE:
                 raise SystemExit(f"{pathway_name}: the server rests nodes at {served}, this bench expects "
                                  f"DS_BASELINE={BASELINE}; set both (run_arm.sh --server and --bench).")
+        ref_activities = None
+        if ds_result and REFERENCE == "nudge":
+            ref_ui = (1.0 - REFERENCE_NUDGE if direction == DOWN else 1.0 + REFERENCE_NUDGE) / CEILING * 100.0
+            try:
+                ref_result = solve_via_ds_api(network_payload, {u: [ref_ui, PIN_CONFIDENCE] for u in uuids},
+                                              network_id=solve_network_id)
+            except (HTTPError, URLError) as e:
+                return {"status": "solve_failed", "name": pathway_name, "error": str(e)}
+            if ref_result.get("status") != "success":
+                return {"status": "solve_error", "name": pathway_name, "error": ref_result.get("message")}
+            ref_activities = ref_result.get("node_activities") or {}
+            SOLVE_TALLY["reference_solves"] += 1
+            SOLVE_TALLY["reference_converged"] += bool(ref_result.get("converged"))
         if ds_result:
             SOLVE_TALLY["solves"] += 1
             SOLVE_TALLY[f"carrier_loop_rule={ds_result.get('carrier_loop_rule', 'unknown')}"] += 1
@@ -1496,19 +1518,24 @@ def run_pathway(pathway_id: str, pathway_name: str, gene_to_stids_cache=None,
             #   min     — all contexts must hold (strict; sensitive to knockouts)
             #   extreme — the value deviating most from baseline (handles UP&DOWN)
             if uuids and ko_uuids:
-                vals = [activities.get(u, BASELINE) for u in ko_uuids]
-                if KO_AGG == "mean_entity" and ko_uuids is key_output_uuids.get(ko):
-                    agg = entity_mean({u: activities.get(u, BASELINE) for u in ko_uuids},
-                                      key_output_groups.get(ko) or [ko_uuids])
-                elif KO_AGG in ("mean", "mean_entity"):
-                    agg = sum(vals) / len(vals)
-                elif KO_AGG == "min":
-                    agg = min(vals)
-                elif KO_AGG == "extreme":
-                    agg = max(vals, key=lambda v: abs(v - BASELINE))
-                else:
-                    agg = max(vals)
+                def _aggregate(act):
+                    vals = [act.get(u, BASELINE) for u in ko_uuids]
+                    if KO_AGG == "mean_entity" and ko_uuids is key_output_uuids.get(ko):
+                        return entity_mean({u: act.get(u, BASELINE) for u in ko_uuids},
+                                           key_output_groups.get(ko) or [ko_uuids])
+                    if KO_AGG in ("mean", "mean_entity"):
+                        return sum(vals) / len(vals)
+                    if KO_AGG == "min":
+                        return min(vals)
+                    if KO_AGG == "extreme":
+                        return max(vals, key=lambda v: abs(v - BASELINE))
+                    return max(vals)
+                agg = _aggregate(activities)
                 pred_ui = agg * CEILING   # fold over rest; CEILING is exactly 100.0 at the default
+                if ref_activities is not None:
+                    ref = _aggregate(ref_activities)
+                    if ref > 0:
+                        pred_ui = agg / ref   # fold over the state a 1% dose of the same pins reaches
                 predicted = classify(pred_ui)
             else:
                 pred_ui = 1.0  # default NORMAL
@@ -1686,6 +1713,7 @@ def main():
         print("Subset catalog: fewer pathways than bench/catalog_pathways.tsv; guards that need a rule to "
               "fire in particular pathways are skipped, as under --limit", flush=True)
     print(f"Running benchmark on {len(pathways)} pathway(s) …", flush=True)
+    print(f"Reference: DS_REFERENCE={REFERENCE}" + (f" (nudge {REFERENCE_NUDGE:g})" if REFERENCE == "nudge" else ""))
     print(f"Protocol: DS_PIN_SCOPE={PIN_SCOPE}{' DS_PIN_ROOT_IGNORE=' + PIN_ROOT_IGNORE if PIN_ROOT_IGNORE else ''} DS_PERTURB_UI_DOWN={PERTURB_UI_DOWN:g} "
           f"DS_PERTURB_UI_UP={PERTURB_UI_UP:g} DS_KO_AGG={KO_AGG} "
           f"DS_BASELINE={BASELINE:g} (ceiling {CEILING:g}x, over-expression pin {PERTURB_FOLD_UP:g}x) "

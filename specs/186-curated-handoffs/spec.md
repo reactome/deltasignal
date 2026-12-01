@@ -444,3 +444,35 @@ experimental and korkut. Expectations: TP53 gains on curator for MDM2, MDM4 and 
 loses or stays wrong for their over-expression; net positive in TP53 by more than 100 curator cases; fewer than 30
 curator calls change outside TP53 (specs/071 found the rule a no-op on the canonical build). No gate; adoption is
 the maintainer's.
+
+## Amendment 19 (2026-12-01, written before its arms): folds against the resting state
+
+Amendment 18's result traced to this: on LE92 under `DS_POOL_SUPPLY_REACH=material` the nominal baseline (every
+node at 1) is a fixed point of the closed TP53-MDM2 loop but an unstable one. A 1% dose on the MDM2 gene in either
+direction puts the TP53 tetramer at 2.16x and CDKN1A mRNA at about 4.7x; the dose series from there is ordered as
+biology expects (0.5x gene -> 2.51, 2x -> 1.97, 10x -> 1.93, 80x -> 1.87). Every perturbation that touches the loop
+therefore reads "about 2x UP" whichever way it pushes, because the fold is taken against a state the model never
+rests in.
+
+Measurement, bench side only (`DS_REFERENCE=baseline` default | `nudge`, in `bench/benchmark_vs_mpbiopath.py` and
+`bench/korkut_bench.py`): under `nudge`, each perturbation is solved a second time with the same pinned nodes at
+0.99x (knockout or inhibition) or 1.01x (over-expression), no edge cuts, and a readout's fold is its aggregate in
+the perturbed solve over its aggregate in that reference solve. The server and its solves are unchanged.
+
+Arms: LE92 with `--server DS_POOL_SUPPLY_REACH=material --bench DS_REFERENCE=nudge` against the amendment 18 arm
+(same server, default reference), on curator, experimental and korkut; and LE92 with the default supply rule under
+`nudge` against the amendment 17 arm, as the control that the reference changes little where the baseline is stable.
+
+Expectations:
+- TP53 with `material`: MDM2/MDM4 over-expression moves from UP to DOWN at the TP53 readouts, and knockouts stay UP;
+  TP53 curator gains more than 100 cases over the amendment 18 arm; the korkut loss of amendment 18 (-60) mostly
+  returns.
+- Control (default supply rule): fewer than 1% of curator calls change.
+- Known weakness, to be read in the results and not fixed first: a 1% nudge is itself a perturbation, so a readout
+  that is a switch (RAF, specs/054) has its reference on whichever side the nudge tips it; such cases will read
+  NORMAL where the default reads a rail. Calls that change in RAF are reported separately.
+- If reference solves converge less often than perturbed solves by more than 2 points, the measure is not usable
+  as it stands and that is the result.
+
+No gate; this is a measurement of whether the reference is the defect. Any adoption (and whether the product
+should serve folds against a resting solve) is the maintainer's.
