@@ -1124,3 +1124,29 @@ the rest is handed to a solver rule. The ten on a loop with nothing handling the
 The Mitotic G2 pair qualifies the first reading: there the curators CUT a feedback through gene expression
 (PLK1 activates FOXM1, FOXM1 induces PLK1), while they kept HOXB1's and GLI1's. So "expression feedback is kept"
 is not a rule they applied uniformly. The TP53 three are in our worst pathway and are the next cases to trace.
+
+**Issue #303, TP53: every hand edit the curators made** (39, named from Neo4j).
+
+Correction to the list above: the three TP53 "cuts" (CHEK1 / CHEK2 / PLK3 phosphorylates TP53 → p-S15,S20-TP53
+tetramer) are not cuts. Each is deleted into the tetramer's OR-decomposition node and added back straight to the
+tetramer: a rewire. `mpb_cuts_303.py` does not yet pair a deletion with its replacement; its "on a loop, in no
+table" count is an upper bound until it does.
+
+What the curators actually did to TP53–MDM2:
+- **Cut the feedback at transcription:** deleted "p-S15,S20-TP53 tetramer → TP53 stimulates MDM2 transcription"
+  (and → "TP53 stimulates PRDM1 expression").
+- **Wrote MDM2's action as a direct inhibition:** added `MDM2 dimer, MDM2:MDM4 ⊣ TP53 tetramer`, `p14ARF ⊣ MDM2
+  dimer, MDM2:MDM4`, and `RNF34,RFFL ⊣ p-S15,S20-TP53 tetramer`.
+- Removed component → complex edges (MDM2 and MDM4 into MDM2:MDM4; EP300, BRD7 and the acetylated tetramer into
+  their complex; E2F7 / E2F8 into their dimers; TP53 monomer into the tetramer), so those complexes are single
+  nodes that nothing assembles; added `PIP4K2 ⊣ PI5P` in place of the two inputs of that reaction.
+
+So in the publication's TP53 network there is no TP53 → MDM2 → TP53 loop at all, and an MDM2 or ARF perturbation
+reaches TP53's readouts through one added negative edge onto the tetramer the readouts follow. In ours the loop is
+closed (since the sub-pathway diagrams were read), MDM2 acts only by binding and ubiquitination plus the pool
+balance, our ubiquitin-pass depletion lands on the TP53 monomer (R-HSA-69488), not the tetramer, and every MDM2,
+MDM4 and AKT perturbation reads no change or the 2.04× artefact. This is the first concrete, curator-made template
+for TP53, our worst pathway (551 curator cases below the control). To test, not to assume: (a) the depletion edge
+targeting the form the readouts follow, as theirs does; (b) what the TP53 cases do with the MDM2-transcription
+feedback open, as theirs is. The feedback itself is real and drawn, so (b) is a measurement of what the solver
+does with it, not a proposal to remove curated biology.
