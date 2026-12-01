@@ -922,3 +922,18 @@ Original control g92b: curator 21,249, held-out 16,834, experimental 643, korkut
 Cell Cycle 137 / 0; 40 (T28 1,162 / 1,071; 100 — QT28 15 / 0; 29). Immune System 0 / 0. DNA Repair 335 / 0. Signal
 Transduction 2,716 / 1,138; 67 (as QT28: its long loops are depletion and specialization, not these joins). All 28:
 3,458 / 1,138. Expectations held (no loop over 50 in Cell Cycle or Immune System; Signal Transduction as QT28).
+
+## Amendment 16 results: expression plus between-islands (I92, `20261130-1957_e7715db_i92_186`)
+
+Tables as every recent build (one extra pool row in Cell junction organization). Build log: 1,836 joins refused
+(E92: 2,466), 189 joins between islands, 22 starting copies reading their expressed copy.
+
+| axis | E92 | I92 | I92 vs E92 fixed / broken | I92 vs S92 |
+|---|---|---|---|---|
+| curator, 23,511 | 20,562 | 20,568 | 14 / 8 (WNT 8 / 4, EGFR 5 / 0, Chromatin modifying enzymes 0 / 4) | 41 / 46 |
+| curator held-out | 16,701 | 16,703 | 6 / 4 | 21 / 41 |
+| experimental, 845 | 592 | 594 | 2 / 0 (WNT) | 2 / 4 |
+| korkut, 10,448 | 8,496 | 8,496 | 0 / 0 | 62 / 2 |
+
+As expected: fewer than 60 curator calls change against E92 (32). On the benchmark pathways the islands rule is
+nearly inert. Superseded as the base by amendment 17 (Adam's loop rule), which allows every between-island join.
