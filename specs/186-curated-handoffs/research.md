@@ -1035,3 +1035,27 @@ Under `loop_free`, undoing 75 of about 13,960 identity joins (0.5%) gives exactl
 refused every produced copy in another lowest-level pathway. The other 99.5% of the joins are kept. Expectation
 "Cell Cycle at most 20 nodes over 20" held (15). Signal Transduction's remainder is what amendment 12's corrected
 classification found: curated loops, depletion edges that feed their depleter, specialization bridges, merges.
+
+**LET28 (`loop_free_expression`, `20261201-1302_d2b3ffc_let28_186`).** 65 joins cut (LT28: 75); 1,002 expressed
+proteins exempt. Cell Cycle 91 / 0, longest 32 (LT28 15 / 0, 29); every other pathway as LT28; all 28: 3,377 / 1,103,
+longest 67. Keeping the ten loop-closing expression joins costs 76 nodes on loops over 20 and none over 50.
+
+**Amendment 17, summary.**
+
+| | S92 / T28 (no rule) | `loop_free` | `loop_free_expression` | `loop_free_wide` |
+|---|---|---|---|---|
+| curator, 23,511 | 20,573 | 20,490 | 20,585 | 20,441 |
+| curator held-out, 18,481 | 16,723 | 16,730 | 16,730 | 16,702 |
+| experimental, 845 | 596 | 607 | 592 | 609 |
+| korkut, 10,448 | 8,436 | 8,483 | 8,454 | 8,456 (12 cases unscorable) |
+| top-level: joins cut | | 75 | 65 | 2,700 of 4,316 added |
+| top-level: nodes over 20 / over 50 | 7,573 / 3,553 | 3,301 / 1,103 | 3,377 / 1,103 | 3,301 / 1,103 |
+| Cell Cycle longest loop | 100 | 29 | 32 | 29 |
+| identity joins on a loop in the written networks | (not checked) | 0 | (exempt ones only) | 0 |
+| pool tables against the control | | same | | changed in 3 pathways |
+
+Recommendation to Adam: `loop_free_expression` as the base (his rule, with the exception he agreed with the
+curator); not `loop_free_wide`. The choice between `loop_free` and `loop_free_expression` is Mitotic G1's E2F
+feedback: the exception keeps 97 curator cases and three agreed cases, `loop_free` gains 14 experimental and 29
+korkut cases that are mostly the RBL1/RBL2 knockout label disagreement. Nothing is adopted; all flags are off by
+default; the code is on generator branch `loop-free-186`.
