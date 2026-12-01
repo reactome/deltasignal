@@ -62,10 +62,18 @@ def main():
             if e["edge_type"] == "output":
                 outs[(stid.get(e["source_id"], ""), stid.get(e["target_id"], "").split("::")[0])].append(
                     (e["source_id"], e["target_id"]))
-        for r in csv.DictReader(open(chg), delimiter="\t"):
+        edits = list(csv.DictReader(open(chg), delimiter="\t"))
+        # a deletion whose source is added back to the same entity (usually: removed from the entity's AND/OR
+        # decomposition node and attached to the entity itself) is a REWIRE, not a cut
+        added = {(r.get("source", ""), dbid(r.get("destination", ""))) for r in edits
+                 if (r.get("action") or "").strip() == "add"}
+        for r in edits:
             if (r.get("action") or "").strip() != "delete":
                 continue
             a, b = r.get("source", ""), r.get("destination", "")
+            if (a, dbid(b)) in added:
+                tot["(rewired, not cut)"] += 1
+                continue
             if a not in comp_of or comp_of.get(b) != comp_of[a]:
                 continue
             ra, eb = dbid(a), dbid(b)
