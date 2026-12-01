@@ -1017,3 +1017,21 @@ and gains 3 in L1CAM (a pathway whose pool table it emptied). Twelve korkut case
 node that gains an in-edge is no longer a root, so its pin moves. The held-out loss (−28, p 1.5e-5) is the
 over-coupling specs/085 and specs/056 found for identity joins, here without loops. `loop_free_wide` is not
 better than `loop_free`; not recommended.
+
+**Amendment 17 on the top-level builds** (LT28 `20261201-1129_d2b3ffc_lt28_186`, LWT28 `…_lwt28_186`; LET28 building).
+
+| | T28 | LT28 `loop_free` | LWT28 `loop_free_wide` |
+|---|---|---|---|
+| identity joins in the written networks | | 13,884 | |
+| … lying on a loop (independent check) | | 0 | |
+| joins cut for closing a loop | | 75 | 2,700 of 4,316 added |
+| Cell Cycle: nodes over 20 / over 50; longest | 1,162 / 1,071; 100 | 15 / 0; 29 | 15 / 0; 29 |
+| Immune System | 390 / 0; 39 | 0 / 0; 16 | 0 / 0; 16 |
+| DNA Repair | 341 / 0; 36 | 335 / 0; 36 | 335 / 0; 36 |
+| Signal Transduction | 5,394 / 2,482; 94 | 2,681 / 1,103; 67 | 2,681 / 1,103; 67 |
+| all 28 | 7,573 / 3,553; 100 | 3,301 / 1,103; 67 | 3,301 / 1,103; 67 |
+
+Under `loop_free`, undoing 75 of about 13,960 identity joins (0.5%) gives exactly the loop figures of QT28, which
+refused every produced copy in another lowest-level pathway. The other 99.5% of the joins are kept. Expectation
+"Cell Cycle at most 20 nodes over 20" held (15). Signal Transduction's remainder is what amendment 12's corrected
+classification found: curated loops, depletion edges that feed their depleter, specialization bridges, merges.
