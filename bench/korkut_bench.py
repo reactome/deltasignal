@@ -280,14 +280,14 @@ def main():
             conv += bool(res.get("converged"))
             act = res.get("node_activities", {})
             # specs/186 amendment 19: the state the same pins reach at a 1% dose (no edge cuts), as the reference
-            ref_act = None
-            if bm.REFERENCE == "nudge" and obs:
-                ref_obs = {u: [(1.0 - bm.REFERENCE_NUDGE) if v[0] < 1.0 else (1.0 + bm.REFERENCE_NUDGE), v[1]]
-                           for u, v in obs.items()}
+            # amendment 20 (resting): 1% below and 1% above, used per readout only where the two agree
+            ref_acts = []
+            for k in range(len(bm.reference_doses(True)) if obs else 0):
+                ref_obs = {u: [bm.reference_doses(v[0] < 1.0)[k], v[1]] for u, v in obs.items()}
                 ref = bm.solve_via_ds_api(None, ref_obs, network_id=parsed["network_id"])
                 if ref.get("status") != "success":
                     raise SystemExit(f"{pdir.name} {ds}: reference solve failed: {ref.get('message')}")
-                ref_act = ref.get("node_activities", {})
+                ref_acts.append(ref.get("node_activities", {}))
             reach = bm.reachable_from(adj, roots)
             for name, nodes in sorted(ro_nodes.items()):
                 free = [u for u in nodes if u not in pinned]
@@ -297,10 +297,11 @@ def main():
                     status, ui, pred, rp = "trivial", None, None, None
                 else:
                     ui = 100.0 * sum(act.get(u, 0.01) for u in free) / len(free)
-                    if ref_act is not None:
-                        rest = sum(ref_act.get(u, 0.01) for u in free) / len(free)
-                        if rest > 0:
-                            ui = ui / (100.0 * rest)
+                    if ref_acts:
+                        fold = bm.reference_fold(ui / 100.0,
+                                                 [sum(a.get(u, 0.01) for u in free) / len(free) for a in ref_acts])
+                        if fold is not None:
+                            ui = fold
                     status, pred = "scored", bm.classify(ui)
                     # specs/021 reachability baseline: DOWN when a readout node is reachable
                     rp = bm.DOWN if any(u in reach for u in free) else bm.NORMAL

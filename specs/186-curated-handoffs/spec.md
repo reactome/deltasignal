@@ -476,3 +476,30 @@ Expectations:
 
 No gate; this is a measurement of whether the reference is the defect. Any adoption (and whether the product
 should serve folds against a resting solve) is the maintainer's.
+
+## Amendment 20 (2026-12-01, written before its arms; post hoc to amendment 19): the reference only where both nudges agree
+
+Amendment 19 failed because a 1% nudge cannot tell a displaced resting state (TP53-MDM2: both directions land in
+the same state) from a switch around the baseline (PIP3: the two directions land in opposite states). The rule
+below was thought of after reading amendment 19's cases, so anything it gains on these axes is post hoc.
+
+Bench `DS_REFERENCE=resting`: each perturbation gets two reference solves, the same pins at 0.99x and at 1.01x,
+no edge cuts. For each readout, if its two reference aggregates agree within 5% of the larger
+(`REFERENCE_AGREE`, fixed here, not tuned), the fold is taken against their mean; otherwise against the nominal
+baseline as today. Pinned by `bench/test_reference_186.py`. The log now prints how many reference solves converged
+and how many readouts used the reference.
+
+Arms, on LE92: `--bench DS_REFERENCE=resting` with `--server DS_POOL_SUPPLY_REACH=material` on curator,
+experimental and korkut against the amendment 18 arms, and the curator control under the default supply rule
+against the amendment 17 arm.
+
+Expectations:
+- TP53 keeps most of amendment 19's gains (curator more than +120 with `material`, experimental more than +15,
+  korkut more than +100).
+- PIP3 does not move by more than 10 cases on any axis (the switch keeps the baseline).
+- Calls changed in the control fall from 1,897 to under 700; the remainder are listed by pathway and three are
+  traced before any claim (DSB Repair and pluripotent stem cells lost about 300 each under `nudge` and are not
+  yet understood: a symmetric reference there would still cancel them).
+- Reference solves converge within 2 points of the perturbed solves; if not, the measure is not usable.
+
+No gate. Adoption, and whether the product should serve folds against a resting solve, is the maintainer's.

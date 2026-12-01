@@ -111,9 +111,35 @@ KO_AGG = os.environ.get("DS_KO_AGG", "mean_entity")
 #                        whose nominal baseline is an unstable fixed point (the closed TP53-MDM2 loop rests at
 #                        about 2.16x) every perturbation otherwise reads "about 2x UP" whichever way it pushes.
 REFERENCE = os.environ.get("DS_REFERENCE", "baseline")
-if REFERENCE not in ("baseline", "nudge"):
-    raise SystemExit(f"DS_REFERENCE must be baseline or nudge; got {REFERENCE!r}")
+#   resting            - (amendment 20) the same pins at 1% BELOW and 1% ABOVE; a readout uses the nudged state
+#                        only where the two agree within REFERENCE_AGREE (one resting state away from the
+#                        nominal baseline). Where they disagree the readout is a switch around the baseline
+#                        (PIP3) and the baseline stays the reference.
+if REFERENCE not in ("baseline", "nudge", "resting"):
+    raise SystemExit(f"DS_REFERENCE must be baseline, nudge or resting; got {REFERENCE!r}")
 REFERENCE_NUDGE = 0.01
+REFERENCE_AGREE = 0.05
+
+
+def reference_fold(agg, refs):
+    """The fold of a readout aggregate `agg` (internal scale) given its aggregates in the reference solves.
+    None means: keep the nominal baseline. One reference (nudge) is used as it is; two (resting) only when they
+    agree within REFERENCE_AGREE of each other, as their mean."""
+    refs = [r for r in refs if r is not None]
+    if not refs or min(refs) <= 0:
+        return None
+    if len(refs) == 2 and abs(refs[0] - refs[1]) > REFERENCE_AGREE * max(refs):
+        return None
+    return agg / (sum(refs) / len(refs))
+
+
+def reference_doses(direction_down):
+    """The pin levels (fold) of the reference solves for a perturbation pushing down (or up)."""
+    if REFERENCE == "nudge":
+        return [1.0 - REFERENCE_NUDGE if direction_down else 1.0 + REFERENCE_NUDGE]
+    if REFERENCE == "resting":
+        return [1.0 - REFERENCE_NUDGE, 1.0 + REFERENCE_NUDGE]
+    return []
 KO_AGG_MODES = ("mean", "mean_entity", "min", "extreme", "max")
 if KO_AGG not in KO_AGG_MODES:
     raise SystemExit(f"DS_KO_AGG must be one of {KO_AGG_MODES}; got {KO_AGG!r}")
@@ -1371,9 +1397,9 @@ def run_pathway(pathway_id: str, pathway_name: str, gene_to_stids_cache=None,
             if abs(float(served) - BASELINE) > 1e-12 * BASELINE:
                 raise SystemExit(f"{pathway_name}: the server rests nodes at {served}, this bench expects "
                                  f"DS_BASELINE={BASELINE}; set both (run_arm.sh --server and --bench).")
-        ref_activities = None
-        if ds_result and REFERENCE == "nudge":
-            ref_ui = (1.0 - REFERENCE_NUDGE if direction == DOWN else 1.0 + REFERENCE_NUDGE) / CEILING * 100.0
+        ref_activities = []
+        for dose in (reference_doses(direction == DOWN) if ds_result else []):
+            ref_ui = dose / CEILING * 100.0
             try:
                 ref_result = solve_via_ds_api(network_payload, {u: [ref_ui, PIN_CONFIDENCE] for u in uuids},
                                               network_id=solve_network_id)
@@ -1381,7 +1407,7 @@ def run_pathway(pathway_id: str, pathway_name: str, gene_to_stids_cache=None,
                 return {"status": "solve_failed", "name": pathway_name, "error": str(e)}
             if ref_result.get("status") != "success":
                 return {"status": "solve_error", "name": pathway_name, "error": ref_result.get("message")}
-            ref_activities = ref_result.get("node_activities") or {}
+            ref_activities.append(ref_result.get("node_activities") or {})
             SOLVE_TALLY["reference_solves"] += 1
             SOLVE_TALLY["reference_converged"] += bool(ref_result.get("converged"))
         if ds_result:
@@ -1532,10 +1558,12 @@ def run_pathway(pathway_id: str, pathway_name: str, gene_to_stids_cache=None,
                     return max(vals)
                 agg = _aggregate(activities)
                 pred_ui = agg * CEILING   # fold over rest; CEILING is exactly 100.0 at the default
-                if ref_activities is not None:
-                    ref = _aggregate(ref_activities)
-                    if ref > 0:
-                        pred_ui = agg / ref   # fold over the state a 1% dose of the same pins reaches
+                if ref_activities:
+                    fold = reference_fold(agg, [_aggregate(a) for a in ref_activities])
+                    SOLVE_TALLY["reference_readouts"] += 1
+                    if fold is not None:
+                        pred_ui = fold   # fold over the state a 1% dose of the same pins reaches
+                        SOLVE_TALLY["reference_used"] += 1
                 predicted = classify(pred_ui)
             else:
                 pred_ui = 1.0  # default NORMAL
@@ -1804,6 +1832,9 @@ def main():
                     f"{r['total']}\t{r['correct']}\t{r['accuracy']:.6f}\t"
                     f"{r['valid_total']}\t{r['valid_correct']}\t{r['valid_accuracy']:.6f}\n")
     print(f"\nConverged: {SOLVE_TALLY['converged']} of {SOLVE_TALLY['solves']} solves")
+    if REFERENCE != "baseline":
+        print(f"Reference solves converged: {SOLVE_TALLY['reference_converged']} of {SOLVE_TALLY['reference_solves']}; "
+              f"readouts taken against the reference: {SOLVE_TALLY['reference_used']} of {SOLVE_TALLY['reference_readouts']}")
     drules = sorted(k.split("=", 1)[1] for k in SOLVE_TALLY if k.startswith("depletion_own_product="))
     rnrules = sorted(k.split("=", 1)[1] for k in SOLVE_TALLY if k.startswith("rna_twin_rule="))
     print(f"RNA twins: rule {'/'.join(rnrules) or 'unknown'}, {SOLVE_TALLY['rna_twin_edges']} edge-solves (specs/100)")
