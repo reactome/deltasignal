@@ -541,3 +541,37 @@ curator, experimental and korkut, against the amendment 21 arms (LE92, solver-si
 Expectations: TP53 reproduces the amendment 21 arm (within 10 curator calls; the solver setting also adds copies
 no pool lists, so exact identity is not required); RAF is the only other pathway that can move, and any RAF change
 is reported separately (specs/054: RAF is set aside from rule decisions); no call changes in the other 90 pathways.
+
+## Amendment 23 (2026-12-01, written before its arms): the sole-producer hand-off
+
+Traced (WNT): beta-catenin's route through the destruction complex has one hand-off Reactome leaves without a
+`precedingEvent`: "Phosphorylation of APC component of the destruction complex" (R-HSA-195275) makes R-HSA-195297,
+which "PP2A dephosphorylates AXIN, APC and CTNNB1" (R-HSA-3601585) consumes; the only curated link from 195275 goes
+to the degradation branch (R-HSA-195280). The control build joined the two copies by entity identity. Every build
+that follows curated links only (S92 onward, all the loop-free arms) leaves the consumed copy a starting complex,
+which cuts the route and loses the specs/086 release pool: the generator logs 0 release pools for WNT there against
+1 pool with 40 paths in the control. The wider rule of amendment 17 (`loop_free_wide`) did not reach it: the
+consumed copy already has in-edges (its decomposition), and that rule adds an edge where the pool finders need one
+node.
+
+Rule, generator `LNG_IDENTITY_JOINS=loop_free_expression_sole` (branch `loop-free-186` at `a79595c`, four tests in
+`tests/test_loop_free_joins.py`): a starting copy that a reaction reads as an `input`, whose in-edges (if any) are
+all boundary rows, and whose entity (same stable id, variant choice included) exactly one other node of the pathway
+is produced as, becomes that produced node, unless the produced node is reachable from it (edges the pool export
+adds later counted). Its decomposition rows are dropped. Small molecules and pool nodes are left out; an entity
+with two or more makers is never joined. Then `loop_free_expression` as before. On WNT alone: 25 merges (20 of
+them R-HSA-195297), release pool back with 141 rows as in the control.
+
+Build LS92 = LR92's settings with this mode. Arms: `--server DS_POOL_SUPPLY_REACH=material` on curator,
+experimental and korkut, against the amendment 22 arms (LR92).
+
+Expectations:
+- WNT regains more than 50 curator cases (APC, AMER1 in both directions) and does not lose more than 10.
+- No pathway loses more than 15 curator cases; every pathway that moves by more than 10 either way is listed with
+  its merged entities, and the three largest are traced before any claim.
+- Loop check (`loop_lengths_186.py`): no identity join on a loop, and nodes on loops longer than 20 do not rise by
+  more than 5% over LR92.
+- Fidelity (`fidelity_186.py`): no edge outside the database beyond the supplement's, as for S92.
+- The merged entities are listed per pathway: each is a hand-off with a single maker and no `precedingEvent`, i.e.
+  a candidate curation gap.
+No gate; adoption is the maintainer's.
