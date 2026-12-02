@@ -1374,3 +1374,12 @@ USP7, the carrier of the MDM2 ubiquitination pool, reading its own release throu
 reaction that `pool_carriers.csv` does not list (the specs/072 case, which the diagram hand-off made live). The
 generator-side fix is to list every variant copy of a release reaction; the solver-side setting does the same thing
 and is the measured arm. The resting reference of amendment 20 is not needed for TP53 once this is on.
+
+**AKT1 knockout in TP53 under amendment 21, traced (one solve each way).** The knockout zeroes AKT1's own copy of
+"AKT phosphorylates MDM2" (R-HSA-198599), but the catalyst is the curated AKT1/AKT2/AKT3 set and the other members'
+copies carry on: p-MDM2 (R-HSA-198638) reads 0.885x, nuclear MDM2 (R-HSA-6793669) 0.93x, and the TP53 targets 1.03x.
+Over-expression acts (p-MDM2 2.9x, targets 0.77x, DOWN at 40 of 51). The second arm, AKT -| "KAT6A and PML bind
+TP53", does respond (the acetylated TP53 complex reads 16.9x at knockout) but does not reach the scored readouts.
+So "no change" for a single-isoform knockout is the set's any-member reading, the same class as MDM4 through the
+MDM2 dimer set (specs/101 T4); the 92 cases LE92 had right came from the USP7 instability. A reviewed-table
+candidate (do curators mean AKT as one activity?), not a generator defect.
