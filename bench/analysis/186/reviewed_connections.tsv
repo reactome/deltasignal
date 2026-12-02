@@ -2,10 +2,12 @@
 # readout, and the biology says the connection is real. status: proposed = written from the literature as recalled,
 # NOT yet confirmed by a curator; confirmed / struck are set only by a curator. ko / oe: the direction proposed at
 # readouts the gene reaches (UP, DOWN). Scores stay raw; this table only feeds the side-by-side figures.
-pathway	gene	ko	oe	status	basis
-Transcriptional_Regulation_by_TP53	DAXX	UP	DOWN	proposed	DAXX and USP7 stabilise MDM2 (R-HSA-3222072, R-HSA-3215295); losing DAXX destabilises MDM2 and raises TP53
-Transcriptional_Regulation_by_TP53	CDKN2A	DOWN	UP	proposed	p14-ARF sequesters MDM2 and frees TP53 (R-HSA-6804998, R-HSA-6804996)
-Transcriptional_regulation_by_RUNX1	SRC	UP	DOWN	proposed	SRC phosphorylates RUNX1 (R-HSA-8937728); tyrosine-phosphorylated RUNX1 is the inactive form
-Transcriptional_regulation_by_RUNX1	PTPN11	DOWN	UP	proposed	PTPN11 dephosphorylates RUNX1 (R-HSA-8937767), restoring the form that binds CBFB
-Mitotic_G1-G1_S_phases	MYC	DOWN	UP	proposed	MYC:MAX stimulates CDC25A transcription (R-HSA-188345); CDC25A activates cyclin E:CDK2 (R-HSA-69199), which phosphorylates RB1 (R-HSA-188390) and frees E2F for its target genes
-Mitotic_G1-G1_S_phases	MAX	DOWN	UP	proposed	as MYC: the MYC:MAX heterodimer is the transcription factor
+# withdrawn = a proposal its author took back after checking it against the experimental cases (column experiments:
+# what MP-BioPath's experimental set records for that perturbation in that pathway).
+pathway	gene	ko	oe	status	basis	experiments
+Transcriptional_Regulation_by_TP53	DAXX	UP	DOWN	withdrawn	DAXX and USP7 stabilise MDM2 (R-HSA-3222072, R-HSA-3215295); losing DAXX destabilises MDM2 and raises TP53	KO: no change at 6 of 6; OE: no change 6, DOWN 2, UP 1 of 9. The proposal is not supported; withdrawn 2026-12-02
+Transcriptional_Regulation_by_TP53	CDKN2A	DOWN	UP	withdrawn	p14-ARF sequesters MDM2 and frees TP53 (R-HSA-6804998, R-HSA-6804996)	KO: DOWN 4, no change 5, UP 1 of 10; OE: DOWN 4, no change 4, UP 3 of 11. Proposal matches 7 of 21, the curators' labels about 11; withdrawn 2026-12-02
+Transcriptional_regulation_by_RUNX1	SRC	UP	DOWN	proposed	SRC phosphorylates RUNX1 (R-HSA-8937728); tyrosine-phosphorylated RUNX1 is the inactive form	none in the experimental set
+Transcriptional_regulation_by_RUNX1	PTPN11	DOWN	UP	proposed	PTPN11 dephosphorylates RUNX1 (R-HSA-8937767), restoring the form that binds CBFB	none in the experimental set
+Mitotic_G1-G1_S_phases	MYC	DOWN	UP	proposed	MYC:MAX stimulates CDC25A transcription (R-HSA-188345); CDC25A activates cyclin E:CDK2 (R-HSA-69199), which phosphorylates RB1 (R-HSA-188390) and frees E2F for its target genes	KO: DOWN 4, no change 3, UP 1 of 8; OE: UP 1, no change 1 of 2. Proposal matches 5 of 10, the curators' labels 4
+Mitotic_G1-G1_S_phases	MAX	DOWN	UP	proposed	as MYC: the MYC:MAX heterodimer is the transcription factor	none in the experimental set

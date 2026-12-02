@@ -1509,3 +1509,28 @@ UP at the readouts the gene reaches). Only 12 more labels move (374 in all): mos
 the marked set, because the database-route test (strict reading) does not follow E2F from the RB1 complex to the
 promoters either. Three ways with the six proposed rows: control raw 90.4% / set aside 91.9% / proposed 88.8%
 (20,875); LC92 88.7% / 91.4% / 89.4% (21,018).
+
+## Two proposed corrections withdrawn: the experiments side with the curators on DAXX and CDKN2A (2026-12-02)
+
+Where LC92 trails the control on the experimental axis (624 against 643): TP53 14 / 25, WNT 3 / 9, S Phase 0 / 2,
+Mitotic G1 4 / 4. TP53's 25 are DAXX (12) and CDKN2A (9) first. That is direct evidence on two rows of
+`reviewed_connections.tsv`, which had been written from the literature as recalled:
+
+| perturbation (TP53) | experiments | curators' label at the same readouts | proposed | LC92 |
+|---|---|---|---|---|
+| DAXX knockout (6) | no change 6 | no change 6 | UP | DOWN 6 |
+| DAXX over-expression (9) | no change 6, DOWN 2, UP 1 | no change 9 | DOWN | DOWN 9 |
+| CDKN2A knockout (10) | DOWN 4, no change 5, UP 1 | no change 9, UP 1 | DOWN | DOWN 8, UP 2 |
+| CDKN2A over-expression (11) | DOWN 4, no change 4, UP 3 | no change 10, DOWN 1 | UP | UP 8, DOWN 3 |
+
+The DAXX proposal matches 2 of 15 experimental cases and the curators' label 12; the CDKN2A proposal 7 of 21 and
+the curators' about 11. Both rows are **withdrawn** (a new status: taken back by their author; `marked_186.py`
+ignores it). The connection being annotated does not make the change real at these readouts in these cells: the
+"no change" labels here were information, not only reach. For MYC in Mitotic G1 the experiments are split (knockout:
+DOWN 4, no change 3, UP 1; the proposal matches 5 of 10 cases, the curators 4), so that row stays proposed; SRC,
+PTPN11 and MAX have no experimental cases.
+
+Three ways with the four remaining proposed rows (172 labels): control raw 90.4% / set aside 91.9% / proposed 89.6%
+(21,077); LC92 88.7% / 91.4% / 88.8% (20,871). The control is ahead under every reading. What this says about LC92:
+along curated routes it makes change calls the experiments do not see (DAXX, CDKN2A in TP53), the same over-calling
+the korkut axis has always shown, now on gene perturbations too.
