@@ -525,3 +525,19 @@ Expectations: TP53 gains more than 200 curator cases over LE92 as built and more
 through USP7; fewer than 50 curator calls change outside TP53; experimental and korkut do not fall below LE92 as
 built (592, 8,454). Two MDM2 solves at 1% did not converge in the trace; convergence is reported.
 No gate; adoption is the maintainer's.
+
+## Amendment 22 (2026-12-01, written before its arms): the release-copy rule in the generator
+
+Amendment 21's setting belongs in the pool table. Generator `LNG_POOL_RELEASE_COPIES` (default off, branch
+`loop-free-186` at `e6910a6`, pinned by two tests in `tests/test_pools.py`): a pool carrier's release steps include
+every variant copy of the release reaction that writes the carrier, on the pool's paths or not. Build LR92
+(`20261201-2221_e6910a6_lr92_186`) is LE92's settings plus the flag. Against LE92 the carrier table grows in two
+pathways only: TP53 (26 -> 28 rows) and RAF/MAP kinase cascade (48 -> 192); one other table differs by a row
+(Cell junction organization `pools.csv`, the difference already seen between builds of identical settings).
+
+Arms: LR92 with `--server DS_POOL_SUPPLY_REACH=material` and the DEFAULT `DS_CYCLE_CARRIER_RELEASE=listed`, on
+curator, experimental and korkut, against the amendment 21 arms (LE92, solver-side `reaction`).
+
+Expectations: TP53 reproduces the amendment 21 arm (within 10 curator calls; the solver setting also adds copies
+no pool lists, so exact identity is not required); RAF is the only other pathway that can move, and any RAF change
+is reported separately (specs/054: RAF is set aside from rule decisions); no call changes in the other 90 pathways.
