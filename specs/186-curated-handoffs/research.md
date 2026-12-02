@@ -1494,3 +1494,16 @@ proposed reviewed rows 89.4% (21,018; control 88.8%).
 
 Standing (curator / experimental / korkut): control g92b 21,249 / 643 / 8,469; LE92 as built 20,585 / 592 / 8,454;
 LC92 + `material` 20,849 / 624 / 8,512.
+
+**Mitotic G1 against the control, and a correction (2026-12-02).** LC92 scores 593 of 850 in Mitotic G1 against the
+control's 671; 62 of the 78 lost cases are MYC and MAX in both directions. The earlier note that MYC "has no route"
+in the loop-free build was wrong: that route search read `logic_network.csv` without the boundary file, and the
+MYC -> MYC:MAX step is a boundary `assembly` edge. The chain MYC:MAX -> CDC25A transcription -> CDC25A -> cyclin
+E:CDK2 is edge for edge the same in both builds. The difference is downstream: in LC92 a MYC knockout lowers the
+E2F target genes (CCNE1, DHFR, PCNA, POLA1, ORC1, CDT1, CDC6, CDC45, CDK1, CCNA1, TK1, TYMS, RRM2: 0.01-0.10x) where
+the control and the curators have 1.00 at every one of them. That is the annotated biology carried through (CDC25A
+activates cyclin E:CDK2, which phosphorylates RB1 and frees E2F), at a magnitude that is the depletion floor
+rather than a measured fold; the control reads no change because the freed E2F there is not the E2F at the
+target promoters. Added to `reviewed_connections.tsv` as proposed rows (MYC and MAX: knockout DOWN, over-expression
+UP at the readouts the gene reaches). Three ways with the six proposed rows: control raw 90.4% / set aside 91.9% /
+proposed 88.5%; LC92 88.7% / 91.4% / 89.6%.

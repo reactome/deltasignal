@@ -7,3 +7,5 @@ Transcriptional_Regulation_by_TP53	DAXX	UP	DOWN	proposed	DAXX and USP7 stabilise
 Transcriptional_Regulation_by_TP53	CDKN2A	DOWN	UP	proposed	p14-ARF sequesters MDM2 and frees TP53 (R-HSA-6804998, R-HSA-6804996)
 Transcriptional_regulation_by_RUNX1	SRC	UP	DOWN	proposed	SRC phosphorylates RUNX1 (R-HSA-8937728); tyrosine-phosphorylated RUNX1 is the inactive form
 Transcriptional_regulation_by_RUNX1	PTPN11	DOWN	UP	proposed	PTPN11 dephosphorylates RUNX1 (R-HSA-8937767), restoring the form that binds CBFB
+Mitotic_G1-G1_S_phases	MYC	DOWN	UP	proposed	MYC:MAX stimulates CDC25A transcription (R-HSA-188345); CDC25A activates cyclin E:CDK2 (R-HSA-69199), which phosphorylates RB1 (R-HSA-188390) and frees E2F for its target genes
+Mitotic_G1-G1_S_phases	MAX	DOWN	UP	proposed	as MYC: the MYC:MAX heterodimer is the transcription factor
