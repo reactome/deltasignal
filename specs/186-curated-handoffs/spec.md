@@ -503,3 +503,25 @@ Expectations:
 - Reference solves converge within 2 points of the perturbed solves; if not, the measure is not usable.
 
 No gate. Adoption, and whether the product should serve folds against a resting solve, is the maintainer's.
+
+## Amendment 21 (2026-12-01, written before its arms): the carrier rule over every copy of the release reaction
+
+Traced on LE92 (TP53, one solve per dose): once the diagram hand-off joins the USP7 released by "USP7
+deubiquitinates MDM2" with the USP7 that "DAXX binds Ub-MDM2 and USP7" consumes, the MDM2 ubiquitination cycle is a
+pool with USP7 as its carrier and USP7 has no producer outside the pool. `pool_carriers.csv` lists ONE copy of the
+release reaction; the reaction has two variant copies, so under the default `DS_CYCLE_CARRIER_RELEASE=listed` the
+carrier reads the other copy's flux: USP7 is 0x at a 1% DAXX knockdown and 100x at 1% up. This is the specs/072 case
+(`reaction`: every copy of a listed release reaction is a release step), which was a no-op on the canonical build and
+left off. Under `reaction`, with `DS_POOL_SUPPLY_REACH=material`: USP7 rests at 1.00; the MDM2 gene at 0.99x / 1.01x
+leaves the TP53 tetramer and TIGAR within 0.3% of 1 (the unstable baseline of amendments 18-20 is gone); MDM2
+knockout reads TIGAR 2.00x and 80x reads 0.24x; DAXX knockout lowers MDM2 to 0.44x.
+
+Arms, LE92, default reference: `--server DS_POOL_SUPPLY_REACH=material --server DS_CYCLE_CARRIER_RELEASE=reaction`
+on curator, experimental and korkut, against LE92 as built (amendment 17) and against the amendment 18 and 20 arms;
+and `DS_CYCLE_CARRIER_RELEASE=reaction` alone on curator, to separate the two settings.
+
+Expectations: TP53 gains more than 200 curator cases over LE92 as built and more than the amendment 20 arm
+(+151 in total there); the DAXX class (about 100 cases expected no change) stays wrong, now through MDM2 and not
+through USP7; fewer than 50 curator calls change outside TP53; experimental and korkut do not fall below LE92 as
+built (592, 8,454). Two MDM2 solves at 1% did not converge in the trace; convergence is reported.
+No gate; adoption is the maintainer's.
