@@ -1383,3 +1383,14 @@ TP53", does respond (the acetylated TP53 complex reads 16.9x at knockout) but do
 So "no change" for a single-isoform knockout is the set's any-member reading, the same class as MDM4 through the
 MDM2 dimer set (specs/101 T4); the 92 cases LE92 had right came from the USP7 instability. A reviewed-table
 candidate (do curators mean AKT as one activity?), not a generator defect.
+
+**DAXX in TP53 under amendment 21, traced (knockout and 80x, one solve each).** USP7 now rests at 1.00 in both.
+Over-expression: "USP7 deubiquitinates MDM2" rises, "MDM2 binds TP53" reads 6.1x and the TP53 targets fall (0.35x):
+the expected direction. Knockout: the deubiquitinated dimers (R-HSA-6804933, R-HSA-6804936) read 0, so "MDM2
+homodimers auto-ubiquitinate" (R-HSA-6804942) reads 0, and the ubiquitin pass's depletion edge from that reaction
+onto free MDM2 (R-HSA-6793669) is released: free MDM2 reads 7.76x, the ligase set pool 3.88x, "MDM2 binds TP53"
+1.32x, and the targets fall (0.45x). In the cell the knockout loses MDM2 (ubiquitinated MDM2 is degraded unless
+USP7 rescues it) and TP53 rises. The network has no step that removes ubiquitinated MDM2: the pool conserves MDM2
+between its ubiquitinated and deubiquitinated states, and the only loss drawn is the depletion edge on the free
+form, which a stopped cycle switches off. A ubiquitin-pass defect of the specs/057 / 089 family (which form the
+depletion should act on), not a connection defect; not fixed here.
