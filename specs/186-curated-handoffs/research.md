@@ -1505,5 +1505,7 @@ the control and the curators have 1.00 at every one of them. That is the annotat
 activates cyclin E:CDK2, which phosphorylates RB1 and frees E2F), at a magnitude that is the depletion floor
 rather than a measured fold; the control reads no change because the freed E2F there is not the E2F at the
 target promoters. Added to `reviewed_connections.tsv` as proposed rows (MYC and MAX: knockout DOWN, over-expression
-UP at the readouts the gene reaches). Three ways with the six proposed rows: control raw 90.4% / set aside 91.9% /
-proposed 88.5%; LC92 88.7% / 91.4% / 89.6%.
+UP at the readouts the gene reaches). Only 12 more labels move (374 in all): most of these readouts are not in
+the marked set, because the database-route test (strict reading) does not follow E2F from the RB1 complex to the
+promoters either. Three ways with the six proposed rows: control raw 90.4% / set aside 91.9% / proposed 88.8%
+(20,875); LC92 88.7% / 91.4% / 89.4% (21,018).
