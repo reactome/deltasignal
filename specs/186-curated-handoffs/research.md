@@ -1420,3 +1420,12 @@ LR92 (`20261201-2221_e6910a6_lr92_186`, generator `loop-free-186` at `e6910a6`, 
 amendment 21 arms on LE92: curator 20,804 = 20,804, experimental 619 = 619, korkut 8,501 = 8,501, and no predicted
 class differs in any pathway on any axis, RAF included (its carrier table grew from 48 to 192 rows and no call
 moved). All three expectations met. The solver setting is not needed on a build made with the flag.
+
+**How common the WNT class is (`bench/analysis/186/whatif/conserved_core_cycles.py`, LR92).** Material cycles
+(input / output edges) round which some protein leaf is in every entity node, taking the shortest cycle through
+each node: 520 distinct cycles across the 92 pathways (301 in the control build). 491 have a pool state, carrier
+or carrier-loop free form on them. **29 have none**, in 15 pathways: Rho GTPase signalling 8, DNA Repair 3 (10
+reactions long; the same cycle shows in its two sub-pathways), Class I MHC 2, Mitotic G2 2, Fanconi 2, Neddylation-
+containing pathways with a ubiquitin core 2 each, WNT 2 (the TCF/LEF promoter cycle, 5 reactions), and one each in
+seven more. Several have ubiquitin as the conserved leaf and are a different case. So a partner-exchange pool is a
+targeted feature (at most 15 pathways), not a broad one.
