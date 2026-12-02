@@ -1462,5 +1462,5 @@ line, not over it). No pathway loses more than 15 curator cases: met (RUNX1 14).
   makes); the rule as registered does not tell them apart.
 
 Standing (curator / experimental / korkut): control g92b 21,249 / 643 / 8,469; LE92 as built 20,585 / 592 / 8,454;
-LS92 + `material` 20,837 / 624 / 8,484. Three ways for LS92: raw 88.6%, routed no-change cases set aside 91.2%
-(control 91.9%), proposed reviewed rows 89.2% (control 88.8%).
+LS92 + `material` 20,837 / 624 / 8,484. Three ways for LS92: raw 88.6% (20,837), routed no-change cases set aside 91.3%
+(18,802 of 20,588; control 91.9%), proposed reviewed rows 89.3% (21,006; control 88.8%).
