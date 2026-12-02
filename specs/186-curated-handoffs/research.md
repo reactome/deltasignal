@@ -1394,3 +1394,21 @@ USP7 rescues it) and TP53 rises. The network has no step that removes ubiquitina
 between its ubiquitinated and deubiquitinated states, and the only loss drawn is the depletion edge on the free
 form, which a stopped cycle switches off. A ubiquitin-pass defect of the specs/057 / 089 family (which form the
 depletion should act on), not a connection defect; not fixed here.
+
+**The WNT inversion traced (LE92 under amendment 21; APC pinned at 0, 0.5, 2).** Every one of the 155 beta-catenin
+readout nodes reads 0 at APC 0.5x and 100x at APC 2x. The cause is a fully curated cycle that the hand-offs now
+close: TCF/LEF:TLE:HDAC1 -> "Beta-catenin displaces TLE:HDAC1 from TCF/LEF" (R-HSA-3299569) -> TCF/LEF:CTNNB1 ->
+BCL9/PYGO (R-HSA-201712) -> MLL2/SET1 recruitment (R-HSA-3364014) -> "APC promotes disassembly of beta-catenin
+transactivation complex" (R-HSA-3364042) -> TCF/LEF:CTNNB1:APC:CTBP:BTRC -> "beta-catenin is replaced by repression
+complexes at the promoter" (R-HSA-3361751) -> TCF/LEF:TLE:HDAC1. The reaction's wiring is identical in the control
+build and matches Neo4j (inputs, outputs, `precedingEvent` 3364014 -> 3364042 -> 3361751); in the control the
+TLE-bound complex made by the last step was a separate copy from the starting one, so the chain was open.
+Closed, it is iterated as a positive loop with APC as an AND input of one step: any APC below 1 empties it and any
+APC above 1 rails it, so APC reads as an activator of the complex it disassembles.
+
+What it is: TCF/LEF on the promoter cycling between a repressor-bound and a beta-catenin-bound state. TCF/LEF is
+conserved round the cycle and has no free form, and its modification signature never changes, so `find_pools`
+does not see a pool (one signature) and no carrier-loop row is written (no free form). Solved as a conserved pool
+whose states are the partner complexes, APC would drive the beta-catenin-bound state back to the repressor-bound
+one and an APC knockout would leave TCF/LEF beta-catenin-bound: UP, as curators expect. That is a new pool type
+(states told apart by partners, not modifications) and a generator feature of its own; not built here.
