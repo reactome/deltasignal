@@ -1339,3 +1339,38 @@ percentage can be stated under the belief that they are connected. Two layers, r
 Setting the marked cases aside narrows the gap between the control and the best LE92 arm from 2.2 points to 1.2;
 under the proposed re-labelling it is 0.2 points, because the control scores those 362 cases by predicting exactly
 1.0 with no route.
+
+## Amendment 21 result (2026-12-01): the carrier rule over every release copy removes the TP53 instability
+
+Arms on LE92 at `249dbebe` (`le92_matcr_x`, `le92_matcr_expx`, `le92_matcr_korkut`, `le92_cr_x`), default
+reference, against LE92 as built. Curator counts are valid cases of 23,511.
+
+| arm | curator | experimental (849) | korkut (10,448) |
+|---|---|---|---|
+| LE92 as built (amendment 17) | 20,585 | 592 | 8,454 |
+| + `material` (18) | 20,673 | 606 | 8,394 |
+| + `material` + `resting` reference (20) | 20,736 | 616 | 8,513 |
+| + `DS_CYCLE_CARRIER_RELEASE=reaction` alone | 20,716 (237 / 106) | - | - |
+| + `material` + `reaction` (21) | **20,804** (329 / 110) | **619** (38 / 11) | 8,501 (107 / 60) |
+| control g92b | 21,249 | 643 | 8,469 |
+
+Against the registered expectations: TP53 more than +200 curator over LE92 as built and more than amendment 20:
+met (+219). Fewer than 50 calls changed outside TP53: met (none, on all three axes). Experimental and korkut not
+below LE92 as built: met. The DAXX class stays wrong: met (below). Convergence: 1,724 of 1,725 curator solves, 244 of
+244 experimental, as before.
+
+TP53 under the arm (51 readouts each): MDM2 knockout UP at 46 (median 2.00x), MDM2 over-expression DOWN at 46
+(0.24x), MDM4 knockout UP at 43 (1.34x), MDM4 over-expression DOWN at 46 (0.20x): all four as curators expect, and
+without a reference correction. Still wrong: AKT1 and AKT2 knockout read no change (1.03x; expected UP at 48; 92
+cases were "right" in LE92 only through the 2x resting-state shift, as MDM4 was); DAXX reads DOWN in BOTH
+directions (0.45x knockout, 0.35x over-expression: not monotone, untraced); CDKN2A reads the annotated mechanism
+(0.36x / 2.99x) against a no-change label.
+
+Three ways (marked_186.py): raw 88.5%, routed no-change cases set aside 91.0% (control 91.9%), proposed reviewed
+rows 89.1% (control 88.8%).
+
+So the unstable resting state of amendments 18-20 was not a property of the closed TP53-MDM2 loop as such: it was
+USP7, the carrier of the MDM2 ubiquitination pool, reading its own release through a variant copy of the release
+reaction that `pool_carriers.csv` does not list (the specs/072 case, which the diagram hand-off made live). The
+generator-side fix is to list every variant copy of a release reaction; the solver-side setting does the same thing
+and is the measured arm. The resting reference of amendment 20 is not needed for TP53 once this is on.
