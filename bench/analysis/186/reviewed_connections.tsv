@@ -1,0 +1,9 @@
+# specs/186: perturbations where curators expect no change, Reactome's own reactions give the gene a route to the
+# readout, and the biology says the connection is real. status: proposed = written from the literature as recalled,
+# NOT yet confirmed by a curator; confirmed / struck are set only by a curator. ko / oe: the direction proposed at
+# readouts the gene reaches (UP, DOWN). Scores stay raw; this table only feeds the side-by-side figures.
+pathway	gene	ko	oe	status	basis
+Transcriptional_Regulation_by_TP53	DAXX	UP	DOWN	proposed	DAXX and USP7 stabilise MDM2 (R-HSA-3222072, R-HSA-3215295); losing DAXX destabilises MDM2 and raises TP53
+Transcriptional_Regulation_by_TP53	CDKN2A	DOWN	UP	proposed	p14-ARF sequesters MDM2 and frees TP53 (R-HSA-6804998, R-HSA-6804996)
+Transcriptional_regulation_by_RUNX1	SRC	UP	DOWN	proposed	SRC phosphorylates RUNX1 (R-HSA-8937728); tyrosine-phosphorylated RUNX1 is the inactive form
+Transcriptional_regulation_by_RUNX1	PTPN11	DOWN	UP	proposed	PTPN11 dephosphorylates RUNX1 (R-HSA-8937767), restoring the form that binds CBFB

@@ -1313,3 +1313,29 @@ Reading (biology from the literature as recalled, to be confirmed with a curator
 - CDKN2A: connected in the curators' network too, and still labelled no change; LE92's direction (less ARF, less
   TP53 activity) is the annotated mechanism.
 - MYC: the two cases expected DOWN are a route LE92 lacks and the publication's network has.
+
+## Accuracy three ways: marking no-change cases that have a route (Adam, 2026-12-01)
+
+Adam: mark the cases that logically or biologically should be connected but are not according to the curators, so a
+percentage can be stated under the belief that they are connected. Two layers, raw kept as the headline
+(`bench/analysis/186/marked_186.py`, pinned by `bench/test_marked_186.py`):
+
+- **Objective.** `specs/080-no-path-audit/db_reach.py` on Release 98: of 14,321 curator cases expecting no change,
+  2,923 have a route from the gene to the readout in the pathway's own reactions (strict reading, v5). Largest:
+  DSB Repair 596, RUNX1 456, TP53 254, IFN-gamma 142, IFN alpha/beta 98, BER 92. In the 10 publication pathways,
+  488 no-change cases have a database route and 304 of those have none in the publication's network. A route does
+  not mean a change is expected (most of these the model also calls no change); the mark only says the label is
+  not explained by the pathway as annotated.
+- **Reviewed.** `bench/analysis/186/reviewed_connections.tsv`: DAXX and CDKN2A in TP53, SRC and PTPN11 in RUNX1, each
+  with a proposed direction and its reactions. All four rows are `proposed` (written from the literature as recalled);
+  only a curator sets `confirmed` or `struck`. 362 labels would move.
+
+| build | raw | marked cases set aside (20,588 left) | proposed rows re-labelled | confirmed rows only |
+|---|---|---|---|---|
+| control g92b | 21,249 (90.4%) | 18,918 (91.9%) | 20,887 (88.8%) | = raw |
+| LE92 as built | 20,585 (87.6%) | 18,524 (90.0%) | 20,668 (87.9%) | = raw |
+| LE92 + material + resting | 20,736 (88.2%) | 18,678 (90.7%) | 20,829 (88.6%) | = raw |
+
+Setting the marked cases aside narrows the gap between the control and the best LE92 arm from 2.2 points to 1.2;
+under the proposed re-labelling it is 0.2 points, because the control scores those 362 cases by predicting exactly
+1.0 with no route.
