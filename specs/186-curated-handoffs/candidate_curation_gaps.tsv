@@ -1,0 +1,122 @@
+pathway_id	pathway	entity	entity_name	made_by	made_by_name	consumed_by	consumed_by_name
+R-HSA-109606	Intrinsic_Pathway_for_Apoptosis	R-HSA-114258	Apoptosome [cytosol]	R-HSA-114259	Cleavage of Procaspase‑9 to caspase‑9	R-HSA-6804652	UACA binds apoptosome
+R-HSA-109606	Intrinsic_Pathway_for_Apoptosis	R-HSA-114258	Apoptosome [cytosol]	R-HSA-114440	Dissociation of DIABLO:XIAP from the apoptosome complex	R-HSA-114252	Cleavage of Procaspase-3 by the apoptosome
+R-HSA-109606	Intrinsic_Pathway_for_Apoptosis	R-HSA-114258	Apoptosome [cytosol]	R-HSA-114440	Dissociation of DIABLO:XIAP from the apoptosome complex	R-HSA-114261	Cleavage of Procaspase-7 by the apoptosome
+R-HSA-109606	Intrinsic_Pathway_for_Apoptosis	R-HSA-114258	Apoptosome [cytosol]	R-HSA-114440	Dissociation of DIABLO:XIAP from the apoptosome complex	R-HSA-6804652	UACA binds apoptosome
+R-HSA-109606	Intrinsic_Pathway_for_Apoptosis	R-HSA-114258	Apoptosome [cytosol]	R-HSA-114440	Dissociation of DIABLO:XIAP from the apoptosome complex	R-HSA-9627078	XIAP binds CASP9
+R-HSA-109606	Intrinsic_Pathway_for_Apoptosis	R-HSA-6804630	APAF1:CYCS:ATP:CASP9(1-416)dimer  [cytosol]	R-HSA-9627056	Procaspase 9 forms dimer	R-HSA-6804652	UACA binds apoptosome
+R-HSA-1236394	Signaling_by_ERBB4	R-HSA-1251972	ERBB4jmAcyt1m80 dimer [plasma membrane]	R-HSA-1251992	Cleavage of P-ERBB4jmA isoforms by ADAM17	R-HSA-1253300	ERBB4 binds WWP1/ITCH ubiquitin ligases
+R-HSA-1236394	Signaling_by_ERBB4	R-HSA-1251981	ERBB4jmAcyt2m80 dimer [plasma membrane]	R-HSA-1251992	Cleavage of P-ERBB4jmA isoforms by ADAM17	R-HSA-1253300	ERBB4 binds WWP1/ITCH ubiquitin ligases
+R-HSA-1236394	Signaling_by_ERBB4	R-HSA-1252007	ERBB4jmAcyt2s80 dimer [cytosol]	R-HSA-1251997	Cleavage of ERBB4m80 by gamma-scretase complex	R-HSA-1253300	ERBB4 binds WWP1/ITCH ubiquitin ligases
+R-HSA-1236394	Signaling_by_ERBB4	R-HSA-1252007	ERBB4jmAcyt2s80 dimer [cytosol]	R-HSA-1251997	Cleavage of ERBB4m80 by gamma-scretase complex	R-HSA-9612219	ERBB4s80 binds to SRC
+R-HSA-1236394	Signaling_by_ERBB4	R-HSA-1252008	ERBB4jmAcyt1s80 dimer [cytosol]	R-HSA-1251997	Cleavage of ERBB4m80 by gamma-scretase complex	R-HSA-1253300	ERBB4 binds WWP1/ITCH ubiquitin ligases
+R-HSA-1236394	Signaling_by_ERBB4	R-HSA-1252008	ERBB4jmAcyt1s80 dimer [cytosol]	R-HSA-1251997	Cleavage of ERBB4m80 by gamma-scretase complex	R-HSA-1973956	NEDD4 binds ERBB4jmAcyt1s80 dimer
+R-HSA-1236394	Signaling_by_ERBB4	R-HSA-1252008	ERBB4jmAcyt1s80 dimer [cytosol]	R-HSA-1251997	Cleavage of ERBB4m80 by gamma-scretase complex	R-HSA-9612219	ERBB4s80 binds to SRC
+R-HSA-1433557	Signaling_by_SCF-KIT	R-HSA-205202	GRB2:SOS1:p-KIT complex [plasma membrane]	R-HSA-205286	GRB2:SOS interacts with p-KIT	R-HSA-205244	Recruitment of CBL to KIT
+R-HSA-168928	DDX58_IFIH1-mediated_induction_of_interferon-alpha_beta	R-HSA-913727	viral dsRNA:IFIH1 [cytosol]	R-HSA-913725	viral dsRNA binds IFIH1:TKFC	R-HSA-936378	Inhibition of DDX58/IFIH1 signaling by ATG5:ATG12:MAVS
+R-HSA-168928	DDX58_IFIH1-mediated_induction_of_interferon-alpha_beta	R-HSA-913727	viral dsRNA:IFIH1 [cytosol]	R-HSA-913725	viral dsRNA binds IFIH1:TKFC	R-HSA-937343	NLRC5 interacts with DDX58/IFIH1
+R-HSA-168928	DDX58_IFIH1-mediated_induction_of_interferon-alpha_beta	R-HSA-918190	2xviral dsRNA:2xK63polyUb-DDX58:2xRNF135,TRIM25:2xATP [cytosol]	R-HSA-918224	DDX58 is K63 polyubiquitinated	R-HSA-936378	Inhibition of DDX58/IFIH1 signaling by ATG5:ATG12:MAVS
+R-HSA-168928	DDX58_IFIH1-mediated_induction_of_interferon-alpha_beta	R-HSA-918190	2xviral dsRNA:2xK63polyUb-DDX58:2xRNF135,TRIM25:2xATP [cytosol]	R-HSA-918224	DDX58 is K63 polyubiquitinated	R-HSA-937343	NLRC5 interacts with DDX58/IFIH1
+R-HSA-170834	Signaling_by_TGF-beta_Receptor_Complex	R-HSA-2395236	TGFB1:LAP1 [extracellular region]	R-HSA-177107	Secretion and activation of the latent large complex of TGF-beta-1	R-HSA-2395328	LTBP1, LTBP3 bind TGF-Beta
+R-HSA-170834	Signaling_by_TGF-beta_Receptor_Complex	R-HSA-2395236	TGFB1:LAP1 [extracellular region]	R-HSA-177107	Secretion and activation of the latent large complex of TGF-beta-1	R-HSA-2395364	LTBP4 binds TGF-Beta-1
+R-HSA-194315	Signaling_by_Rho_GTPases	R-HSA-5665750	RHOC:GTP [plasma membrane]	R-HSA-9013109	RHOC GEFs activate RHOC	R-HSA-5625901	CIT (citron kinase) binds activated RHOA, RHOB, RHOC and RAC1
+R-HSA-194315	Signaling_by_Rho_GTPases	R-HSA-5665750	RHOC:GTP [plasma membrane]	R-HSA-9013109	RHOC GEFs activate RHOC	R-HSA-5665748	FMNL2 binds RHOC:GTP
+R-HSA-194315	Signaling_by_Rho_GTPases	R-HSA-5665750	RHOC:GTP [plasma membrane]	R-HSA-9013109	RHOC GEFs activate RHOC	R-HSA-5665761	FMNL3 binds RHOC:GTP
+R-HSA-194315	Signaling_by_Rho_GTPases	R-HSA-5665750	RHOC:GTP [plasma membrane]	R-HSA-9013109	RHOC GEFs activate RHOC	R-HSA-8981443	CIT-3 binds activated RHOA, RHOB, RHOC and RAC1
+R-HSA-194315	Signaling_by_Rho_GTPases	R-HSA-5665949	FMNL1 [cytosol]	R-HSA-5665809	SRGAP2 stimulates RAC1 GTP-ase activity and ends FMNL1-mediated elongation of actin filaments	R-HSA-5663232	FMNL1 binds RAC1:GTP
+R-HSA-194315	Signaling_by_Rho_GTPases	R-HSA-5665949	FMNL1 [cytosol]	R-HSA-5665809	SRGAP2 stimulates RAC1 GTP-ase activity and ends FMNL1-mediated elongation of actin filaments	R-HSA-5665686	FMNL1 binds CDC42:GTP
+R-HSA-194315	Signaling_by_Rho_GTPases	R-HSA-5665949	FMNL1 [cytosol]	R-HSA-5665809	SRGAP2 stimulates RAC1 GTP-ase activity and ends FMNL1-mediated elongation of actin filaments	R-HSA-9013145	RAC1 binds effectors at the plasma membrane
+R-HSA-194315	Signaling_by_Rho_GTPases	R-HSA-5665949	FMNL1 [cytosol]	R-HSA-5665809	SRGAP2 stimulates RAC1 GTP-ase activity and ends FMNL1-mediated elongation of actin filaments	R-HSA-9013157	CDC42 binds effectors at the plasma membrane
+R-HSA-194315	Signaling_by_Rho_GTPases	R-HSA-5665993	RHOA:GTP [plasma membrane]	R-HSA-8980691	RHOA GEFs activate RHOA	R-HSA-5625901	CIT (citron kinase) binds activated RHOA, RHOB, RHOC and RAC1
+R-HSA-194315	Signaling_by_Rho_GTPases	R-HSA-5665993	RHOA:GTP [plasma membrane]	R-HSA-8980691	RHOA GEFs activate RHOA	R-HSA-5665989	DIAPH1 binds RHOA:GTP
+R-HSA-194315	Signaling_by_Rho_GTPases	R-HSA-5665993	RHOA:GTP [plasma membrane]	R-HSA-8980691	RHOA GEFs activate RHOA	R-HSA-5667008	RHOA:GTP binds RHPN1 or RHPN2
+R-HSA-194315	Signaling_by_Rho_GTPases	R-HSA-5665993	RHOA:GTP [plasma membrane]	R-HSA-8980691	RHOA GEFs activate RHOA	R-HSA-8981443	CIT-3 binds activated RHOA, RHOB, RHOC and RAC1
+R-HSA-194315	Signaling_by_Rho_GTPases	R-HSA-5666081	RHOB:GTP [endosome membrane]	R-HSA-9690494	RHOB translocates to the endosome membrane	R-HSA-5666070	RHOB:GTP recruits DIAPH1 or DIAPH3 to endosomes
+R-HSA-194315	Signaling_by_Rho_GTPases	R-HSA-5666081	RHOB:GTP [endosome membrane]	R-HSA-9690494	RHOB translocates to the endosome membrane	R-HSA-5667037	RHPN2 binds RHOB:GTP
+R-HSA-194315	Signaling_by_Rho_GTPases	R-HSA-5666092	RHOD:GTP [endosome membrane]	R-HSA-9013452	RHOD:GTP translocates to the endosome membrane	R-HSA-5666088	RHOD:GTP recruits DAIPH2-3 to endosomes
+R-HSA-194315	Signaling_by_Rho_GTPases	R-HSA-5668609	RAC2:GTP [phagocytic vesicle membrane]	R-HSA-9014420	RAC2 translocates to the phagocytic vesicle membrane	R-HSA-5668605	RAC2:GTP binds NOX2 complex
+R-HSA-194315	Signaling_by_Rho_GTPases	R-HSA-8981459	RHOB:GTP [plasma membrane]	R-HSA-9013023	RHOB GEFs activate RHOB	R-HSA-5625901	CIT (citron kinase) binds activated RHOA, RHOB, RHOC and RAC1
+R-HSA-194315	Signaling_by_Rho_GTPases	R-HSA-8981459	RHOB:GTP [plasma membrane]	R-HSA-9013023	RHOB GEFs activate RHOB	R-HSA-8981443	CIT-3 binds activated RHOA, RHOB, RHOC and RAC1
+R-HSA-195721	Signaling_by_WNT	R-HSA-195297	p-S33,S37,T41,S45 CTNNB1:p-AXIN:CK1alpha:GSK3B:phospho-ub-APC (20 aa repeat region):PP2A:AMER1 complex [cytosol]	R-HSA-195275	Phosphorylation of APC component of the destruction complex	R-HSA-3601585	PP2A dephosphorylates AXIN, APC and CTNNB1 in the destruction complex
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-3215310	USP7 deubiquitinates TP53 and counteracts MDM2	R-HSA-3221982	BANP binds TP53
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-3215310	USP7 deubiquitinates TP53 and counteracts MDM2	R-HSA-3239014	MAPKAPK5 phosphorylates TP53
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-3215310	USP7 deubiquitinates TP53 and counteracts MDM2	R-HSA-5628899	TP53 binds the TIGAR gene
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-3215310	USP7 deubiquitinates TP53 and counteracts MDM2	R-HSA-5629187	TP53 binds regulatory elements of SESN1,2,3 genes
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-3215310	USP7 deubiquitinates TP53 and counteracts MDM2	R-HSA-5632393	TP63/TP53 bind the DDIT4 gene promoter
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-3215310	USP7 deubiquitinates TP53 and counteracts MDM2	R-HSA-5632759	TP53 binds the SCO2 gene
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-3215310	USP7 deubiquitinates TP53 and counteracts MDM2	R-HSA-5632887	TP53 binds the RRM2B gene
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-3215310	USP7 deubiquitinates TP53 and counteracts MDM2	R-HSA-5632914	TP53 binds the GLS2 promoter
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-3215310	USP7 deubiquitinates TP53 and counteracts MDM2	R-HSA-5632939	TP53 binds the PTEN promoter
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-3215310	USP7 deubiquitinates TP53 and counteracts MDM2	R-HSA-5633460	MDM2 binds TP53
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-3215310	USP7 deubiquitinates TP53 and counteracts MDM2	R-HSA-5693609	ATM phosphorylates TP53 at S15
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-3215310	USP7 deubiquitinates TP53 and counteracts MDM2	R-HSA-6791409	TP53 binds the CCNG1 gene
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-3215310	USP7 deubiquitinates TP53 and counteracts MDM2	R-HSA-6799332	ATR phosphorylates TP53
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-3215310	USP7 deubiquitinates TP53 and counteracts MDM2	R-HSA-6799431	TP53 binds HIPK1
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-3215310	USP7 deubiquitinates TP53 and counteracts MDM2	R-HSA-6805035	TP53 binds STK11 and NUAK1
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-3215310	USP7 deubiquitinates TP53 and counteracts MDM2	R-HSA-6805103	AURKA phosphorylates TP53
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-3215310	USP7 deubiquitinates TP53 and counteracts MDM2	R-HSA-6805109	CDK2 phosphorylates TP53
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-3215310	USP7 deubiquitinates TP53 and counteracts MDM2	R-HSA-6805276	CDK5 phosphorylates TP53
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-3215310	USP7 deubiquitinates TP53 and counteracts MDM2	R-HSA-6805399	TAF1 phosphorylates TP53
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-3215310	USP7 deubiquitinates TP53 and counteracts MDM2	R-HSA-6805470	AMPK phosphorylates TP53
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-3215310	USP7 deubiquitinates TP53 and counteracts MDM2	R-HSA-6805479	TP53RK phosphorylates TP53
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-3215310	USP7 deubiquitinates TP53 and counteracts MDM2	R-HSA-6805755	EHMT1:EHMT2 dimethylates TP53
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-6804762	TP53 forms homotetramers	R-HSA-5632393	TP63/TP53 bind the DDIT4 gene promoter
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-6804996	p14ARF sequesters MDM2	R-HSA-3221982	BANP binds TP53
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-6804996	p14ARF sequesters MDM2	R-HSA-3239014	MAPKAPK5 phosphorylates TP53
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-6804996	p14ARF sequesters MDM2	R-HSA-5628899	TP53 binds the TIGAR gene
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-6804996	p14ARF sequesters MDM2	R-HSA-5629187	TP53 binds regulatory elements of SESN1,2,3 genes
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-6804996	p14ARF sequesters MDM2	R-HSA-5632393	TP63/TP53 bind the DDIT4 gene promoter
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-6804996	p14ARF sequesters MDM2	R-HSA-5632759	TP53 binds the SCO2 gene
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-6804996	p14ARF sequesters MDM2	R-HSA-5632887	TP53 binds the RRM2B gene
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-6804996	p14ARF sequesters MDM2	R-HSA-5632914	TP53 binds the GLS2 promoter
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-6804996	p14ARF sequesters MDM2	R-HSA-5632939	TP53 binds the PTEN promoter
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-6804996	p14ARF sequesters MDM2	R-HSA-5633460	MDM2 binds TP53
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-6804996	p14ARF sequesters MDM2	R-HSA-5693609	ATM phosphorylates TP53 at S15
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-6804996	p14ARF sequesters MDM2	R-HSA-6791409	TP53 binds the CCNG1 gene
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-6804996	p14ARF sequesters MDM2	R-HSA-6799332	ATR phosphorylates TP53
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-6804996	p14ARF sequesters MDM2	R-HSA-6799431	TP53 binds HIPK1
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-6804996	p14ARF sequesters MDM2	R-HSA-6805035	TP53 binds STK11 and NUAK1
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-6804996	p14ARF sequesters MDM2	R-HSA-6805103	AURKA phosphorylates TP53
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-6804996	p14ARF sequesters MDM2	R-HSA-6805109	CDK2 phosphorylates TP53
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-6804996	p14ARF sequesters MDM2	R-HSA-6805276	CDK5 phosphorylates TP53
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-6804996	p14ARF sequesters MDM2	R-HSA-6805399	TAF1 phosphorylates TP53
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-6804996	p14ARF sequesters MDM2	R-HSA-6805470	AMPK phosphorylates TP53
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-6804996	p14ARF sequesters MDM2	R-HSA-6805479	TP53RK phosphorylates TP53
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3209194	TP53 Tetramer [nucleoplasm]	R-HSA-6804996	p14ARF sequesters MDM2	R-HSA-6805755	EHMT1:EHMT2 dimethylates TP53
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3222171	p-S15,S20-TP53 Tetramer [nucleoplasm]	R-HSA-6799246	CHEK1 phosphorylates TP53	R-HSA-6798082	TP53 family members bind the CASP1 gene
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3222171	p-S15,S20-TP53 Tetramer [nucleoplasm]	R-HSA-6805285	PLK3 phosphorylates TP53	R-HSA-6798082	TP53 family members bind the CASP1 gene
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-3222171	p-S15,S20-TP53 Tetramer [nucleoplasm]	R-HSA-69685	CHEK2 phosphorylates TP53	R-HSA-6798082	TP53 family members bind the CASP1 gene
+R-HSA-3700989	Transcriptional_Regulation_by_TP53	R-HSA-6803718	p-S15,S20-TP53 Tetramer:ZNF385A [nucleoplasm]	R-HSA-6803719	TP53 binds ZNF385A	R-HSA-6803858	TP53 binds the SFN gene
+R-HSA-373755	Semaphorin_interactions	R-HSA-442641	RAC1:GTP [plasma membrane]	R-HSA-399938	Activation of Rac1 by FARP2	R-HSA-400682	Active Rac1 interacts with Plexin-B1:Sema4D
+R-HSA-446728	Cell_junction_organization	R-HSA-9761450	CDH11:CTNND1:CTNNB1:CTNNA1 [plasma membrane]	R-HSA-9761452	CTNNA1 binds to CDH11-bound CTNNB1	R-HSA-9833671	CDH11 forms heterotypic trans dimer with CDH24
+R-HSA-446728	Cell_junction_organization	R-HSA-9761450	CDH11:CTNND1:CTNNB1:CTNNA1 [plasma membrane]	R-HSA-9761452	CTNNA1 binds to CDH11-bound CTNNB1	R-HSA-9833672	CDH11 forms heterotypic trans dimer with CDH8
+R-HSA-446728	Cell_junction_organization	R-HSA-9761450	CDH11:CTNND1:CTNNB1:CTNNA1 [plasma membrane]	R-HSA-9761452	CTNNA1 binds to CDH11-bound CTNNB1	R-HSA-9833674	CDH11 forms homotypic trans dimers
+R-HSA-446728	Cell_junction_organization	R-HSA-9761450	CDH11:CTNND1:CTNNB1:CTNNA1 [plasma membrane]	R-HSA-9761452	CTNNA1 binds to CDH11-bound CTNNB1	R-HSA-9958891	SRC downregulates CDH11
+R-HSA-446728	Cell_junction_organization	R-HSA-9762140	CDH11:CTNND1:JUP:CTNNA1 [plasma membrane]	R-HSA-9761452	CTNNA1 binds to CDH11-bound CTNNB1	R-HSA-9833671	CDH11 forms heterotypic trans dimer with CDH24
+R-HSA-446728	Cell_junction_organization	R-HSA-9762140	CDH11:CTNND1:JUP:CTNNA1 [plasma membrane]	R-HSA-9761452	CTNNA1 binds to CDH11-bound CTNNB1	R-HSA-9833672	CDH11 forms heterotypic trans dimer with CDH8
+R-HSA-446728	Cell_junction_organization	R-HSA-9762140	CDH11:CTNND1:JUP:CTNNA1 [plasma membrane]	R-HSA-9761452	CTNNA1 binds to CDH11-bound CTNNB1	R-HSA-9833674	CDH11 forms homotypic trans dimers
+R-HSA-446728	Cell_junction_organization	R-HSA-9762140	CDH11:CTNND1:JUP:CTNNA1 [plasma membrane]	R-HSA-9761452	CTNNA1 binds to CDH11-bound CTNNB1	R-HSA-9958891	SRC downregulates CDH11
+R-HSA-446728	Cell_junction_organization	R-HSA-9934397	Man,Man9GlucNAc2,p-3S-CDH1:JUP:CTNNA1:CTNND1 [plasma membrane]	R-HSA-9817325	CDH1 associates with CTNND1	R-HSA-9958889	SRC phosphorylates CDH1
+R-HSA-446728	Cell_junction_organization	R-HSA-9934399	Man,Man9GlucNAc2,p-3S-CDH1:CTNNB1:CTNNA1:CTNND1 [plasma membrane]	R-HSA-9817325	CDH1 associates with CTNND1	R-HSA-9958889	SRC phosphorylates CDH1
+R-HSA-453274	Mitotic_G2-G2_M_phases	R-HSA-170068	CCNB1:p-T14,Y15,T161-CDK1 [cytosol]	R-HSA-170072	Translocation of Cyclin B1:phospho-Cdc2 to the cytoplasm	R-HSA-170044	Translocation of Cyclin B1:phospho-Cdc2 complexes to the nucleus
+R-HSA-6806834	Signaling_by_MET	R-HSA-8875433	MET:Ub-LRIG1 [plasma membrane]	R-HSA-8875431	LRIG1 undergoes ubiquitination	R-HSA-8875490	EPS15 and HGS bind ubiquitinated MET
+R-HSA-73894	DNA_Repair	R-HSA-5649884	PARP1,PARP2 dimers [nucleoplasm]	R-HSA-5651828	PARG dePARylates PARP1,PARP2	R-HSA-5649873	PARP1,PARP2 dimers and FEN1 bind POLB and displace APEX1 from damaged AP site
+R-HSA-73894	DNA_Repair	R-HSA-5649884	PARP1,PARP2 dimers [nucleoplasm]	R-HSA-5651828	PARG dePARylates PARP1,PARP2	R-HSA-5687484	PARP1 or PARP2, FEN1 and POLQ are recruited to MMEJ site
+R-HSA-73894	DNA_Repair	R-HSA-5649884	PARP1,PARP2 dimers [nucleoplasm]	R-HSA-5651828	PARG dePARylates PARP1,PARP2	R-HSA-5696664	PARP1 or PARP2 binds DDB2 at GG-NER site
+R-HSA-73894	DNA_Repair	R-HSA-68450	DNA Polymerase delta tetramer [nucleoplasm]	R-HSA-5652009	RAD18:UBE2B or RBX1:CUL4:DDB1:DTL monoubiquitinates PCNA	R-HSA-5358579	DNA polymerase delta polymerizes DNA across single stranded gap
+R-HSA-73894	DNA_Repair	R-HSA-68450	DNA Polymerase delta tetramer [nucleoplasm]	R-HSA-5652009	RAD18:UBE2B or RBX1:CUL4:DDB1:DTL monoubiquitinates PCNA	R-HSA-5653838	POLD,POLE binds deISGylated PCNA after TLS
+R-HSA-73894	DNA_Repair	R-HSA-68450	DNA Polymerase delta tetramer [nucleoplasm]	R-HSA-5652009	RAD18:UBE2B or RBX1:CUL4:DDB1:DTL monoubiquitinates PCNA	R-HSA-5690213	DNA polymerases delta, epsilon or kappa bind the GG-NER site
+R-HSA-73894	DNA_Repair	R-HSA-68450	DNA Polymerase delta tetramer [nucleoplasm]	R-HSA-5652009	RAD18:UBE2B or RBX1:CUL4:DDB1:DTL monoubiquitinates PCNA	R-HSA-6782211	DNA polymerases delta, epsilon or kappa bind the TC-NER site
+R-HSA-73894	DNA_Repair	R-HSA-68483	DNA polymerase epsilon [nucleoplasm]	R-HSA-5652009	RAD18:UBE2B or RBX1:CUL4:DDB1:DTL monoubiquitinates PCNA	R-HSA-5653838	POLD,POLE binds deISGylated PCNA after TLS
+R-HSA-73894	DNA_Repair	R-HSA-68483	DNA polymerase epsilon [nucleoplasm]	R-HSA-5652009	RAD18:UBE2B or RBX1:CUL4:DDB1:DTL monoubiquitinates PCNA	R-HSA-5690213	DNA polymerases delta, epsilon or kappa bind the GG-NER site
+R-HSA-73894	DNA_Repair	R-HSA-68483	DNA polymerase epsilon [nucleoplasm]	R-HSA-5652009	RAD18:UBE2B or RBX1:CUL4:DDB1:DTL monoubiquitinates PCNA	R-HSA-6782211	DNA polymerases delta, epsilon or kappa bind the TC-NER site
+R-HSA-8878171	Transcriptional_regulation_by_RUNX1	R-HSA-8865330	RUNX1:CBFB [nucleoplasm]	R-HSA-8865320	CBFB binds RUNX1	R-HSA-8877192	RUNX1 binds FOXP3
+R-HSA-8878171	Transcriptional_regulation_by_RUNX1	R-HSA-8865330	RUNX1:CBFB [nucleoplasm]	R-HSA-8865320	CBFB binds RUNX1	R-HSA-8877338	RUNX1 and NFATC2 bind the IL2 gene promoter
+R-HSA-8878171	Transcriptional_regulation_by_RUNX1	R-HSA-8865330	RUNX1:CBFB [nucleoplasm]	R-HSA-8865320	CBFB binds RUNX1	R-HSA-8877404	RUNX1 binds the promoter of the CTLA4 gene
+R-HSA-8878171	Transcriptional_regulation_by_RUNX1	R-HSA-8865330	RUNX1:CBFB [nucleoplasm]	R-HSA-8865320	CBFB binds RUNX1	R-HSA-8939082	RUNX1 binds the CR1 gene promoter
+R-HSA-8878171	Transcriptional_regulation_by_RUNX1	R-HSA-8877193	RUNX1:CBFB:FOXP3 [nucleoplasm]	R-HSA-8877192	RUNX1 binds FOXP3	R-HSA-8877391	FOXP3 in complex with RUNX1 binds intron 1 of the IL2RA (CD25) gene
+R-HSA-8878171	Transcriptional_regulation_by_RUNX1	R-HSA-8877193	RUNX1:CBFB:FOXP3 [nucleoplasm]	R-HSA-8877192	RUNX1 binds FOXP3	R-HSA-8877414	FOXP3 in complex with RUNX1 binds the CTLA4 gene promoter
+R-HSA-8878171	Transcriptional_regulation_by_RUNX1	R-HSA-8877193	RUNX1:CBFB:FOXP3 [nucleoplasm]	R-HSA-8877192	RUNX1 binds FOXP3	R-HSA-8877879	RUNX1 and FOXP3 bind the RSPO3 gene promoter
+R-HSA-983169	Class_I_MHC_mediated_antigen_processing_presentation	R-HSA-983113	TAP [endoplasmic reticulum membrane]	R-HSA-983161	Dissociation of the Antigenic peptide:MHC:B2M peptide loading complex	R-HSA-8863914	Transport of SEC22B, TAP and PLC from ER to ERGIC
+R-HSA-983169	Class_I_MHC_mediated_antigen_processing_presentation	R-HSA-983113	TAP [endoplasmic reticulum membrane]	R-HSA-983161	Dissociation of the Antigenic peptide:MHC:B2M peptide loading complex	R-HSA-983142	Formation of peptide loading complex (PLC)
+R-HSA-983169	Class_I_MHC_mediated_antigen_processing_presentation	R-HSA-983113	TAP [endoplasmic reticulum membrane]	R-HSA-983161	Dissociation of the Antigenic peptide:MHC:B2M peptide loading complex	R-HSA-983144	Transport of Antigen peptide in to ER
