@@ -575,3 +575,26 @@ Expectations:
 - The merged entities are listed per pathway: each is a hand-off with a single maker and no `precedingEvent`, i.e.
   a candidate curation gap.
 No gate; adoption is the maintainer's.
+
+## Amendment 24 (2026-12-02, written before its arms; post hoc to amendment 23): the hand-off for complexes only
+
+Amendment 23's korkut losses traced to the build (RAF 18, CD28 10): the merged starting copies there are single
+protein forms whose one maker is the return leg of a cycle: AKT1/2/3 made again by "Dephosphorylation of AKT by
+PP2A" and consumed by "PIP3 recruits AKT to the membrane"; RAF1 and BRAF released by "YWHAB dimer dissociates
+from dephosphorylated RAF" and consumed by RAF dimerisation; MAPK1/3 made by "Cytosolic DUSPs dephosphorylate
+MAPKs". The loop test let them through because the forward leg starts from another copy, so after the merge the
+protein's whole supply was that return and upstream drugs reached its total (SRC inhibition read total AKT UP,
+JAK inhibition read MEK and MAPK DOWN). The WNT case is different in kind: an intermediate complex that only the
+pathway assembles.
+
+Rule, generator `LNG_IDENTITY_JOINS=loop_free_expression_sole_complex` (`loop-free-186`): amendment 23's merge only
+where the starting copy is a complex (two or more proteins, or components); a single protein form, modified or
+not, keeps its starting copy, and free ubiquitin is left out. This drops 121 of amendment 23's 226 merges
+(74 unmodified and 47 modified proteins) and the ubiquitin ones. Written after reading the korkut losses, so its
+korkut result is not a test of it.
+
+Build LC92 = LS92's settings with this mode. Arms as amendment 23, against LS92 and LR92.
+
+Expectations: WNT keeps its gain over LR92 (at least +40 curator net, experimental +5); korkut returns to LR92's
+RAF and CD28 calls (within 3); RUNX1 returns towards LR92 (its merges were RUNX1 itself, a protein; RUNX1:CBFB is a
+complex and stays); no pathway loses more than 15 curator cases against LR92.
