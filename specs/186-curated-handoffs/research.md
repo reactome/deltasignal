@@ -1464,3 +1464,33 @@ line, not over it). No pathway loses more than 15 curator cases: met (RUNX1 14).
 Standing (curator / experimental / korkut): control g92b 21,249 / 643 / 8,469; LE92 as built 20,585 / 592 / 8,454;
 LS92 + `material` 20,837 / 624 / 8,484. Three ways for LS92: raw 88.6% (20,837), routed no-change cases set aside 91.3%
 (18,802 of 20,588; control 91.9%), proposed reviewed rows 89.3% (21,006; control 88.8%).
+
+## Amendment 24 result (2026-12-02): the hand-off for complexes only keeps the gains and drops the losses
+
+LC92 (`20261202-0050_a9eb677_lc92_186`, generator `loop-free-186` at `a9eb677`) with `DS_POOL_SUPPLY_REACH=material`,
+at `bca369b3`. 93 merges in 15 pathways (LS92: 226 in 29), no free ubiquitin; WNT release pool 141 rows. Post hoc
+to amendment 23's korkut losses.
+
+| axis | LR92 (no hand-off rule) | LS92 (all entities) | LC92 (complexes) | LC92 against LR92 |
+|---|---|---|---|---|
+| curator (23,511) | 20,804 | 20,837 | **20,849** | 73 / 28: WNT 50 / 7, TP53 16 / 7, RUNX1 5 / 14, DDX58 2 / 0 |
+| experimental (849) | 619 | 624 | **624** | 5 / 0, WNT |
+| korkut (10,448) | 8,501 | 8,484 | **8,512** | 11 / 0, TP53 |
+
+Against the registered expectations: WNT at least +40 curator net and +5 experimental: met (+43, +5). korkut RAF
+and CD28 back to LR92's calls: met exactly (all 18 and all 10; the rule was written from those cases). RUNX1 back
+towards LR92: **not met** (still 5 / 14; the RUNX1:CBFB complex merge is what moves SRC and PTPN11, the cases on the
+reviewed table). No pathway loses more than 15 against LR92: met. Against LS92 the curator axis gains 13 and loses
+1 (apoptosis 8, checkpoints 4 / 1, CD28 1): the protein merges it no longer makes.
+
+Fidelity (`fidelity_186.py`, LC92 against LR92): edges not in the database 262 = 262 (the supplement's), reactions
+4,976 and participants 19,548 all present, `precedingEvent` hand-offs unjoined 2 = 2, drawn links unjoined 5 = 5;
+joins with no curated link 187 -> 238, the 51 new sole-producer hand-offs (the candidate curation gaps;
+`~/deltasignal-catalogs/analysis/186/fidelity_lc92.failures.tsv`). Loops for the complex-only build were not
+re-measured; LS92, which makes a superset of these merges, left nodes on loops over 20 unchanged.
+
+Three ways: raw 88.7% (20,849), routed no-change cases set aside 91.4% (18,811 of 20,588; control 91.9%),
+proposed reviewed rows 89.4% (21,018; control 88.8%).
+
+Standing (curator / experimental / korkut): control g92b 21,249 / 643 / 8,469; LE92 as built 20,585 / 592 / 8,454;
+LC92 + `material` 20,849 / 624 / 8,512.
