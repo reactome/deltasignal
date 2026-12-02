@@ -1412,3 +1412,11 @@ does not see a pool (one signature) and no carrier-loop row is written (no free 
 whose states are the partner complexes, APC would drive the beta-catenin-bound state back to the repressor-bound
 one and an APC knockout would leave TCF/LEF beta-catenin-bound: UP, as curators expect. That is a new pool type
 (states told apart by partners, not modifications) and a generator feature of its own; not built here.
+
+## Amendment 22 result (2026-12-01): the generator-side release-copy rule reproduces amendment 21 call for call
+
+LR92 (`20261201-2221_e6910a6_lr92_186`, generator `loop-free-186` at `e6910a6`, `LNG_POOL_RELEASE_COPIES=1`) with
+`DS_POOL_SUPPLY_REACH=material` and the default `DS_CYCLE_CARRIER_RELEASE=listed`, at `220a3024`, against the
+amendment 21 arms on LE92: curator 20,804 = 20,804, experimental 619 = 619, korkut 8,501 = 8,501, and no predicted
+class differs in any pathway on any axis, RAF included (its carrier table grew from 48 to 192 rows and no call
+moved). All three expectations met. The solver setting is not needed on a build made with the flag.
