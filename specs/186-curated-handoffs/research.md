@@ -1429,3 +1429,38 @@ reactions long; the same cycle shows in its two sub-pathways), Class I MHC 2, Mi
 containing pathways with a ubiquitin core 2 each, WNT 2 (the TCF/LEF promoter cycle, 5 reactions), and one each in
 seven more. Several have ubiquitin as the conserved leaf and are a different case. So a partner-exchange pool is a
 targeted feature (at most 15 pathways), not a broad one.
+
+## Amendment 23 result (2026-12-02): the sole-producer hand-off restores the WNT release pool; mixed elsewhere
+
+LS92 (`20261201-2326_a79595c_ls92_186`, generator `loop-free-186` at `a79595c`) with
+`DS_POOL_SUPPLY_REACH=material`, at `2fbc0826`, against LR92 (amendment 22). The curator arm had to be re-run with
+`DS_RNA_TWIN=off` (`ls92_mat_xr`): on this build no solve adds an RNA supply edge, so the bench's guard refuses
+the default; its totals are identical to the refused run's (20,837).
+
+| axis | LR92 | LS92 | fixed / broken | where |
+|---|---|---|---|---|
+| curator (23,511) | 20,804 | 20,837 | 74 / 41 | WNT 50 / 7, TP53 16 / 7, RUNX1 5 / 14, apoptosis 0 / 8, checkpoints 1 / 4, DDX58 2 / 0, CD28 0 / 1 |
+| experimental (849) | 619 | 624 | 5 / 0 | WNT |
+| korkut (10,448) | 8,501 | 8,484 | 11 / 28 | TP53 11 / 0, RAF 0 / 18, CD28 0 / 10 |
+
+Build: 226 merges in 29 pathways (complexes 99, unmodified proteins 74, modified proteins 47, non-protein 6;
+largest: Chromatin modifying enzymes 51, WNT 25, DDX58/IFIH1 25, Rho GTPases 21, L1CAM 14, DNA Repair 13, Hedgehog
+12). Loops: nodes on loops of 21-50 unchanged at 879, none over 50, longest 40; only WNT (longest 14 -> 17) and
+Chromatin modifying enzymes (4 -> 7) grow. Convergence 1,722 of 1,725 curator solves (LR92 1,724).
+
+Against the registered expectations: WNT regains more than 50 and loses at most 10: 50 regained, 7 lost (at the
+line, not over it). No pathway loses more than 15 curator cases: met (RUNX1 14). Loops: met. Fidelity check
+(`fidelity_186.py`) not yet re-run on LS92. The three largest movers:
+- WNT: APC and AMER1 in both directions return (the release pool, 141 rows as in the control).
+- RUNX1 (5 / 14): SRC and PTPN11 now read a change in BOTH directions where curators expect none (the amendment-21
+  table had them wrong one way only); merged there: RUNX1 (R-HSA-8865295) and RUNX1:CBFB, i.e. the dephosphorylated
+  RUNX1 that PTPN11 makes is now the RUNX1 that binds CBFB. These are the cases marked as a label question.
+- korkut RAF (0 / 18) and CD28 (0 / 10): untraced. RAF: JAK inhibition now reads MEK and MAPK DOWN (measured: no
+  change) after RAF1, BRAF, ARAF, MAPK1 and MAPK3 starting copies became the copies one reaction makes. CD28: SRC
+  inhibition now reads total AKT UP after AKT1/2/3 starting copies became made copies. Both are a protein's
+  starting stock replaced by a recycled copy, which is not the WNT case (an intermediate complex only the pathway
+  makes); the rule as registered does not tell them apart.
+
+Standing (curator / experimental / korkut): control g92b 21,249 / 643 / 8,469; LE92 as built 20,585 / 592 / 8,454;
+LS92 + `material` 20,837 / 624 / 8,484. Three ways for LS92: raw 88.6%, routed no-change cases set aside 91.2%
+(control 91.9%), proposed reviewed rows 89.2% (control 88.8%).
