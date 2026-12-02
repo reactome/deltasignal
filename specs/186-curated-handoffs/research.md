@@ -1290,3 +1290,26 @@ those readouts, an expectation about unstressed cells and not about the wiring. 
 
 Also seen in that trace and not yet explained: at the resting state the MDM2:TP53 complex pool sits at about 27x
 and free TP53 at 0.46x, so the stable state of the closed loop is one with most TP53 bound.
+
+## Where the loop-free build still trails the control, and whether those connections are biology (2026-12-01)
+
+LE92 + `material` + `resting` against the control g92b on curator: 164 fixed, 677 broken; TP53 100 / 359, Mitotic G1
+11 / 88, WNT 18 / 87, RUNX1 2 / 84. In the largest classes the curators expect no change at almost every readout,
+the control predicts exactly 1.0 (no route), and LE92 routes the gene to the readout:
+
+| perturbation | expected | control | LE92 | route in LE92 (all curated reactions) | reaches in the publication's network |
+|---|---|---|---|---|---|
+| DAXX KO, TP53 (51) | no change 51 | 1.0 at 51 | median 5e-06 | DAXX binds Ub-MDM2 and USP7 -> USP7 deubiquitinates MDM2 -> released USP7 -> catalyst of "USP7 deubiquitinates TP53" -> TP53 tetramer | no (dead end at the DAXX complex) |
+| CDKN2A KO, TP53 (51) | no change 50 | 1.0 at 50 | median 0.43 | p14-ARF ternary complex -> "p14-ARF sequesters MDM2" -> TP53 tetramer | yes (CDKN2A -| MDM2 set -> TP53 tetramer) |
+| SRC OE, RUNX1 (42) | no change 41 | 1.0 at 41 | median 0.14 | SRC phosphorylates RUNX1 -> PTPN11 dephosphorylates RUNX1 -> RUNX1 binds CBFB -> target genes | no (dead end at the dephosphorylated RUNX1) |
+| MYC KO, Mitotic G1 (25) | no change 23, DOWN 2 | 1.0 at 24 | median 0.10; the 2 DOWN cases have no route | - | yes (MYC:MAX -> CDC25A -> cyclin E:CDK2) |
+
+Reading (biology from the literature as recalled, to be confirmed with a curator):
+- DAXX and SRC/PTPN11: the "no change" labels coincide with no route in the curators' own networks. Both
+  connections are real biology (DAXX-USP7 stabilises MDM2; SRC-family phosphorylation of RUNX1 is inhibitory and
+  SHP2 reverses it). LE92's SRC and PTPN11 directions fit that; its magnitude (0.009x at THBS1) is a rail. Its DAXX
+  answer is the wrong sign for the biology (losing DAXX destabilises MDM2 and should raise TP53) and comes from an
+  artefact: the only USP7 the TP53 deubiquitination reads is the copy released from the DAXX complex.
+- CDKN2A: connected in the curators' network too, and still labelled no change; LE92's direction (less ARF, less
+  TP53 activity) is the annotated mechanism.
+- MYC: the two cases expected DOWN are a route LE92 lacks and the publication's network has.
