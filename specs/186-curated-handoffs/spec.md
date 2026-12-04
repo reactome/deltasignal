@@ -598,3 +598,26 @@ Build LC92 = LS92's settings with this mode. Arms as amendment 23, against LS92 
 Expectations: WNT keeps its gain over LR92 (at least +40 curator net, experimental +5); korkut returns to LR92's
 RAF and CD28 calls (within 3); RUNX1 returns towards LR92 (its merges were RUNX1 itself, a protein; RUNX1:CBFB is a
 complex and stays); no pathway loses more than 15 curator cases against LR92.
+
+## Amendment 25 (2026-12-04, written before its arms): an entity-own depleter cannot de-repress, on LC92
+
+DAXX knockout in TP53 (traced under amendment 21): the MDM2 dimers (R-HSA-6804933, R-HSA-6804936) deplete free MDM2
+(R-HSA-6793669) through the ubiquitin pass; when the knockout empties the dimers, that depletion is released and free
+MDM2 reads 7.8x, so the TP53 targets fall, where experiments (6 of 6) and curators (51 of 51) have no change. The
+depleter is built from its own target. `DS_DEPLETION_OWN_PRODUCT=suppress_only_entity` (specs/060 amendment 1: a
+depleter whose entity contains its target's entity cannot raise it) was measured on the pre-loop-free wiring and
+not adopted (it lost the MDM2 knockout there, experimental -17). On LC92, TP53 only, direct solves scored with a
+plain mean that reproduces the bench's call on every TP53 case for the default: curator 1,431 -> 1,446,
+experimental 165 -> 168; DAXX knockout 0 -> 47 of 51 (experimental 0 -> 5 of 6); MDM2 and MDM4 unchanged in both
+directions; CHEK2 knockout 11 -> 3 of 51; every solve converges. That trial is why this arm is run, so TP53's gain
+is not a test of it.
+
+Arms: LC92 with `--server DS_POOL_SUPPLY_REACH=material --server DS_DEPLETION_OWN_PRODUCT=suppress_only_entity` on
+curator, experimental and korkut, against the amendment 24 arms (the default `suppress_only_source`).
+
+Expectations (the other 91 pathways are the test):
+- outside TP53, curator fixed is at least broken, and no pathway loses more than 10;
+- TGF-beta does not lose (specs/060 amendment 1 had it gain there);
+- experimental does not fall, MDM2 knockout cases in every pathway stay as they are;
+- korkut within 20 of the amendment 24 arm.
+The solve reports `own_entity_depletions`; the count is recorded. No gate; adoption is the maintainer's.
