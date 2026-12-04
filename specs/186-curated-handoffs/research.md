@@ -1609,3 +1609,18 @@ knockout -8 on curator, and 20 korkut cases. Untraced: BRCA1 and the korkut TP53
 
 Standing (curator / experimental / korkut): control g92b 21,249 / 643 / 8,469; LC92 + `material` 20,849 / 624 /
 8,512; LC92 + `material` + entity rule 20,871 / 627 / 8,547.
+
+**Amendment 25's moved cases read (2026-12-04): the rule is too blunt; not recommended.**
+- korkut RUNX3, all 55: MDM2 inhibition. Under the default, losing MDM2 de-represses RUNX3 through the ubiquitin
+  pass's depletion and BIM, p21 and SMAD3 read about 10x UP and c-Myc 0.1x; measured: no change. Under the entity
+  rule the MDM2:RUNX3 depleter cannot de-repress, so nothing moves. The "gain" is a ligase inhibitor no longer
+  raising its substrate, which is the biology removed, not corrected.
+- curator EGFR and MET, CBL / EPS15 / SH3GL1 knockouts (expected UP): 10-100x under the default, exactly 1.00 under
+  the rule. The same thing seen from the side where the labels have it: a ligase knockout should raise its
+  substrate (the specs/057 and specs/060 losses again).
+- TP53: BRCA1 knockout (26 of 27) moves from 0.770 to 0.854 across the 0.85 cutoff, and the 20 korkut p21 cases
+  from 1.085 to 1.165 across 1.15: threshold crossings, not a mechanism. RUNX2 ESR1 knockout (20) is a real move
+  (0.87 / 0.93 -> 0.50 / 0.75, expected DOWN), untraced.
+So the rule fixes DAXX by forbidding every de-repression through a complex that contains its target, which also
+forbids "knock out the ligase, the substrate rises". DAXX needs something narrower: there the depleter fell because
+its own pool emptied into another state, not because the ligase was removed. Not adopted; the default stays.
