@@ -1580,3 +1580,32 @@ knockout 51 -> 2 of 51 (experimental 13 -> 1 of 14), MDM4 knockout 47 -> 2, AKT1
 knockout 51 -> 41. DAXX stays wrong either way (0 -> 7 and 6 of 51). The generator's orientation is the better
 one; the strong CDKN2A and DAXX responses are the price of the same lever that gets MDM2 and MDM4 right. Not
 registered, not pursued. Scratch files: `~/deltasignal-catalogs/analysis/186/whatif_tp53_base_v2/`.
+
+## Amendment 25 result (2026-12-04): the entity-own depletion rule gains on every axis; one expectation not met
+
+LC92 with `DS_POOL_SUPPLY_REACH=material` and `DS_DEPLETION_OWN_PRODUCT=suppress_only_entity`, at `e1a4ec75`
+(`lc92_ent_x`, `lc92_ent_expx`, `lc92_ent_korkut`), against the amendment 24 arms (default `suppress_only_source`).
+
+| axis | default | entity rule | fixed / broken | where |
+|---|---|---|---|---|
+| curator (23,511) | 20,849 | **20,871** | 79 / 57 | TP53 50 / 35, RUNX2 20 / 0, EGFR 4 / 15, MET 0 / 5, Hedgehog 2 / 2, checkpoints 2 / 0, Fanconi 1 / 0 |
+| experimental (849) | 624 | **627** | 5 / 2 | TP53 (DAXX knockout 5; BRCA1 knockout 2) |
+| korkut (10,448) | 8,512 | **8,547** | 55 / 20 | RUNX3 55 / 0, TP53 0 / 20 |
+
+Convergence 1,723 of 1,725 curator solves (default 1,724).
+
+Against the registered expectations (TP53's own gain is not a test; it prompted the arm):
+- outside TP53, curator fixed at least broken: met (29 / 22);
+- no pathway loses more than 10: **not met**, EGFR 4 / 15 (CBL, EPS15 and SH3GL1 knockouts: CBL-family regulators
+  that were right through a de-repression, the specs/057 pattern), MET 0 / 5 (CBL);
+- TGF-beta does not lose: met (no call moves there);
+- experimental does not fall and no MDM2 knockout call changes in any pathway: met;
+- korkut within 20: exceeded upward (+35), and concentrated: all 55 fixed cases are one pathway (RUNX3), with 20
+  broken in TP53.
+
+Inside TP53 the trade is DAXX knockout +47 (experiments agree, 5 of 6) against BRCA1 knockout -27 and CHEK2
+knockout -8 on curator, and 20 korkut cases. Untraced: BRCA1 and the korkut TP53 losses, the RUNX3 and RUNX2
+(ESR1) gains.
+
+Standing (curator / experimental / korkut): control g92b 21,249 / 643 / 8,469; LC92 + `material` 20,849 / 624 /
+8,512; LC92 + `material` + entity rule 20,871 / 627 / 8,547.
