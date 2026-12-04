@@ -1563,3 +1563,20 @@ change (as the experiments have it), and an MDM2 knockout could raise TP53 only 
 RUNX1 for comparison: the SRC / PTPN11 cycle IS a pool there (`pool1`), with the dephosphorylated RUNX1
 (R-HSA-8865295, the form that binds CBFB) as its base and the SRC and PTPN11 complexes as intermediates, so SRC
 over-expression lowering RUNX1:CBFB is the cycle balance working as designed.
+
+**The other orientation of the TP53 pool, tried on a scratch copy: worse (2026-12-04).** One pathway, 36 solves
+per arm, direct solves scored with a plain mean over the readout nodes; on the build as built that scoring equals
+the bench's call in all 1,836 curator and 257 experimental TP53 cases, so the comparison is like for like. With the
+free TP53 tetramer as `pool2`'s resting state instead of PolyUb-TP53:
+
+| TP53 cases | as built | base flipped |
+|---|---|---|
+| curator (1,836) | 1,431 | 1,336 |
+| experimental (257) | 165 | 146 |
+| not converged (of 36 solves) | 0 | 4 |
+
+It gains what was predicted (CDKN2A over-expression 1 -> 50 of 51, CHEK2 knockout 11 -> 39) and loses more: MDM2
+knockout 51 -> 2 of 51 (experimental 13 -> 1 of 14), MDM4 knockout 47 -> 2, AKT1 over-expression 44 -> 2, ATM
+knockout 51 -> 41. DAXX stays wrong either way (0 -> 7 and 6 of 51). The generator's orientation is the better
+one; the strong CDKN2A and DAXX responses are the price of the same lever that gets MDM2 and MDM4 right. Not
+registered, not pursued. Scratch files: `~/deltasignal-catalogs/analysis/186/whatif_tp53_base_v2/`.
