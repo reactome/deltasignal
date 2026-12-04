@@ -621,3 +621,30 @@ Expectations (the other 91 pathways are the test):
 - experimental does not fall, MDM2 knockout cases in every pathway stay as they are;
 - korkut within 20 of the amendment 24 arm.
 The solve reports `own_entity_depletions`; the count is recorded. No gate; adoption is the maintainer's.
+
+## Amendment 26 (2026-12-04, written before its build): a glyph with several makers follows the precedingEvent
+
+From the trace of LC92 against the control (research.md, same date): 404 of the 530 curator cases LC92 loses are
+cases the control cannot route, and for 390 of them the first hand-off the control does not make is a DRAWN link
+with no `precedingEvent`, through a glyph that more than one reaction outputs (the TP53 tetramer made by
+tetramerisation, by USP7 and by the p14-ARF release; cyclin E:p-T160-CDK2; Ku). The generator's diagram connectivity
+pairs every reaction that outputs a glyph with every reaction that reads it.
+
+Rule, generator `LNG_DIAGRAM_MULTI_MAKER=pe_only` (default `all`; branch `loop-free-186`, four tests in
+`tests/test_diagram_connectivity.py`): a pair drawn only through a glyph that two or more reactions output is
+added to the connection table only if Reactome has a `precedingEvent` for it. A pair drawn through a glyph with a
+single maker is followed as before. Drawn activator / inhibitor links (`LNG_DIAGRAM_REGULATORS`) are not changed.
+
+Build LM92 = LC92's settings plus the flag. Arms: `--server DS_POOL_SUPPLY_REACH=material` on curator, experimental
+and korkut, against LC92 and against the control.
+
+Expectations:
+- at least 250 of the 404 "control no route, LC92 route" losses return (the TP53 and Mitotic G1 rows; RUNX1's
+  hand-off may be a single-maker glyph and then stays);
+- unknown, and the reason this is a measurement: whether the TP53-MDM2 feedback and the WNT release pool, which
+  the drawn links closed, survive. If MDM2 knockout / over-expression in TP53 or APC / AMER1 in WNT fall back to
+  their S92 state, the rule cuts too much and that is the result;
+- experimental does not fall below LC92's 624; korkut within 30 of 8,512;
+- loops: nodes on loops over 20 do not rise; fidelity: no `precedingEvent` hand-off newly unjoined (the rule drops
+  only drawn pairs), drawn links unjoined rises by the number dropped, which is reported.
+No gate; adoption is the maintainer's. Whether a shared glyph is meant as a hand-off is a question for a curator.
