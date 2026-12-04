@@ -1633,3 +1633,41 @@ ONE has a depleter made only of the protein it depletes, and it is this one. A r
 does not deplete its own monomer; the pool's state change already is the loss") would move a single edge in a single
 pathway, so it cannot be tested anywhere else and is not registered. DAXX stays a recorded error with a known
 mechanism.
+
+## Where the drop against the control comes from: drawn links without a `precedingEvent` (2026-12-04)
+
+Adam: the percentage goes down a few points with the loop-free build; look at the difference between the test and
+the control and trace why it now fails; perhaps the rule needs relaxing. Every curator case that differs between
+the control g92b and LC92 (+ `material`), classified by whether each network has a route from the pinned gene to
+the readout (logic network + boundary edges):
+
+| count | outcome | expected | control | LC92 |
+|---|---|---|---|---|
+| 404 | lost | no change | no route | route |
+| 95 | lost | a change | route | route |
+| 27 | lost | a change | route | no route (WNT TCF7L2 17, beta-cell NOTCH1 4, S Phase MYC / MAX 6) |
+| 4 | lost | no change | route | route |
+| 62 + 32 + 29 + 7 | gained | | | |
+
+So the test is not failing by being less connected (27 cases); it fails by being MORE connected (404). For 390 of
+those 404 the first hand-off on the route that the control does not make is:
+
+| cases | pathway | hand-off (maker -> entity -> reader) |
+|---|---|---|
+| 94 + 2 | RUNX1 | PTPN11 dephosphorylates RUNX1 -> RUNX1 -> CBFB binds RUNX1 (PML binds RUNX1) |
+| 84 + 12 | TP53 | p14ARF sequesters MDM2 -> TP53 tetramer -> ATM phosphorylates TP53 at S15 (and target-gene bindings) |
+| 82 + 4 | TP53 | USP7 deubiquitinates TP53 -> TP53 tetramer -> ATM phosphorylates TP53 at S15 |
+| 62 + 3 | Mitotic G1 | CAK phosphorylates cyclin E:CDK2 -> cyclin E:p-T160-CDK2 -> RB1 binds and inhibits E2F1/2/3:DP1/2 |
+| 24 + 2 | DSB Repair | XRCC4:LIG4 ligates DSB ends -> XRCC5:XRCC6 -> association of Ku with DSB ends |
+
+None of the 390 has a `precedingEvent` between maker and reader in Reactome (0 of 390), and none is on the
+fidelity check's list of joins with no link at all: they are DRAWN links, a product and a reactant sharing one
+glyph in a (sub-pathway) diagram. This is where the record already shows the drop: control 21,249 -> D92 21,163 ->
+F92 21,016 -> S92 20,573 (sub-pathway diagrams switched on, experimental 643 -> 596); the loop-free, carrier and
+hand-off rules since then recovered 276 curator cases and 28 experimental (LC92: 20,849 / 624). Including single
+entities in the hand-off rule was amendment 23 (LS92): curator 20,837, korkut -28 against LC92.
+
+Reading: a drawn link asserts less than a `precedingEvent`. One TP53-tetramer glyph is the product of three
+reactions and the reactant of a dozen; following it makes every maker a supplier of every reader. The candidate
+rule to test is a restriction, not a relaxation: a drawn link with no `precedingEvent` joins only when the entity
+has a single maker in the pathway (then there is nothing else it could be). To be registered before it is built.
