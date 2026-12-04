@@ -1548,3 +1548,18 @@ By perturbed gene, 360 of the 408: DAXX 102 and CDKN2A 100 (TP53), PTPN11 48 and
 deficit is three connections, each traced above: DAXX and CDKN2A into TP53 (experiments: no change), the SRC / PTPN11
 phosphorylation cycle into the RUNX1 that binds CBFB (no experimental cases), and MYC:MAX through CDC25A and RB1 to
 the E2F targets (experiments split).
+
+**CDKN2A in TP53 traced on LC92 (dose series 0, 0.5, 2, 80; all converge).** The TP53 tetramer (R-HSA-3209194, one
+copy) reads 0.36 / 0.74 / 1.34 / 2.99: monotone and strong. It has four producers: "TP53 forms homotetramers", "USP7
+deubiquitinates TP53", and two variant copies of "p14-ARF sequesters MDM2" (R-HSA-6804996), which releases the
+tetramer from the ternary complex. The tetramer is a state of a pool (`pool2`): PolyUb-TP53 tetramer is marked as
+the BASE (resting) state, the TP53 tetramer as the other state, the MDM2:TP53 complex as the intermediate. With the
+ubiquitinated form as the resting state, the free tetramer is the minor share and any change in the release or the
+ubiquitination flux moves it by a large factor: that is why p14-ARF, DAXX and MDM2 all read strongly here, and it
+is the "resting state with most TP53 bound" seen under amendment 21. Whether the base is oriented the right way
+round is the open question: with the free tetramer as the resting state, CDKN2A and DAXX would read close to no
+change (as the experiments have it), and an MDM2 knockout could raise TP53 only slightly (the experiments have UP).
+
+RUNX1 for comparison: the SRC / PTPN11 cycle IS a pool there (`pool1`), with the dephosphorylated RUNX1
+(R-HSA-8865295, the form that binds CBFB) as its base and the SRC and PTPN11 complexes as intermediates, so SRC
+over-expression lowering RUNX1:CBFB is the cycle balance working as designed.
