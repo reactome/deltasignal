@@ -1624,3 +1624,12 @@ Standing (curator / experimental / korkut): control g92b 21,249 / 643 / 8,469; L
 So the rule fixes DAXX by forbidding every de-repression through a complex that contains its target, which also
 forbids "knock out the ligase, the substrate rises". DAXX needs something narrower: there the depleter fell because
 its own pool emptied into another state, not because the ligase was removed. Not adopted; the default stays.
+
+**A narrower DAXX rule would be a one-edge patch (2026-12-04).** The edge behind the DAXX knockout is an
+auto-ubiquitination drawn as depletion: the MDM2 dimer (R-HSA-6804933) depleting free MDM2 (R-HSA-6793669), with the
+MDM2:MDM4 dimer as its second copy. Counted over LC92's 513 depletion edges: 171 have a depleter that is both an
+input and a catalyst of a reaction (the usual ligase:substrate complex, the class amendment 25 hit), but exactly
+ONE has a depleter made only of the protein it depletes, and it is this one. A rule written for it ("a homo-oligomer
+does not deplete its own monomer; the pool's state change already is the loss") would move a single edge in a single
+pathway, so it cannot be tested anywhere else and is not registered. DAXX stays a recorded error with a known
+mechanism.
