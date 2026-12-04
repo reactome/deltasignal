@@ -1534,3 +1534,17 @@ Three ways with the four remaining proposed rows (172 labels): control raw 90.4%
 (21,077); LC92 88.7% / 91.4% / 88.8% (20,871). The control is ahead under every reading. What this says about LC92:
 along curated routes it makes change calls the experiments do not see (DAXX, CDKN2A in TP53), the same over-calling
 the korkut axis has always shown, now on gene perturbations too.
+
+## The deficit against the control is six perturbed genes on three routes (2026-12-04)
+
+LC92 against the control on curator, valid cases. Change calls: control 8,602 (960 wrong), LC92 8,908 (1,295
+wrong): 306 more calls, 335 more wrong ones. Of the 530 cases the control has right and LC92 wrong, 408 are a
+change called where none is expected (strong, 2-99x or 0.011-0.5x: 264; mild, within 2x: 85; at the floor or
+ceiling: 59) and 103 are no change where one is expected (mostly AKT1 / AKT2 knockout in TP53). The earlier
+statement that the deficit sits "at railed magnitudes" was wrong for the bulk: 59 of 408.
+
+By perturbed gene, 360 of the 408: DAXX 102 and CDKN2A 100 (TP53), PTPN11 48 and SRC 48 (RUNX1), MAX 31 and MYC 31
+(Mitotic G1). The remaining 48 are 23 genes, mostly three cases each in DSB Repair. So the loop-free wiring's whole
+deficit is three connections, each traced above: DAXX and CDKN2A into TP53 (experiments: no change), the SRC / PTPN11
+phosphorylation cycle into the RUNX1 that binds CBFB (no experimental cases), and MYC:MAX through CDC25A and RB1 to
+the E2F targets (experiments split).
