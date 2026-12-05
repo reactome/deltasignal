@@ -1732,3 +1732,31 @@ on how much of the entity the inhibitor holds at rest and whether the displacer 
 neither. What remains decidable from the pathway is the form of the model for the motif (a bounded exchange between
 a free and a held state, not a second source), and the 158 forward hand-offs, which are ordinary hand-offs and
 should not have been dropped.
+
+## The literature on the routes behind the deficit, and one more heuristic tested (2026-12-04)
+
+Read from published work (web search, primary sources where the search surfaced them), for the routes where LC92
+calls a change and the curators do not.
+
+| route | what the literature says | bearing on the label |
+|---|---|---|
+| p14-ARF -> MDM2 -> TP53 | ARF is kept low in normal cells and induced by oncogenic signals (E2F1; MYC and RAS less directly). Basal p53 is similar in ARF-null and wild-type fibroblasts (p21 slightly lower), and p53 responds normally to acute DNA damage without ARF (PMC317045, PMC134697, PMC16227, Nature 443:159). | The curators' "no change" is right for a resting or DNA-damaged cell: the release route carries almost nothing because the displacer is not there. |
+| DAXX -> USP7 -> MDM2 -> TP53 | Conflicting. Tang et al. 2006 (ncb1442): lowering Daxx lowers Mdm2. Another study (PMC4353233): DAXX knock-down changed neither p53 stabilisation nor p53 target expression. Daxx also enhances Mdm2's activity towards p53, so the net sign is not obvious. | The experiments' "no change" (6 of 6) is one of the published outcomes. Not decidable from the pathway. |
+| XIAP / caspase / DIABLO (the same motif, which the curators DO expect to act) | Smac/DIABLO is mitochondrial and released during apoptosis (PMC3032314, cdd 4401069). XIAP-deficient mice are normal with no detectable apoptosis defect at baseline (Harlin 2001, PMC100282); under TNF + cycloheximide the lack of XIAP raises caspase-3 activation. | Also silent at rest. The curators' expected change belongs to the pathway in its ENGAGED state (an apoptotic stimulus present). |
+| SRC / PTPN11 -> RUNX1 | Src-family phosphorylation inhibits RUNX1 in megakaryocyte and CD8 T-cell differentiation and Shp2 reverses it (Huang 2012, Genes Dev 26:1587); in granulopoiesis Src phosphorylation INCREASES RUNX1 trans-activation (PMC4705401). | The sign depends on lineage. "No change" is a defensible pathway-level label; not decidable. |
+| MYC:MAX -> CDC25A -> cyclin E:CDK2 -> E2F targets | Myc loss sharply lowers CDK2 activity, CDC25A and cyclin A (PMC1413844, PMC84265); Myc's effects on cyclin E:CDK2 and on E2F-dependent transcription are genetically separable (PMC305784). | The model's direction at CDK2 is supported; carrying it on to every E2F target is the part the literature separates. |
+
+What this adds up to: the labels are written for each pathway in its engaged state, with the actors that belong to
+that process present and the conditional ones (p14-ARF in the TP53 pathway) absent. The model has every starting
+entity at 1, so a conditional displacer is as present as a constitutive one.
+
+Heuristic tested from this: a gene whose expression Reactome records as positively regulated (779 human genes
+have such an event) but only in ANOTHER pathway is "inducible, off here". Result on the curator set: curators say
+no change for 56% of such cases against 61% for genes never recorded as induced and 71% for genes induced inside
+the scored pathway; LC92 is right on 88.0% against 88.4%. It marks CDKN2A (5 expression events) and nothing else
+among the six genes (DAXX, SRC, PTPN11, MAX have none). **Refuted as a general rule**: recorded inducibility does
+not predict where curators expect silence.
+
+Verdict by route: p14-ARF, wrong for a known reason that Reactome does not encode in a usable way; DAXX and
+SRC / PTPN11, not decidable (published results disagree or depend on lineage); MYC, direction supported, extent
+not; the XIAP / DIABLO contrast, explained (engaged state), not usable as a rule.
