@@ -1760,3 +1760,20 @@ not predict where curators expect silence.
 Verdict by route: p14-ARF, wrong for a known reason that Reactome does not encode in a usable way; DAXX and
 SRC / PTPN11, not decidable (published results disagree or depend on lineage); MYC, direction supported, extent
 not; the XIAP / DIABLO contrast, explained (engaged state), not usable as a rule.
+
+## A curation record, and p14-ARF marked absent at rest on TP53 (2026-12-04)
+
+Adam: the curators are too busy; use a hand-made list and the literature pipeline, and store why each thing is
+added. `curation/annotations.tsv` (with `curation/README.md`) now holds every statement the model would use that
+Reactome does not record, each with citations, an origin, a status, and where its effect was measured. Five rows
+so far: one `absent_at_rest` (C001, p14-ARF in the TP53 pathway, `proposed`) and four `context_dependent` rows that
+record what was read and are used by nothing (DAXX, SRC / PTPN11, MYC, the XIAP / DIABLO contrast).
+
+First trial of an `absent_at_rest` entry, TP53 only, LC92 + `material`, direct solves scored with the plain mean
+that reproduces the bench's call on every TP53 case: the p14-ARF starting node is pinned at 0 in every solve
+(unless the perturbation is p14-ARF itself, which then sets it), and a readout's fold is taken against the solve
+with only that pin. Curator 1,431 -> 1,469 of 1,836; experimental 165 -> 164 of 257; all 36 solves converge.
+CDKN2A knockout +49 (it is now the reference state) and DAXX +11; ATM knockout -6, MDM2 and MDM4 over-expression -4
+each, MDM4 knockout -3. CDKN2A over-expression still reads a change where curators expect none. So the mechanism
+works and one entry is worth about 38 curator cases in its pathway; it is a trial on one pathway with one entry,
+not a registered arm.
