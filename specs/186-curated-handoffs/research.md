@@ -1699,3 +1699,36 @@ right about returns (p14-ARF, USP7, PTPN11 giving back what was diverted) and wr
 to share a glyph. Three ways: raw 89.5%, routed no-change cases set aside, proposed rows: see marked_186.py output
 in the commit message. Not adopted; it is the measurement that motivates telling returns from forward steps by what
 the reactions are, not by counting makers.
+
+## What the dropped drawn hand-offs are, by what the reactions do (2026-12-04)
+
+Adam: reason over the pathway biology for why parts should be connected or not, until a heuristic is found or shown
+not to exist. The 593 (maker, entity, reader) hand-offs that amendment 26 dropped (drawn through a glyph with
+several makers, no `precedingEvent`), classified from Reactome's own participants and form profiles
+(`drawn_handoffs_without_preceding_event.tsv` in this folder):
+
+| count | what the maker does to the entity |
+|---|---|
+| 368 | RETURN to where it started: releases it from a larger complex (or removes a modification), and the entity is itself upstream of that maker in the pathway (bind -> ... -> release) |
+| 57 | FIRST release: releases it from a complex it was not upstream of (held there from the start) |
+| 158 | FORWARD: makes a new form (adds a modification, assembles) |
+| 10 | no protein |
+
+The reactions behind LC92's false calls classify as expected: "p14ARF sequesters MDM2", "USP7 deubiquitinates TP53
+and counteracts MDM2", "PTPN11 dephosphorylates RUNX1" are all returns to where the entity started. So the class
+is identifiable from the database.
+
+It does not separate right from wrong, though. The pathways amendment 26 broke are the same class:
+"Dissociation of Caspase-3 / Caspase-7 from DIABLO:XIAP:Caspase" -> caspase -> "XIAP binds CASP3 / CASP7", and
+"Dissociation of DIABLO:XIAP from the apoptosome" -> apoptosome -> procaspase cleavage (apoptosis, 11 of 11
+returns); AURKA / PLK1 / BORA in Mitotic G2; 88 of 89 in PTK6. Biologically these are one motif: an active entity
+held by an inhibitor and freed by a displacer (XIAP / caspase / DIABLO; MDM2 / TP53 / p14-ARF). In apoptosis the
+release is the signal and the curators expect the change; in TP53 the curators expect none for p14-ARF (their own
+network has p14-ARF inhibiting MDM2) and the experiments are split (knockout: DOWN 4, none 5, UP 1; over-expression:
+UP 3, none 4, DOWN 4).
+
+So for this motif no connection rule can satisfy both sets of labels: the wiring is the same, and the answer turns
+on how much of the entity the inhibitor holds at rest and whether the displacer is present at rest. Reactome records
+neither. What remains decidable from the pathway is the form of the model for the motif (a bounded exchange between
+a free and a held state, not a second source), and the 158 forward hand-offs, which are ordinary hand-offs and
+should not have been dropped.
