@@ -1777,3 +1777,17 @@ CDKN2A knockout +49 (it is now the reference state) and DAXX +11; ATM knockout -
 each, MDM4 knockout -3. CDKN2A over-expression still reads a change where curators expect none. So the mechanism
 works and one entry is worth about 38 curator cases in its pathway; it is a trial on one pathway with one entry,
 not a registered arm.
+
+## Amendment 27 result (2026-12-04): the bench option reproduces the TP53 trial exactly
+
+LC92 with `DS_POOL_SUPPLY_REACH=material` and `--bench DS_ABSENT_AT_REST=curation/annotations.tsv` (one row:
+p14-ARF in TP53), at `945a9578` (`lc92_abs_x`, `lc92_abs_expx`), against the amendment 24 arms. Curator 20,849 ->
+20,887; experimental 624 -> 623. TP53: curator 1,431 -> 1,469 of 1,836 and experimental 165 -> 164 of 257, the
+trial's numbers exactly. Calls change in TP53 only (92 curator, 18 experimental). One starting node held at 0 in one
+pathway; its rest solve converges. All three expectations met. As registered, this checks the option, not the
+idea.
+
+The request for more rows went to the literature side the same day (their mailbox message 026: per starting protein
+of the TP53 pathway, constitutive / inducible with its condition / unclear, with citations; 282 genes). They have
+accepted and will return calls with a measured precision; the worked example (p14-ARF inducible by oncogenic
+signalling) is their own acceptance check.
