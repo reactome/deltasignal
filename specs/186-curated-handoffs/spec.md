@@ -648,3 +648,26 @@ Expectations:
 - loops: nodes on loops over 20 do not rise; fidelity: no `precedingEvent` hand-off newly unjoined (the rule drops
   only drawn pairs), drawn links unjoined rises by the number dropped, which is reported.
 No gate; adoption is the maintainer's. Whether a shared glyph is meant as a hand-off is a question for a curator.
+
+## Amendment 27 (2026-12-04, written before its arms): starting entities absent at rest, from the curation table
+
+Adam (2026-12-04): the curators are too busy to ask; use a hand-made list and the literature pipeline, and store
+why each thing is added. `curation/annotations.tsv` is that store. Its `absent_at_rest` rows name a gene whose
+product is not there in a pathway's reference state, with citations. One row so far: p14-ARF (CDKN2A) in the TP53
+pathway.
+
+Bench `DS_ABSENT_AT_REST=<table>` (default empty; `bench/benchmark_vs_mpbiopath.py`, pinned by
+`bench/test_absent_at_rest_186.py`): in a listed pathway every solve also holds the listed genes' starting copies
+(the benchmark's own pins for that gene) at 0, a perturbation of the gene itself overriding that, and a readout's
+fold is taken against the pathway's rest solve, the one that holds only them. It cannot be combined with
+`DS_REFERENCE`. A listed gene with no pinnable copy stops the run. The korkut bench does not read it.
+
+The TP53 trial that preceded this (direct solves, research.md): curator 1,431 -> 1,469, experimental 165 -> 164.
+
+Arms: LC92 with `--server DS_POOL_SUPPLY_REACH=material --bench DS_ABSENT_AT_REST=curation/annotations.tsv` on
+curator and experimental, against the amendment 24 arms.
+
+Expectations: the bench reproduces the trial on TP53 (curator +38 within 5, experimental within 2 of -1); no call
+changes in any other pathway (one row, one pathway); the rest solve converges. This is a check that the option
+does what the trial did, not a test of the idea: with one row it has one pathway to act on. The idea is tested
+when the table has rows in several pathways.

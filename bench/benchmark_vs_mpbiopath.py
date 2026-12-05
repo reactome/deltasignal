@@ -120,6 +120,34 @@ if REFERENCE not in ("baseline", "nudge", "resting"):
 REFERENCE_NUDGE = 0.01
 REFERENCE_AGREE = 0.05
 
+# specs/186 amendment 27: starting entities that are not there in a pathway's reference state (p14-ARF in the
+# TP53 pathway: induced by oncogenic signals, absent otherwise). DS_ABSENT_AT_REST names the curation table
+# (curation/annotations.tsv); its `absent_at_rest` rows with status proposed or adopted are used. In a listed
+# pathway every solve holds those genes' starting copies at 0 (a perturbation of the gene itself overrides that),
+# and a readout's fold is taken against the solve that holds only them. Empty (default): nothing changes.
+ABSENT_AT_REST = os.environ.get("DS_ABSENT_AT_REST", "")
+if ABSENT_AT_REST and REFERENCE != "baseline":
+    raise SystemExit("DS_ABSENT_AT_REST and DS_REFERENCE are two reference states; set one of them")
+
+
+def load_absent_at_rest(path):
+    """{pathway stable id: sorted gene symbols} from the curation table's usable `absent_at_rest` rows. A row
+    without a gene, a pathway id or a citation is an error: the table's own rule is no entry without evidence."""
+    out = {}
+    with open(path, newline="") as f:
+        for r in csv.DictReader(f, delimiter="\t"):
+            if r.get("kind") != "absent_at_rest" or r.get("status") not in ("proposed", "adopted"):
+                continue
+            pid = (r.get("pathway") or "").split(" ")[0]
+            gene = (r.get("gene") or "").strip()
+            if not pid.startswith("R-") or not gene or not (r.get("evidence") or "").strip():
+                raise SystemExit(f"{path}: row {r.get('id')!r} needs a pathway stable id, a gene and evidence")
+            out.setdefault(pid, set()).add(gene)
+    return {k: sorted(v) for k, v in out.items()}
+
+
+ABSENT_BY_PATHWAY = load_absent_at_rest(ABSENT_AT_REST) if ABSENT_AT_REST else {}
+
 
 def reference_fold(agg, refs):
     """The fold of a readout aggregate `agg` (internal scale) given its aggregates in the reference solves.
@@ -1377,12 +1405,35 @@ def run_pathway(pathway_id: str, pathway_name: str, gene_to_stids_cache=None,
 
     # One solve per (gene, direction). Cache the result then read every
     # key_output for that perturbation.
+    # specs/186 amendment 27: the pathway's absent-at-rest genes, held at 0 in every solve, and the rest solve
+    absent_obs = {}
+    rest_activities = None
+    absent_genes = ABSENT_BY_PATHWAY.get(_pathway_stid(pathway_id), [])
+    for g_absent in absent_genes:
+        g_uuids = gene_to_uuids.get(g_absent) or []
+        if not g_uuids:
+            raise SystemExit(f"{pathway_name}: {g_absent} is listed absent at rest ({ABSENT_AT_REST}) but has no "
+                             "starting copy this benchmark can pin; fix the table or the gene name")
+        absent_obs.update({u: [0.0, PIN_CONFIDENCE] for u in g_uuids})
+    if absent_obs:
+        try:
+            rest_result = solve_via_ds_api(network_payload, absent_obs, network_id=solve_network_id)
+        except (HTTPError, URLError) as e:
+            return {"status": "solve_failed", "name": pathway_name, "error": str(e)}
+        if rest_result.get("status") != "success":
+            return {"status": "solve_error", "name": pathway_name, "error": rest_result.get("message")}
+        rest_activities = rest_result.get("node_activities") or {}
+        SOLVE_TALLY["rest_solves"] += 1
+        SOLVE_TALLY["rest_converged"] += bool(rest_result.get("converged"))
+        SOLVE_TALLY["absent_nodes"] += len(absent_obs)
+
     for gene, direction, col in perturbations:
         uuids = gene_to_uuids.get(gene, [])
         ds_result = None
         if uuids:
             ui_value = (PERTURB_UI_DOWN if direction == DOWN else PERTURB_FOLD_UP) / CEILING * 100.0
-            obs = {u: [ui_value, PIN_CONFIDENCE] for u in uuids}
+            obs = dict(absent_obs)
+            obs.update({u: [ui_value, PIN_CONFIDENCE] for u in uuids})
             try:
                 ds_result = solve_via_ds_api(network_payload, obs, network_id=solve_network_id)
             except (HTTPError, URLError) as e:
@@ -1558,6 +1609,10 @@ def run_pathway(pathway_id: str, pathway_name: str, gene_to_stids_cache=None,
                     return max(vals)
                 agg = _aggregate(activities)
                 pred_ui = agg * CEILING   # fold over rest; CEILING is exactly 100.0 at the default
+                if rest_activities is not None:
+                    rest = _aggregate(rest_activities)
+                    if rest > 0:
+                        pred_ui = agg / rest   # fold over the pathway's resting state (absent genes held at 0)
                 if ref_activities:
                     fold = reference_fold(agg, [_aggregate(a) for a in ref_activities])
                     SOLVE_TALLY["reference_readouts"] += 1
@@ -1741,6 +1796,9 @@ def main():
         print("Subset catalog: fewer pathways than bench/catalog_pathways.tsv; guards that need a rule to "
               "fire in particular pathways are skipped, as under --limit", flush=True)
     print(f"Running benchmark on {len(pathways)} pathway(s) …", flush=True)
+    print(f"Absent at rest: DS_ABSENT_AT_REST={ABSENT_AT_REST or '-'}"
+          + (f" ({sum(map(len, ABSENT_BY_PATHWAY.values()))} genes in {len(ABSENT_BY_PATHWAY)} pathways)"
+             if ABSENT_AT_REST else ""))
     print(f"Reference: DS_REFERENCE={REFERENCE}" + (f" (nudge {REFERENCE_NUDGE:g})" if REFERENCE == "nudge" else ""))
     print(f"Protocol: DS_PIN_SCOPE={PIN_SCOPE}{' DS_PIN_ROOT_IGNORE=' + PIN_ROOT_IGNORE if PIN_ROOT_IGNORE else ''} DS_PERTURB_UI_DOWN={PERTURB_UI_DOWN:g} "
           f"DS_PERTURB_UI_UP={PERTURB_UI_UP:g} DS_KO_AGG={KO_AGG} "
@@ -1832,6 +1890,9 @@ def main():
                     f"{r['total']}\t{r['correct']}\t{r['accuracy']:.6f}\t"
                     f"{r['valid_total']}\t{r['valid_correct']}\t{r['valid_accuracy']:.6f}\n")
     print(f"\nConverged: {SOLVE_TALLY['converged']} of {SOLVE_TALLY['solves']} solves")
+    if ABSENT_AT_REST:
+        print(f"Absent at rest: {SOLVE_TALLY['absent_nodes']} starting nodes held at 0 in {SOLVE_TALLY['rest_solves']} "
+              f"pathways; rest solves converged {SOLVE_TALLY['rest_converged']} of {SOLVE_TALLY['rest_solves']}")
     if REFERENCE != "baseline":
         print(f"Reference solves converged: {SOLVE_TALLY['reference_converged']} of {SOLVE_TALLY['reference_solves']}; "
               f"readouts taken against the reference: {SOLVE_TALLY['reference_used']} of {SOLVE_TALLY['reference_readouts']}")

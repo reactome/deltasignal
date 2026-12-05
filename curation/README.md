@@ -12,6 +12,7 @@ a build or benchmark option that names the table, and each entry says where its 
 | kind | `absent_at_rest` (a starting entity that is not there unless something induces it), `handoff` (a product read by a reaction with no `precedingEvent`), `regulation` (a regulation stated in text, not in the event graph), `context_dependent` (published results disagree or depend on cell type: recorded so it is not re-derived, used by nothing) |
 | pathway | the pathway the statement is about (the same protein can be conditional in one pathway and constitutive in another) |
 | subject | stable ids of the entities or reactions |
+| gene | for `absent_at_rest`: the gene symbol, as the benchmark names it; its starting copies are what is held absent |
 | statement | the claim, in one sentence |
 | evidence | citations a reader can open (PMID / PMC / DOI); more than one where they disagree |
 | origin | `manual-literature` (read by hand), `reactome-text` (a reaction or pathway summation), `pipeline` (the literature pipeline: citation and verdict only, no pipeline detail) |
