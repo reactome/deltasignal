@@ -1671,3 +1671,31 @@ Reading: a drawn link asserts less than a `precedingEvent`. One TP53-tetramer gl
 reactions and the reactant of a dozen; following it makes every maker a supplier of every reader. The candidate
 rule to test is a restriction, not a relaxation: a drawn link with no `precedingEvent` joins only when the entity
 has a single maker in the pathway (then there is nothing else it could be). To be registered before it is built.
+
+## Amendment 26 result (2026-12-04): the multi-maker restriction recovers half the gap and cuts real hand-offs too
+
+LM92 (`20261204-1434_6782e80_lm92_186`, generator `loop-free-186` at `6782e80`) with `DS_POOL_SUPPLY_REACH=material`
+(curator and experimental also `DS_RNA_TWIN=off`), at `fcaceba1`, runs `lm92_m2_*` (the first runs were stopped by
+the machine for memory and left empty result folders `lm92_mat_*`). 589 drawn pairs are not followed, in 55 pathway
+builds; WNT's release pool is intact; TP53 has 3 pools (5 in LC92).
+
+| axis | control | LC92 | LM92 | LM92 against LC92 |
+|---|---|---|---|---|
+| curator (23,511) | 21,249 | 20,849 | **21,034** | 383 / 198: TP53 193 / 66, RUNX1 125 / 3, Mitotic G1 41 / 3, apoptosis 0 / 28, Mitotic G2 6 / 18, HDR 0 / 18, DSB Repair 1 / 14, MET 0 / 12, PTK6 0 / 10 |
+| experimental (849) | 643 | 624 | **630** | 24 / 18: TP53 21 / 16, Mitotic G1 3 / 0, HDR 0 / 2 |
+| korkut (10,448) | 8,469 | 8,512 | 8,480 | 1 / 33: Mitotic G1 0 / 33 |
+
+Convergence 1,721 of 1,725 curator solves (LC92 1,724).
+
+Against the registered expectations: at least 250 of the 404 return: met in size (TP53, RUNX1 and Mitotic G1 fix 359).
+TP53-MDM2 and WNT survive: MDM2 does (knockout 51 of 51, over-expression 47), WNT does not move, but **MDM4
+knockout falls from 47 to 0 of 51** and ATM knockout from 51 to 44. Experimental not below 624: met (630). korkut
+within 30: narrowly not met (-32, all Mitotic G1). In TP53: CDKN2A 1 -> 51 of 51 both ways, DAXX over-expression
+0 -> 48, DAXX knockout 0 -> 6.
+
+The new losses (apoptosis, Mitotic G2, HDR, DSB Repair, MET, PTK6: 100 cases) are pathways where a pair drawn
+through a several-maker glyph with no `precedingEvent` WAS the hand-off. So "several makers" is a proxy that is
+right about returns (p14-ARF, USP7, PTPN11 giving back what was diverted) and wrong about forward steps that happen
+to share a glyph. Three ways: raw 89.5%, routed no-change cases set aside, proposed rows: see marked_186.py output
+in the commit message. Not adopted; it is the measurement that motivates telling returns from forward steps by what
+the reactions are, not by counting makers.
