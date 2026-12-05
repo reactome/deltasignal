@@ -37,5 +37,9 @@ def test_a_row_without_gene_pathway_id_or_evidence_is_refused(tmp_path, bad):
 
 
 def test_the_shipped_table_loads_and_names_p14_arf_in_tp53():
+    # the shipped table must always load (every usable row has a pathway id, a gene and evidence);
+    # p14-ARF in the TP53 pathway is the worked example the option was built on and stays listed
     table = Path(__file__).resolve().parents[1] / "curation" / "annotations.tsv"
-    assert bm.load_absent_at_rest(str(table)).get("R-HSA-3700989") == ["CDKN2A"]
+    loaded = bm.load_absent_at_rest(str(table))
+    assert "CDKN2A" in loaded.get("R-HSA-3700989", [])
+    assert all(genes == sorted(set(genes)) and genes for genes in loaded.values())
