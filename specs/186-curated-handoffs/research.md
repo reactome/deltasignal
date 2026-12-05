@@ -1791,3 +1791,39 @@ The request for more rows went to the literature side the same day (their mailbo
 of the TP53 pathway, constitutive / inducible with its condition / unclear, with citations; 282 genes). They have
 accepted and will return calls with a measured precision; the worked example (p14-ARF inducible by oncogenic
 signalling) is their own acceptance check.
+
+## The literature side's first calls, hand-checked and trialled (2026-12-05)
+
+Their reply (mailbox 026 calls file, 027 note): 282 genes of the TP53 pathway called constitutive 186, inducible 7,
+unclear 89; precision measured by two reviewers on 34 unseen genes 88% (constitutive 17 of 20, inducible 3 of 4,
+unclear 10 of 10); our worked example p14-ARF came out inducible. Their inducible is deliberately strict (a cited
+sentence for the low resting level and one for induction), so real inducible proteins are among the unclear.
+
+Hand check of the seven inducible calls (abstracts of every cited PMID fetched from NCBI; the cited sentences are
+mostly in full text, so an abstract often shows the induction and not the resting level):
+
+| gene | their condition | hand check | table |
+|---|---|---|---|
+| CDKN2A (p14-ARF) | hyperproliferative signals | agrees with the hand reading (C001) | proposed |
+| FOS | growth factors, serum, UV | textbook immediate-early gene; abstracts show induction, primary sources added for the low resting level | C006 proposed |
+| SGK1 | glucocorticoids, serum, growth factors | immediate-early, transcriptionally induced; one cited abstract shows induction, the other two are tumour expression | C007 proposed |
+| E2F8 | cell-cycle entry | cell-cycle regulated, present in cycling cells | C008 no action |
+| AURKA | tumour-derived vesicles | context-specific, no resting statement | C009 rejected |
+| TP53, TP73 | stress | true, but they are what the pathway regulates | C010 no action |
+
+So 3 of 7 inducible calls are usable as absent-at-rest entries, 2 are true and not usable, 1 is a cell-cycle call
+and 1 is wrong: about what their own precision figure says.
+
+Trial on TP53 (LC92 + `material`, direct solves, the scoring that equals the bench's call on every TP53 case):
+
+| held absent at rest | curator (1,836) | experimental (257) |
+|---|---|---|
+| nothing | 1,431 | 165 |
+| p14-ARF | 1,469 | 164 |
+| FOS | 1,431 (no call moves) | 165 |
+| SGK1 | 1,443 (one solve not converged) | 165 |
+| all three | 1,475 | 164 |
+
+The pilot pathway had one entry found by hand; the pipeline found the same one and two more, worth 6 further
+curator cases. The method works end to end; on this pathway the yield is small because few of its 282 starting
+proteins are conditional and the one that mattered was already known.
