@@ -671,3 +671,20 @@ Expectations: the bench reproduces the trial on TP53 (curator +38 within 5, expe
 changes in any other pathway (one row, one pathway); the rest solve converges. This is a check that the option
 does what the trial did, not a test of the idea: with one row it has one pathway to act on. The idea is tested
 when the table has rows in several pathways.
+
+## Amendment 28 (2026-12-22, written before its arm): the absent-at-rest rows on the wiring that is served
+
+Amendment 27 measured the curation table only on the loop-free build (LC92), which is a development branch. The
+table now has three `absent_at_rest` rows, all in the TP53 pathway and all hand-checked against the literature:
+p14-ARF (C001), FOS (C006) and SGK1 (C007). Whether they help on the wiring we serve has not been measured.
+
+Arm: the control build `20261128-2057_0000599_g92_186b` with no server override and
+`--bench DS_ABSENT_AT_REST=curation/annotations.tsv`, curator and experimental, against the control's own run
+(`g92_186b`: curator 21,249 of 23,511, experimental 643 of 849).
+
+Expectations, written before the run: only TP53 cases move (three rows, one pathway); curator gains, of the order
+of the LC92 trial's +44 but possibly smaller, since the control wiring routes fewer of the affected readouts;
+experimental within 2 of 0. Reading: TP53 is a tuning pathway and the rows were chosen by reading its errors, so
+a gain here is in-sample and says only that the option carries over to the served wiring. It is not a test of the
+idea, which still needs rows in pathways whose errors were not read first. A curator loss, or an experimental loss
+of more than 2, counts against using the table on this wiring.
