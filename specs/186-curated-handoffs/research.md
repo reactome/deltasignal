@@ -1827,3 +1827,22 @@ Trial on TP53 (LC92 + `material`, direct solves, the scoring that equals the ben
 The pilot pathway had one entry found by hand; the pipeline found the same one and two more, worth 6 further
 curator cases. The method works end to end; on this pathway the yield is small because few of its 282 starting
 proteins are conditional and the one that mattered was already known.
+
+## Amendment 28 result (2026-12-22): not measured; the bench option cannot hold FOS or SGK1
+
+Three runs on the control build `20261128-2057_0000599_g92_186b` at `d8f5c313`, none scored:
+
+- `g92_abs3`: failed at start, Neo4j was stopped (my error).
+- `g92_abs3b` (the registered arm, three rows): refused by the option's guard, "FOS is listed absent at rest but
+  has no starting copy this benchmark can pin".
+- `g92_abs2` (post hoc, the table without the FOS row, kept outside the repo): refused the same way for SGK1.
+
+Cause: `DS_ABSENT_AT_REST` resolves a listed gene through the benchmark's own pin table (`gene_to_uuids`), which
+holds only genes the benchmark perturbs in that pathway. FOS and SGK1 are not perturbed in the TP53 cases. It is
+not the wiring: p-FOS (R-HSA-450283), SGK1 (R-HSA-2682356) and p14-ARF (R-HSA-1629813) are each one node with no
+in-edge in both the control build and LC92. The three-row TP53 figure recorded earlier (curator 1,431 -> 1,475,
+experimental 165 -> 164 on LC92) came from direct solves, not from this option.
+
+So the option as built can apply only rows whose gene the benchmark also perturbs, and amendment 28's question is
+still open. To answer it the option must resolve a listed gene to its starting nodes from `nodes.csv` (by the
+row's stable id), with a test, before the arm is re-run under a new amendment.
