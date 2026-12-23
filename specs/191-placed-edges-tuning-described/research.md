@@ -24,9 +24,9 @@ No korkut row leaves scoring in any arm (1,703 scored in each): the self-reactio
 ## What the placement did to the specs/189 loss
 
 **It did not remove the total-protein breaks; it relabelled them.** Under `placed_steady` every broken korkut call
-is a total-protein readout: 169 on PIP3 (p21 50, p53 48, TSC2 45, p27 12, and 14 others) and 23 on EGFR (EGFRvIII
-read down). specs/189 counted 184 on PIP3. The same four proteins break, read at the rails (AKT inhibitor: p21
-100x, p53 and TSC2 62x, p27 10x; measured: no change).
+is a total-protein readout: 169 on PIP3 (p21 45, TSC2 45, p53 44, EGFRvIII 23, p27 12) and 23 on EGFR
+(EGFRvIII). specs/189 counted 184 on PIP3. Three of its four proteins (p21, p53, TSC2) break again, read far from
+rest under several drugs (AKT inhibitor alone: p21 100x, p53 and TSC2 62x, p27 10x; measured: no change).
 
 **They now come only through amount statements kept on a starting copy.** Removing those rows (`activity_only`)
 leaves no total-protein break at all, on any pathway. The statements behind them are amount statements in the
