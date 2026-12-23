@@ -1245,6 +1245,14 @@ for the last feature that touched it rather than re-deriving from the code.
   resting level (controls, ranked within the set) of the drug's direct-substrate markers (Reactome catalyst active units,
   `bench/analysis/139/markers.py`) is low. Gate fails: the model is right about equally often where the target is active at
   rest and where it is not. Third cell-context source to fail on CPPA (after 121 phase 2 and 130). Numbers private.
+- `specs/188-gene-product-default/` — generator `LNG_GENE_PRODUCT_BINDING` (default on since 2026-12-22, LNG #133):
+  in an expression reaction curated with a set of genes and a set of proteins, each gene feeds the copy that makes its
+  own protein, not every copy (pinning the HGF gene in Immune System had reached 6,491 nodes; now 8). **Adopted**
+  (Adam, 2026-12-22): curator +56 (56 / 0, all held-out: Interferon α/β 48, Interferon γ 4, NOTCH1 4), experimental 0,
+  korkut −8. Served build since 2026-12-23: `20261222-1414_7d43d06_r98gp` (package `20261222-r98gp-plus-leads-src`),
+  with the five served tables re-derived on it (parity 0 differences; confidence cells unchanged; fragility gate
+  passes with the same fragile pairs; leads identical). Lun 2019 is unchanged call for call on the paired top-level
+  build `20261222-1511_7d43d06_top98gp`; HPN stimulation moves 8 calls (2 fixed / 2 broken).
 - `specs/074-hill-sat-cancellation/` — the `hill_sat` AND's smooth 100× cap
   cancelled below the cap: with ε = 1e-9, products between 87.5× and 99.8×
   were off by up to 8.9 and not monotone. The form is now chosen by the sign

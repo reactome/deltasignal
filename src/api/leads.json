@@ -1,10 +1,10 @@
 {
- "version": "2026-11-20",
- "spec": "specs/149-leads-serving amendment 2 (composites rebuilt with every source pathway; G5 re-run specs/152 amendment 1, S2 re-run specs/153 amendment 2; method specs/148)",
- "measured_on": "korkut untouched class n=2,715 on the rebuilt composites (0 of 34 bridges dangling): balanced +0.0501 [+0.0212, +0.0786], identical to the specs/152 G5 figure; the 11 newly built arrows move no korkut untouched answer",
- "catalog_build": "20261113-1311_baf608b_r98fix",
- "composite_build": "20261120-arrows98fix-10c-src",
- "source_build": "20261113-1345_baf608b_r98src2",
+ "version": "2026-12-23",
+ "spec": "specs/149-leads-serving amendment 2 (composites rebuilt with every source pathway; G5 re-run specs/152 amendment 1, S2 re-run specs/153 amendment 2; method specs/148; all three arms re-run on the paired build, specs/188 step 4)",
+ "measured_on": "korkut untouched class n=2,715 on the rebuilt composites (0 of 34 bridges dangling): balanced +0.0501 [+0.0212, +0.0786], identical to the specs/152 G5 figure; the 11 newly built arrows move no korkut untouched answer; re-run on the composites rebuilt with gene-to-protein pairing (specs/188): the korkut, curator, experimental and decryptM composite arms equal the earlier composites' prediction for prediction, so every per-arrow statement below stands as measured",
+ "catalog_build": "20261222-1414_7d43d06_r98gp",
+ "composite_build": "20261222-arrows98gp-10c-src",
+ "source_build": "20261222-1501_7d43d06_r98srcgp",
  "composite_prefix": "ctx-arrows_",
  "centres": {
   "R-HSA-109606": {
@@ -21,7 +21,7 @@
       "class": "measured",
       "statement": "down-calls through this connection were right 24% on the korkut record (37 of 156, reproduced identically on the composites rebuilt with every source pathway, specs/149 amendment 2); above chance on balanced accuracy (+0.05, interval excluding 0)",
       "down_call_precision": 0.24,
-      "arm": "arrows98src_w/arrows98src_k on 20261120-arrows98fix-10c-src (solver 206e3bbb)",
+      "arm": "arrows98gp_w/arrows98gp_k on 20261222-arrows98gp-10c-src (solver f6eebe5f)",
       "spec": "specs/152-release-98-redo (G5, amendment 1; method specs/148)"
      }
     }
@@ -41,7 +41,7 @@
       "class": "measured",
       "statement": "down-calls through this connection were right 24% on the korkut record (37 of 156, reproduced identically on the composites rebuilt with every source pathway, specs/149 amendment 2); above chance on balanced accuracy (+0.05, interval excluding 0)",
       "down_call_precision": 0.24,
-      "arm": "arrows98src_w/arrows98src_k on 20261120-arrows98fix-10c-src (solver 206e3bbb)",
+      "arm": "arrows98gp_w/arrows98gp_k on 20261222-arrows98gp-10c-src (solver f6eebe5f)",
       "spec": "specs/152-release-98-redo (G5, amendment 1; method specs/148)"
      }
     }
@@ -157,7 +157,7 @@
       "class": "measured",
       "statement": "down-calls through this connection were right 24% on the korkut record (37 of 156, reproduced identically on the composites rebuilt with every source pathway, specs/149 amendment 2); above chance on balanced accuracy (+0.05, interval excluding 0)",
       "down_call_precision": 0.24,
-      "arm": "arrows98src_w/arrows98src_k on 20261120-arrows98fix-10c-src (solver 206e3bbb)",
+      "arm": "arrows98gp_w/arrows98gp_k on 20261222-arrows98gp-10c-src (solver f6eebe5f)",
       "spec": "specs/152-release-98-redo (G5, amendment 1; method specs/148)"
      }
     },

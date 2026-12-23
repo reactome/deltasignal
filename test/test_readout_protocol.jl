@@ -306,8 +306,8 @@ readout_index(; proxies=Dict{String,Vector{String}}(), cofactors=Set{String}(),
                   :min_cell, :levels, :untouched_rule, :validation, :table)
             @test haskey(t, k)
         end
-        @test String(t[:catalog_build]) == "20261113-1311_baf608b_r98fix"
-        @test String(t[:solver_commit]) == "12b5db3"
+        @test String(t[:catalog_build]) == "20261222-1414_7d43d06_r98gp"
+        @test String(t[:solver_commit]) == "a84bacb1"
         # every cell is complete, and the per-call root covers every call
         for lv in t[:levels], (k, cell) in t[:table][Symbol(String(lv))]
             @test haskey(cell, :n) && haskey(cell, :correct) && haskey(cell, :confidence)

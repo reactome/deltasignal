@@ -1,11 +1,11 @@
 {
- "version": "2026-11-14",
+ "version": "2026-12-22",
  "spec": "specs/155-fold-intervals",
- "catalog_build": "20261113-1311_baf608b_r98fix",
- "solver_commit": "12b5db3",
+ "catalog_build": "20261222-1414_7d43d06_r98gp",
+ "solver_commit": "76afc077 (korkut) + f6eebe5f (decryptM)",
  "fit_record": {
-  "korkut_cases": "/home/awright/deltasignal-catalogs/builds/20261026-1349_8b6527e/results/a490cdc/k134_abund_a3/korkut_cases.tsv",
-  "decryptm_cases": "/home/awright/deltasignal-catalogs/builds/20261026-1349_8b6527e/results/a47898d/s114_f92_hand/decryptm/decryptm_cases.tsv",
+  "korkut_cases": "/home/awright/deltasignal-catalogs/builds/20261222-1414_7d43d06_r98gp/results/76afc077/r98gp_korkut/korkut_cases.tsv",
+  "decryptm_cases": "/home/awright/deltasignal-catalogs/builds/20261222-1414_7d43d06_r98gp/results/f6eebe5f/r98gp_dm/decryptm/decryptm_cases.tsv",
   "datasets": "korkut2015 (FIT), decryptm1 (FIT)",
   "prediction_identity": "pairs carry the frozen-97 record's predicted folds; specs/152 proved the served Release-98 record reproduces them exactly (zero differences)"
  },
@@ -16,43 +16,43 @@
  ],
  "gates": {
   "korkut_rppa": {
-   "pairs": 2177,
+   "pairs": 2155,
    "units": 78,
    "arms": {
     "a": {
      "0.5": {
-      "point": 0.49104271933853927,
-      "lo": 0.43940784808178246,
-      "hi": 0.5400178609594922,
+      "point": 0.4918793503480278,
+      "lo": 0.44005534698226056,
+      "hi": 0.5406187040322812,
       "units": 78,
-      "pairs": 2177
+      "pairs": 2155
      },
      "0.9": {
-      "point": 0.8915939366100137,
-      "lo": 0.8652676511305953,
-      "hi": 0.9153954347571011,
+      "point": 0.891415313225058,
+      "lo": 0.8648919897407583,
+      "hi": 0.9155120206822974,
       "units": 78,
-      "pairs": 2177
+      "pairs": 2155
      },
-     "median_width_50": 0.6110000000000001,
+     "median_width_50": 0.6050000000000001,
      "served_pairs": 156
     },
     "b": {
      "0.5": {
-      "point": 0.489664676159853,
-      "lo": 0.4465,
-      "hi": 0.5310497971417311,
+      "point": 0.4895591647331787,
+      "lo": 0.445544208750484,
+      "hi": 0.531529791999591,
       "units": 78,
-      "pairs": 2177
+      "pairs": 2155
      },
      "0.9": {
-      "point": 0.8750574184657786,
-      "lo": 0.8507537570148294,
-      "hi": 0.8974823895353323,
+      "point": 0.8728538283062645,
+      "lo": 0.8479069705820732,
+      "hi": 0.8955596060007358,
       "units": 78,
-      "pairs": 2177
+      "pairs": 2155
      },
-     "median_width_50": 0.4528629182368884,
+     "median_width_50": 0.43899999999999983,
      "served_pairs": 156
     }
    },
@@ -60,7 +60,7 @@
     "a": true,
     "b": false
    },
-   "gate2_width_reduction": 0.2588168277628669,
+   "gate2_width_reduction": 0.2743801652892566,
    "gate2": false,
    "verdict": "serve (a)"
   },
@@ -135,15 +135,15 @@
      }
     },
     "down|True|gt3|True": {
-     "n": 927,
+     "n": 938,
      "shares": {
       "0.5": {
        "lo": 0.631126,
-       "hi": 0.989314
+       "hi": 0.988628
       },
       "0.9": {
        "lo": 0.194926,
-       "hi": 1.150611
+       "hi": 1.151089
       }
      }
     },
@@ -187,15 +187,15 @@
      }
     },
     "not|False|le1|True": {
-     "n": 232,
+     "n": 199,
      "shares": {
       "0.5": {
        "lo": 0.866337,
-       "hi": 1.073819
+       "hi": 1.079978
       },
       "0.9": {
-       "lo": 0.746135,
-       "hi": 1.2933
+       "lo": 0.747944,
+       "hi": 1.298819
       }
      }
     },
@@ -254,15 +254,15 @@
      }
     },
     "down|True|True": {
-     "n": 927,
+     "n": 938,
      "shares": {
       "0.5": {
        "lo": 0.631126,
-       "hi": 0.989314
+       "hi": 0.988628
       },
       "0.9": {
        "lo": 0.194926,
-       "hi": 1.150611
+       "hi": 1.151089
       }
      }
     },
@@ -293,15 +293,15 @@
      }
     },
     "not|False|True": {
-     "n": 232,
+     "n": 199,
      "shares": {
       "0.5": {
        "lo": 0.866337,
-       "hi": 1.073819
+       "hi": 1.079978
       },
       "0.9": {
-       "lo": 0.746135,
-       "hi": 1.2933
+       "lo": 0.747944,
+       "hi": 1.298819
       }
      }
     }
@@ -321,15 +321,15 @@
      }
     },
     "down|True": {
-     "n": 927,
+     "n": 938,
      "shares": {
       "0.5": {
        "lo": 0.631126,
-       "hi": 0.989314
+       "hi": 0.988628
       },
       "0.9": {
        "lo": 0.194926,
-       "hi": 1.150611
+       "hi": 1.151089
       }
      }
     },
@@ -360,29 +360,29 @@
      }
     },
     "not|False": {
-     "n": 232,
+     "n": 199,
      "shares": {
       "0.5": {
        "lo": 0.866337,
-       "hi": 1.073819
+       "hi": 1.079978
       },
       "0.9": {
-       "lo": 0.746135,
-       "hi": 1.2933
+       "lo": 0.747944,
+       "hi": 1.298819
       }
      }
     }
    },
    "call_only": {
     "down": {
-     "n": 1590,
+     "n": 1601,
      "shares": {
       "0.5": {
        "lo": 0.662963,
        "hi": 1.01607
       },
       "0.9": {
-       "lo": 0.214809,
+       "lo": 0.216284,
        "hi": 1.269271
       }
      }
@@ -401,15 +401,15 @@
      }
     },
     "not": {
-     "n": 232,
+     "n": 199,
      "shares": {
       "0.5": {
        "lo": 0.866337,
-       "hi": 1.073819
+       "hi": 1.079978
       },
       "0.9": {
-       "lo": 0.746135,
-       "hi": 1.2933
+       "lo": 0.747944,
+       "hi": 1.298819
       }
      }
     }

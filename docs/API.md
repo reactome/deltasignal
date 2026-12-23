@@ -68,7 +68,7 @@ renders it, never writes its own copy.
     "limitations": [{ "name": "...", "statement": "...", "spec": "..." }],
     "protocols": [{ "name": "...", "endpoint": "...", "statement": "...",
       "spec": "..." }] },
-  "served_catalog": "20261113-1311_baf608b_r98fix",
+  "served_catalog": "20261222-1414_7d43d06_r98gp",
   "measured_on_served_catalog": true }
 ```
 

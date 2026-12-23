@@ -9,8 +9,10 @@ across the three record axes with per-axis counts kept. Provenance (catalog
 build, solver commit, spec) travels with the table and the loader refuses a
 mismatch (the specs/146/155 pattern).
 
-Usage: fit_157.py RUNS_DIR OUT_JSON [SOLVER_COMMIT]  (reads labels.tsv + calls_canonical.tsv[.gz]; SOLVER_COMMIT names
-the code the ensemble runs were solved with, default this checkout's HEAD)
+Usage: fit_157.py RUNS_DIR OUT_JSON [SOLVER_COMMIT] [--build-json F] [--gate TEXT] [--version V]
+(reads labels.tsv + calls_canonical.tsv[.gz]; SOLVER_COMMIT names the code the ensemble runs were solved with, default
+this checkout's HEAD). The three options name the catalog the ensemble ran on, its gate line and the table version
+(specs/188: the paired Release 98 build); without them the 2026-11-21 served record is reproduced.
 """
 import gzip
 import json
@@ -26,6 +28,9 @@ import dataset_roles  # noqa: E402
 from fold_rules import record_fold, untouched  # noqa: E402
 
 MIN_CELL = 30
+VERSION = "2026-11-21"
+GATE = ("specs/157 research.md, amendment 2026-11-21 (korkut re-run, sites mode): curator +0.2818 "
+        "[+0.1298, +0.4573], korkut +0.6016 [+0.5024, +0.6796]")
 BUILD_JSON = Path.home() / "deltasignal-catalogs/builds/20261113-r98fix-plus-leads/BUILD.json"
 
 
@@ -44,8 +49,24 @@ def opengz(path):
     return gzip.open(str(p) + ".gz", "rt")
 
 
+def take_option(argv, name, default):
+    """Remove `name VALUE` from argv and return VALUE (or the default)."""
+    if name not in argv:
+        return default
+    i = argv.index(name)
+    if i + 1 >= len(argv):
+        raise SystemExit(f"{name} needs a value")
+    value = argv[i + 1]
+    del argv[i:i + 2]
+    return value
+
+
 def main():
-    runs, out = Path(sys.argv[1]), Path(sys.argv[2])
+    argv = list(sys.argv)
+    build_json = Path(take_option(argv, "--build-json", BUILD_JSON))
+    gate_text = take_option(argv, "--gate", GATE)
+    version = take_option(argv, "--version", VERSION)
+    runs, out = Path(argv[1]), Path(argv[2])
     dataset_roles.require_role("korkut2015", "fit")
 
     import csv
@@ -86,14 +107,14 @@ def main():
         return {k: {"fragile_rate": round(f / n, 4), "n": n}
                 for k, (f, n) in sorted(table.items()) if n >= MIN_CELL}
 
-    build = json.loads(BUILD_JSON.read_text())
-    commit = sys.argv[3] if len(sys.argv) > 3 else subprocess.run(
+    build = json.loads(build_json.read_text())
+    commit = argv[3] if len(argv) > 3 else subprocess.run(
         ["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True,
         cwd=Path(__file__).resolve().parents[2]).stdout.strip()
     doc = {
         # 2026-11-20: refitted with the record-precision untouched rule; 2026-11-21: korkut rows re-run with
         # phospho readouts valued as the record values them (`sites` mode, issue #278; runs_278/)
-        "version": "2026-11-21",
+        "version": version,
         "spec": "specs/157-structural-fragility",
         "catalog_build": build["build_id"],
         "solver_commit": commit,
@@ -105,8 +126,7 @@ def main():
                   "(the registered 20-variant ensemble) — stability across contested "
                   "structure, never correctness"),
         "validation": {
-            "gate": ("specs/157 research.md, amendment 2026-11-21 (korkut re-run, sites mode): curator +0.2818 "
-                     "[+0.1298, +0.4573], korkut +0.6016 [+0.5024, +0.6796]"),
+            "gate": gate_text,
             "per_axis_pairs": dict(per_axis),
             "per_axis_fragile": dict(per_axis_fragile),
             "untouched_skipped": skipped_untouched,
