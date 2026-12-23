@@ -1,0 +1,104 @@
+{
+ "version": "2026-12-23",
+ "spec": "specs/157-structural-fragility",
+ "catalog_build": "20261222-1414_7d43d06_r98gp",
+ "solver_commit": "d2645711",
+ "min_cell": 30,
+ "levels": [
+  "full",
+  "no_converged",
+  "call_only"
+ ],
+ "untouched_rule": "a fold that reads 1 at 6 significant figures serves no fragility",
+ "claim": "the share of recorded ensemble pairs in this class whose call flipped under at least one recorded near-equivalent rule variant (the registered 20-variant ensemble) \u2014 stability across contested structure, never correctness",
+ "validation": {
+  "gate": "specs/188 research.md, step 4 (the registered 20-variant ensemble re-run on the paired build): curator +0.2842 [+0.1325, +0.4601], korkut +0.6008 [+0.5017, +0.6790]",
+  "per_axis_pairs": {
+   "curator": 9041,
+   "experimental": 707,
+   "korkut": 1979
+  },
+  "per_axis_fragile": {
+   "curator": 438,
+   "experimental": 76,
+   "korkut": 262
+  },
+  "untouched_skipped": 23093
+ },
+ "table": {
+  "full": {
+   "down|gt3|True": {
+    "fragile_rate": 0.0275,
+    "n": 3565
+   },
+   "down|le1|True": {
+    "fragile_rate": 0.117,
+    "n": 1402
+   },
+   "down|le3|True": {
+    "fragile_rate": 0.1086,
+    "n": 1022
+   },
+   "not|le1|True": {
+    "fragile_rate": 0.1726,
+    "n": 643
+   },
+   "up|gt3|True": {
+    "fragile_rate": 0.0265,
+    "n": 4345
+   },
+   "up|le1|True": {
+    "fragile_rate": 0.2687,
+    "n": 201
+   },
+   "up|le3|True": {
+    "fragile_rate": 0.224,
+    "n": 549
+   }
+  },
+  "no_converged": {
+   "down|gt3": {
+    "fragile_rate": 0.0275,
+    "n": 3565
+   },
+   "down|le1": {
+    "fragile_rate": 0.117,
+    "n": 1402
+   },
+   "down|le3": {
+    "fragile_rate": 0.1086,
+    "n": 1022
+   },
+   "not|le1": {
+    "fragile_rate": 0.1726,
+    "n": 643
+   },
+   "up|gt3": {
+    "fragile_rate": 0.0265,
+    "n": 4345
+   },
+   "up|le1": {
+    "fragile_rate": 0.2687,
+    "n": 201
+   },
+   "up|le3": {
+    "fragile_rate": 0.224,
+    "n": 549
+   }
+  },
+  "call_only": {
+   "down": {
+    "fragile_rate": 0.0623,
+    "n": 5989
+   },
+   "not": {
+    "fragile_rate": 0.1726,
+    "n": 643
+   },
+   "up": {
+    "fragile_rate": 0.0573,
+    "n": 5095
+   }
+  }
+ }
+}
