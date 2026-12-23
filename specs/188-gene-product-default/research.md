@@ -51,3 +51,22 @@ The reachability arm of the report does not move (another pathway still reaches 
 feeds one copy, which makes HGF (R-HSA-56497); pinning it reaches 8 nodes. The eight calls ran through the cross
 product the fix removes: the two right answers lost were right through it, as were the two false alarms removed.
 Immune System as built: output edges 49,312 -> 34,129, regulator edges 16,166 -> 14,098.
+
+## Step 4 (2026-12-22/23): the served tables re-derived on the paired build (in progress)
+
+The specs/152 gates, on `20261222-1414_7d43d06_r98gp`. Unlike specs/152, predictions changed (curator +56, korkut
+-8 against `20261113-1311_baf608b_r98fix`), so table contents can change, not only their provenance.
+
+- **Parity (g4/): passes, zero differences.** Pins 877 / 877 (root 806, root_cycle 58, none 13); readouts 983
+  curator + 272 korkut; rails 24,356 folds, 3,922 railed. `engine_rails.json` is stored gzipped.
+- **Leads (H1/H2): identical to the served record.** Arms `arrows98gp_k` and `arrows98gp_w` (`--limit 10`) on
+  composites `20261222-arrows98gp-10c-src` (results `f6eebe5f`), scored with `score_148.py` against `r98gp` and
+  `r98gp_korkut`: korkut untouched class n = 2,715, balanced 0.3834 vs 0.3333, +0.0501 [+0.0212, +0.0786],
+  156 differing answers (37 right / 108 false / 11 inverted); curator untouched 4,687: 6 fixed / 11 broken;
+  experimental untouched 20: 0 changed.
+- **Confidence (g5/confidence_gp.json): every table cell unchanged** (43 cells; the fit split is tuning, where
+  no call moved). Validation: curator held-out accuracy 0.9079 -> 0.9109, ECE 0.0499 -> 0.0454, AUC 0.6075 ->
+  0.5984 [0.5144, 0.6726]; experimental unchanged (0.7609, ECE 0.1491). All 56 curator gains are held-out cases.
+- Serving package `builds/20261222-r98gp-plus-leads-src` assembled (the 92 pathways plus ten `ctx-arrows_`
+  composites; same listing as the served package). Not served.
+- To come: fold ranges (decryptM arm `r98gp_dm`), the 20-variant fragility ensemble, scope.
