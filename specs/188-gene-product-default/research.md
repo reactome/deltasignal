@@ -69,4 +69,10 @@ The specs/152 gates, on `20261222-1414_7d43d06_r98gp`. Unlike specs/152, predict
   0.5984 [0.5144, 0.6726]; experimental unchanged (0.7609, ECE 0.1491). All 56 curator gains are held-out cases.
 - Serving package `builds/20261222-r98gp-plus-leads-src` assembled (the 92 pathways plus ten `ctx-arrows_`
   composites; same listing as the served package). Not served.
-- To come: fold ranges (decryptM arm `r98gp_dm`), the 20-variant fragility ensemble, scope.
+- **Fold ranges (g5/fold_ranges_gp.json): same arms served (korkut a, decryptM b), 8 of 29 cells shift
+  slightly, all korkut.** Fitted with `fit_155.py` on `r98gp_korkut` (`76afc077`) and the decryptM arm `r98gp_dm`
+  (`f6eebe5f`; the specs/114 frozen-92 case list with the Release 98 phospho map). korkut pairs 2,177 -> 2,155;
+  coverage at the 0.5 / 0.9 shares 0.492 / 0.891 (served table: 0.491 / 0.892); decryptM 2,761 pairs, gates as
+  before. Largest cell change: down, railed: n 927 -> 938, 90% range 0.195-1.151 (was 0.195-1.151 to three
+  figures).
+- To come: the 20-variant fragility ensemble (running, one server at a time), scope.
