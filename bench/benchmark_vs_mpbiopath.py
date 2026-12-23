@@ -1886,7 +1886,8 @@ def main():
     yrc = sorted(k.split("=", 1)[1] for k in SOLVE_TALLY if k.startswith("cycle_reeval_carrier_rule="))
     print(f"Re-evaluated carriers: {'/'.join(yrc) or 'unknown'}, "
           f"{SOLVE_TALLY['cycle_reeval_carriers']} pool-carrier pairs (specs/075)")
-    if "balance" in yrules and SOLVE_TALLY["cycle_pools_solved"] == 0:
+    # specs/190: as the guards around it, not on a partial run (a one-pathway catalog may hold no pool at all)
+    if "balance" in yrules and not partial and SOLVE_TALLY["cycle_pools_solved"] == 0:
         raise SystemExit("DS_CYCLE_MODE=balance but no solve used a pool; the arm is the control.")
     print(f"Recycle edges: {SOLVE_TALLY['recycle_edges']} edge-solves (specs/081)")
     crules = sorted(k.split("=", 1)[1] for k in SOLVE_TALLY if k.startswith("carrier_component_rule="))
