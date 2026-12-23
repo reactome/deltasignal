@@ -1,9 +1,9 @@
 {
- "version": "2026-11-13",
+ "version": "2026-12-22",
  "spec": "specs/146-call-confidence",
  "fit_split": "curator tuning (the 11 TUNING_PATHWAYS)",
- "catalog_build": "20261113-1311_baf608b_r98fix",
- "solver_commit": "12b5db3",
+ "catalog_build": "20261222-1414_7d43d06_r98gp",
+ "solver_commit": "a84bacb1",
  "min_cell": 50,
  "levels": [
   "full",
@@ -16,13 +16,13 @@
  "validation": {
   "curator_held_out": {
    "n": 18481,
-   "accuracy": 0.9079,
-   "mean_confidence": 0.9213,
-   "ece": 0.0499,
-   "auc": 0.6075,
+   "accuracy": 0.9109,
+   "mean_confidence": 0.9242,
+   "ece": 0.0454,
+   "auc": 0.5984,
    "auc_95": [
-    0.528,
-    0.6786
+    0.5144,
+    0.6726
    ]
   },
   "experimental": {

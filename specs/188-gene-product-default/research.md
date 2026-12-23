@@ -75,4 +75,28 @@ The specs/152 gates, on `20261222-1414_7d43d06_r98gp`. Unlike specs/152, predict
   coverage at the 0.5 / 0.9 shares 0.492 / 0.891 (served table: 0.491 / 0.892); decryptM 2,761 pairs, gates as
   before. Largest cell change: down, railed: n 927 -> 938, 90% range 0.195-1.151 (was 0.195-1.151 to three
   figures).
-- To come: the 20-variant fragility ensemble (running, one server at a time), scope.
+- **Fragility (g5/fragility_gp.json, g5/fragility_score.txt): gate passes, same fragile pairs.** The registered
+  20-variant ensemble plus the canonical run, one replay server at a time at `d2645711` (driver outside the repo;
+  every run's env probe reads "variant live, every other rule canonical"). The canonical run reproduces the recorded
+  call on 34,825 of 34,825 truth-joined pairs. Curator: robust 0.9092 (n 23,058) vs fragile 0.6250 (n 448), +0.2842
+  [+0.1325, +0.4601] (RAF set aside +0.3060); korkut: 0.8260 vs 0.2252 (n 262), +0.6008 [+0.5017, +0.6790];
+  experimental +0.1855 [-0.0192, +0.4183], fails as before. Fragile counts and flips per variant equal the served
+  record (`specs/157-structural-fragility/runs_278/score_278.txt`); only the robust accuracies move, with the
+  calls. Table refit with `fit_157.py` (now taking the build, gate line and version as options; without them it
+  reproduces the served table): same 17 cells; the touched no-change class shrinks 725 -> 643 pairs (fragile
+  rate 0.153 -> 0.173) and up|gt3 604 -> 549 (0.204 -> 0.224), because the cross-product reach is gone.
+- **Leads, case by case.** The composite arms equal the served composites' arms prediction for prediction: korkut
+  4,579 rows, curator 6,944, experimental 338, and the specs/153 decryptM arm (`arrows98gp_dm153`, results
+  `1f2e15ff`) 658 rows, 0 differences in status, pins or calls. The per-arrow statements in `leads.json` are
+  therefore carried over with new provenance only.
+- **Scope.** `holdout_report.py` on `r98gp`: curator held-out 19,000 cases in 71 pathways, accuracy 0.8977 ->
+  0.9006, macro-F1 0.8687 -> 0.8720 (in release 0.9041 -> 0.9071). Against `r98fix_frozen`: 56 fixed / 0 broken
+  (Interferon alpha/beta 48, Interferon gamma 4, NOTCH1 4), none in a tuning pathway. Experimental: 0 of 849
+  predictions differ (643 / 849, macro-F1 0.6638).
+
+## Step 5: serving
+
+`src/api/` carries the five tables with the new provenance (`20261222-1414_7d43d06_r98gp`); the three suites that
+pin the served build follow. The switch itself (`PATHWAY_CATALOG` to `builds/20261222-r98gp-plus-leads-src`, API
+recreated) is done with the merge, on Adam's confirmation, because the loaders refuse a table whose build is not
+the one served.

@@ -14,7 +14,7 @@ using JSON3
 include(joinpath(@__DIR__, "..", "src", "DeltaSignal.jl"))
 using .DeltaSignal
 
-const SERVED_BUILD = "20261113-1311_baf608b_r98fix"
+const SERVED_BUILD = "20261222-1414_7d43d06_r98gp"
 
 # Fixture labels the test can see: 10 pairs in the down|le3|True class, 3 of
 # them fragile — the cell's rate is computed from these, never asserted twice.

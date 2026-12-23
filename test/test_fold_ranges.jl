@@ -14,8 +14,8 @@ using JSON3
 include(joinpath(@__DIR__, "..", "src", "DeltaSignal.jl"))
 using .DeltaSignal
 
-const SERVED_BUILD = "20261113-1311_baf608b_r98fix"
-const SERVED_SOLVER = "12b5db3"
+const SERVED_BUILD = "20261222-1414_7d43d06_r98gp"
+const SERVED_SOLVER = "76afc077 (korkut) + f6eebe5f (decryptM)"
 
 # A fixture table computed from explicit pairs: the down|False|le3|True cell
 # holds measured folds 0.2..0.8 (middle 50% = [0.35, 0.65] by linear
