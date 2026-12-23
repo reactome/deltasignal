@@ -42,7 +42,11 @@ def main():
 
     def arm(name):
         d = folder(name)
-        return s.load_arm(d, tuning, marks, labs=("curator",)) if (d / "korkut_cases.tsv").exists() else None
+        if not (d / "korkut_cases.tsv").exists():
+            return None
+        axes = s.load_mpb(d.parent / (RUN + "_cur") / "curator_cases.tsv", tuning, "curator")   # the --limit 1 run
+        axes["korkut"] = s.load_korkut(d / "korkut_cases.tsv", marks)
+        return axes
 
     def statuses(name):
         f = folder(name) / "korkut_cases.tsv"
