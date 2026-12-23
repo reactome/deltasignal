@@ -26,4 +26,28 @@ and bridge counts per centre) is identical to the served `20261120-arrows98fix-1
 ## Step 2: top-level build, Lun and HPN re-scores
 
 Build `20261222-1511_7d43d06_top98gp` (28 pathways, 859,605 nodes, 1,807,298 edges, complete). Arms `stim188`
-and `lun188` running; results to follow.
+and `lun188` (results `76afc077`), beside the earlier Release 98 top-level build `20261126-2322_d6d026b_top98`
+(`stim185` at `27b16759`, `lun178_r98` at `906698aa`). Same case keys and statuses on both axes.
+
+**Lun 2019 (11,051 rows, 11,041 scored): 0 calls and 0 reachability calls differ.** Seven values move by at most
+0.0004 (all in R-HSA-8953897), none across a cutoff; converged 10,571 of 11,051 rows in both. The specs/180 report
+is therefore unchanged and was not re-run.
+
+**HPN stimulation (363 rows): 8 calls move (2.2%), all UP -> no change, all in Immune System (R-HSA-168256) under
+HGF and Serum** (AKT pS473, AKT pT308, c-JUN pS73, c-Raf pS338). The registered expectation was under 1% of
+calls, so this axis is above it. Scored with `bench/analysis/184/stim_184.py` (output
+`~/deltasignal-catalogs/analysis/188/stim_188.json`):
+
+| | pairs | model calls | right | balanced | model - reach (by condition) |
+|---|---|---|---|---|---|
+| `stim185` (old build) | 718 | 311 | 78 | 0.4076 | +0.0121 [-0.0116, +0.0358] |
+| `stim188` (new build) | 718 | 307 | 76 | 0.4035 | +0.0080 [-0.0175, +0.0337] |
+
+Primary pairs moved: 4 (c-Raf pS338 under HGF in the four lines), 2 fixed / 2 broken. Gate G1 unresolved in both.
+The reachability arm of the report does not move (another pathway still reaches those readouts).
+
+**Trace.** In the old network the HGF gene (R-HSA-8948362) was an input of 20 copies of one expression reaction
+(R-HSA-6789615) and so made the other genes' proteins: pinning HGF reached 6,491 nodes. With pairing the gene
+feeds one copy, which makes HGF (R-HSA-56497); pinning it reaches 8 nodes. The eight calls ran through the cross
+product the fix removes: the two right answers lost were right through it, as were the two false alarms removed.
+Immune System as built: output edges 49,312 -> 34,129, regulator edges 16,166 -> 14,098.
